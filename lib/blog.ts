@@ -3,17 +3,48 @@ import { BLOG_CATEGORIES, type BlogCategorySlug } from "@/lib/blog-categories"
 
 export const SITE_URL = "https://www.withrecess.com"
 
-const SECTOR_TO_INDUSTRY: Record<string, { href: string; label: string }> = {
-  "Hospitals and nursing": { href: "/industries/hospitals-acute-care", label: "Recess for hospitals" },
-  Schools: { href: "/industries/education", label: "Recess for schools" },
-  "Public safety": { href: "/industries/emergency-services", label: "Recess for emergency services" },
+export type IndustryLink = { href: string; label: string; description: string; key: string }
+
+const SECTOR_TO_INDUSTRY: Record<string, IndustryLink> = {
+  "Hospitals and nursing": {
+    key: "hospitals",
+    href: "/industries/hospitals-acute-care",
+    label: "Recess for hospitals",
+    description: "Support nurses and clinicians after violence, deaths and long shifts.",
+  },
+  Schools: {
+    key: "schools",
+    href: "/industries/education",
+    label: "Recess for schools",
+    description: "Help teachers and support staff reset between hard days.",
+  },
+  "Public safety": {
+    key: "emergency",
+    href: "/industries/emergency-services",
+    label: "Recess for emergency services",
+    description: "On-shift resets for responders after high-threat calls.",
+  },
   "Child welfare and social work": {
+    key: "social-work",
     href: "/industries/social-work-child-protection",
     label: "Recess for social work",
+    description: "Protect caseworkers from the weight of secondary trauma.",
   },
-  "Behavioral health": { href: "/industries/mental-behavioural-health", label: "Recess for behavioral health" },
-  "UK residential care": { href: "/industries/residential-social-care", label: "Recess for care homes" },
+  "Behavioral health": {
+    key: "behavioral-health",
+    href: "/industries/mental-behavioural-health",
+    label: "Recess for behavioral health",
+    description: "Support for the people who hold everyone else's distress.",
+  },
+  "UK residential care": {
+    key: "care-homes",
+    href: "/industries/residential-social-care",
+    label: "Recess for care homes",
+    description: "Wellbeing that reaches care staff on every shift pattern.",
+  },
 }
+
+const ALL_SECTOR_KEYS = ["Hospitals and nursing", "Child welfare and social work", "Behavioral health", "Schools"]
 
 export async function getPublishedPosts() {
   const entries = await cms.getEntries("blog")
@@ -40,7 +71,36 @@ export function getCategory(slug: BlogCategorySlug) {
 }
 
 export function getIndustryLinks(sectors: string[]) {
-  return sectors.map((sector) => SECTOR_TO_INDUSTRY[sector]).filter(Boolean)
+  const keys = sectors.includes("All sectors") ? ALL_SECTOR_KEYS : sectors
+  return keys.map((sector) => SECTOR_TO_INDUSTRY[sector]).filter(Boolean)
+}
+
+const BLOCK_SYNTAX = /^(\s*[-*+>#|!]|\s*\d+\.\s|---|\*\*[^*]+\*\*\s*$)/
+
+function isShortStatement(block: string) {
+  const text = block.trim()
+  return !text.includes("\n") && text.length <= 200 && !text.endsWith(":") && !BLOCK_SYNTAX.test(text)
+}
+
+/** Turns runs of three or more one-line paragraphs into a bulleted list so short statements read as points, not stray lines. */
+export function toPointForm(markdown: string) {
+  const blocks = markdown.split(/\n{2,}/)
+  const output: string[] = []
+  let run: string[] = []
+  const flush = () => {
+    if (run.length >= 3) output.push(run.map((line) => `- ${line.trim()}`).join("\n"))
+    else output.push(...run)
+    run = []
+  }
+  for (const block of blocks) {
+    if (isShortStatement(block)) run.push(block)
+    else {
+      flush()
+      output.push(block)
+    }
+  }
+  flush()
+  return output.join("\n\n")
 }
 
 export function getRelatedPosts(post: BlogEntry, posts: BlogEntry[], count = 3) {

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/blog",
     title: "The Recess Blog",
-    description: "Evidence-based guides for leaders who support frontline staff after hard shifts.",
+    description: "Burnout, secondary trauma, turnover and the support that actually reaches people.",
   },
 }
 
@@ -60,20 +60,20 @@ export default async function BlogPage() {
   return (
     <PageWrapper>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="bg-lavender">
+      <section className="border-b border-border bg-background">
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-12 sm:px-6 md:py-20">
-          <div className="flex max-w-2xl flex-col gap-4">
+          <div className="flex max-w-3xl flex-col gap-4">
             <p className="font-serif text-xs font-semibold uppercase tracking-widest text-accent">The Recess Blog</p>
-            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
-              What frontline staff need after the hardest shifts
+            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-6xl">
+              {"On the emotional cost of frontline work, and who's paying it."}
             </h1>
-            <p className="text-lg leading-relaxed text-foreground/75 text-pretty">
-              Plain-English, sourced guides on EAPs, secondary trauma, burnout and turnover.
+            <p className="text-lg leading-relaxed text-muted-foreground text-pretty md:text-xl">
+              Burnout, secondary trauma, turnover and the support that actually reaches people.
             </p>
           </div>
 
           {lead && (
-            <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-background shadow-sm md:flex-row">
+            <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-background transition-shadow hover:shadow-xl md:flex-row">
               <div className="relative aspect-[16/10] md:aspect-auto md:w-1/2">
                 <Image
                   src={lead.image || "/placeholder.svg"}

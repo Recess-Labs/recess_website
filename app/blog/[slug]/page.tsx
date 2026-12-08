@@ -7,8 +7,9 @@ import { Content } from "v0-cms/react"
 import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
 import { BlogCard, formatPostDate } from "@/components/blog/blog-card"
-import { InlineCta, SidebarCta } from "@/components/blog/article-cta"
+import { FrontlineAllyBand, InlineCta } from "@/components/blog/article-cta"
 import { CategoryBadge } from "@/components/blog/category-badge"
+import { IndustryLinks } from "@/components/blog/industry-links"
 import {
   getAuthor,
   getCategory,
@@ -18,6 +19,7 @@ import {
   getRelatedPosts,
   SITE_URL,
   splitSections,
+  toPointForm,
 } from "@/lib/blog"
 
 const PROSE = "blog-prose text-[1.0625rem] leading-[1.75] text-foreground/85 md:text-lg md:leading-[1.8]"
@@ -25,7 +27,7 @@ const PROSE = "blog-prose text-[1.0625rem] leading-[1.75] text-foreground/85 md:
 const LIST_LEAD_IN = /^(\s*(?:[-*]|\d+\.)\s+)(?!\*\*)([^:*\n[\]()]{2,60}):\s+/gm
 
 function emphasiseLeadIns(markdown: string) {
-  return markdown.replace(LIST_LEAD_IN, "$1**$2:** ")
+  return toPointForm(markdown).replace(LIST_LEAD_IN, "$1**$2:** ")
 }
 
 export async function generateStaticParams() {
@@ -129,8 +131,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <PageWrapper>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
-        <header className="bg-lavender">
-          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-5 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-14">
+        <header className="bg-background">
+          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-5 pb-2 pt-8 sm:px-6 md:pt-14">
             <nav aria-label="Breadcrumb" className="text-sm text-foreground/70">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <li>
@@ -148,7 +150,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.data.description && (
               <p className="text-lg leading-relaxed text-foreground/75 text-pretty md:text-xl">{post.data.description}</p>
             )}
-            <div className="flex flex-col gap-4 border-t border-foreground/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-4 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
               {author && (
                 <div className="flex items-center gap-3">
                   {author.data.avatar && (
@@ -169,7 +171,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </div>
               )}
               {reviewer && (
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-background px-3 py-1.5 text-xs text-foreground/75">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-lavender px-3 py-1.5 text-xs text-foreground/75">
                   <BadgeCheck className="size-4 text-accent" aria-hidden="true" />
                   <span>
                     Clinically reviewed by <strong className="font-semibold text-foreground">{reviewer.data.name}</strong>
@@ -258,10 +260,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </section>
               )}
 
-              <InlineCta variant={post.data.cta} />
+              <IndustryLinks industries={industries} />
 
               {post.data.sources.length > 0 && (
-                <section aria-labelledby="sources" className="flex flex-col gap-3 border-t border-border pt-8">
+                <section aria-labelledby="sources" className="mt-12 flex flex-col gap-3 border-t border-border pt-8">
                   <h2 id="sources" className="font-serif text-xl font-bold text-foreground">Sources</h2>
                   <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
                     {post.data.sources.map((source) => (
@@ -296,10 +298,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               )}
             </div>
 
-            <aside className="flex flex-col gap-6 lg:w-72 lg:shrink-0">
+            <aside className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col">
               <div className="flex flex-col gap-6 lg:sticky lg:top-28">
                 {toc.length > 2 && (
-                  <nav aria-label="On this page" className="hidden flex-col gap-3 lg:flex">
+                  <nav aria-label="On this page" className="flex flex-col gap-3">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">On this page</p>
                     <ol className="flex flex-col gap-2 border-l border-border text-sm">
                       {toc.map((item) => (
@@ -312,25 +314,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     </ol>
                   </nav>
                 )}
-                <SidebarCta />
-                {industries.length > 0 && (
-                  <div className="flex flex-col gap-2">
-                    {industries.map((industry) => (
-                      <Link
-                        key={industry.href}
-                        href={industry.href}
-                        className="inline-flex items-center justify-between gap-2 rounded-2xl bg-lavender px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-lilac"
-                      >
-                        {industry.label}
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
+                <Link
+                  href="/get-started"
+                  className="inline-flex items-center justify-between gap-2 rounded-2xl bg-lavender px-4 py-3 font-serif text-sm font-semibold text-foreground transition-colors hover:bg-lilac"
+                >
+                  Book a strategy call
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
               </div>
             </aside>
           </div>
         </div>
+
+        <FrontlineAllyBand />
       </article>
 
       {related.length > 0 && (
