@@ -151,8 +151,25 @@
   animation: ken-burns 14s ease-out infinite alternate;
 }
 
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-grow-x {
+  transform-origin: left;
+  animation: grow-x 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-track-dot, .animate-ken-burns, .animate-pulse-ring, .animate-float, .animate-float-delayed, .animate-float-slow {
+  .hero-rise, .animate-grow-x, .animate-track-dot, .animate-ken-burns, .animate-pulse-ring, .animate-float, .animate-float-delayed, .animate-float-slow {
     animation: none;
   }
 }
