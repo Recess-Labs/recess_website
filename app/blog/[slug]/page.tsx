@@ -2,130 +2,361 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ArrowRight, ExternalLink } from "lucide-react"
+import { Content } from "v0-cms/react"
 import { PageWrapper } from "@/components/page-wrapper"
-import { FadeInSection } from "@/components/fade-in-section"
-import { blogPosts, getBlogPost } from "@/lib/blog-data"
-import { BlogContent } from "@/components/blog/blog-content"
+import { SharedCTA } from "@/components/shared-cta"
+import { BlogCard, formatPostDate } from "@/components/blog/blog-card"
+import { InlineCta, SidebarCta } from "@/components/blog/article-cta"
+import {
+  getAuthor,
+  getCategory,
+  getIndustryLinks,
+  getPost,
+  getPublishedPosts,
+  getRelatedPosts,
+  SITE_URL,
+  splitSections,
+} from "@/lib/blog"
+
+const PROSE =
+  "blog-prose text-base leading-relaxed text-foreground/85 md:text-[1.0625rem] md:leading-8"
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }))
+  const posts = await getPublishedPosts()
+  return posts.map((post) => ({ slug: post.slug }))
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const post = getBlogPost(slug)
-  if (!post) return { title: "Post Not Found" }
+  const post = await getPost(slug)
+  if (!post) return { title: "Post not found | Recess" }
+  const author = await getAuthor(post.data.author)
+  const title = post.data.seoTitle ?? `${post.data.title} | Recess`
   return {
-    title: `${post.title} | Recess Blog`,
-    description: post.excerpt,
+    title: { absolute: title },
+    description: post.data.description,
+    keywords: [post.data.keyword, ...(post.data.tags ?? [])].filter(Boolean) as string[],
+    alternates: { canonical: `/blog/${post.slug}` },
+    authors: author ? [{ name: author.data.name }] : undefined,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [post.coverImage],
+      type: "article",
+      url: `/blog/${post.slug}`,
+      title: post.data.title,
+      description: post.data.description,
+      images: post.data.image ? [{ url: post.data.image, alt: post.data.imageAlt ?? post.data.title }] : undefined,
+      publishedTime: post.data.date,
+      modifiedTime: post.data.updated ?? post.data.date,
+      authors: author ? [author.data.name] : undefined,
+      section: getCategory(post.data.category).label,
     },
+    twitter: { card: "summary_large_image", title: post.data.title, description: post.data.description },
   }
 }
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const post = getBlogPost(slug)
+  const post = await getPost(slug)
   if (!post) notFound()
+
+  const [author, reviewer, allPosts] = await Promise.all([
+    getAuthor(post.data.author),
+    getAuthor(post.data.reviewer),
+    getPublishedPosts(),
+  ])
+  const category = getCategory(post.data.category)
+  const sections = splitSections(post.body)
+  const toc = sections.filter((section) => section.heading)
+  const ctaAfter = Math.max(1, Math.floor(sections.length / 2))
+  const related = getRelatedPosts(post, allPosts)
+  const industries = getIndustryLinks(post.data.sectors)
+  const url = `${SITE_URL}/blog/${post.slug}`
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.data.title,
+        description: post.data.description,
+        abstract: post.data.answer,
+        image: post.data.image ? `${SITE_URL}${post.data.image}` : undefined,
+        datePublished: post.data.date,
+        dateModified: post.data.updated ?? post.data.date,
+        mainEntityOfPage: url,
+        url,
+        keywords: [post.data.keyword, ...(post.data.tags ?? [])].filter(Boolean).join(", "),
+        articleSection: category.label,
+        timeRequired: `PT${post.data.readingTime ?? 4}M`,
+        inLanguage: "en",
+        author: author
+          ? { "@type": "Person", name: author.data.name, jobTitle: author.data.role, worksFor: { "@id": `${SITE_URL}#organization` } }
+          : undefined,
+        reviewedBy: reviewer ? { "@type": "Person", name: reviewer.data.name, jobTitle: reviewer.data.role } : undefined,
+        publisher: { "@id": `${SITE_URL}#organization` },
+        citation: post.data.sources.map((source) => ({ "@type": "CreativeWork", name: source.label, url: source.url })),
+      },
+      { "@type": "Organization", "@id": `${SITE_URL}#organization`, name: "Recess", url: SITE_URL, logo: `${SITE_URL}/images/recess-logo-colour.png` },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.data.title, item: url },
+        ],
+      },
+      post.data.faqs.length
+        ? {
+            "@type": "FAQPage",
+            mainEntity: post.data.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }
+        : null,
+    ].filter(Boolean),
+  }
 
   return (
     <PageWrapper>
-      <article className="py-16 md:py-24 bg-background">
-        <div className="mx-auto max-w-3xl px-6">
-          <FadeInSection>
-            {/* Back link */}
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Blog
-            </Link>
-
-            {/* Category */}
-            <span className="inline-block px-3 py-1 text-xs font-medium bg-secondary rounded-full text-foreground border border-border/40 mb-4">
-              {post.category}
-            </span>
-
-            {/* Title */}
-            <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-foreground tracking-tight leading-tight text-balance">
-              {post.title}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <article>
+        <header className="bg-sky">
+          <div className="mx-auto flex max-w-4xl flex-col gap-5 px-6 pb-10 pt-8 md:pb-14 md:pt-12">
+            <nav aria-label="Breadcrumb" className="text-sm text-foreground/70">
+              <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <li>
+                  <Link href="/" className="hover:text-foreground">Home</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href="/blog" className="hover:text-foreground">Blog</Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="font-medium text-foreground">{category.label}</li>
+              </ol>
+            </nav>
+            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
+              {post.data.title}
             </h1>
-
-            {/* Author + Date */}
-            <div className="flex items-center gap-4 mt-6 mb-8">
-              <Image
-                src={post.author.image}
-                alt={post.author.name}
-                width={44}
-                height={44}
-                className="rounded-full"
-              />
-              <div>
-                <p className="text-sm font-medium text-foreground">
-                  {post.author.name}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {post.author.role} &middot;{" "}
-                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </p>
-              </div>
+            {post.data.audience && <p className="text-base text-foreground/75 md:text-lg">{post.data.audience}</p>}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-foreground/75">
+              {author && (
+                <div className="flex items-center gap-3">
+                  {author.data.avatar && (
+                    <Image
+                      src={author.data.avatar || "/placeholder.svg"}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-full object-cover"
+                    />
+                  )}
+                  <div className="flex flex-col">
+                    <span className="font-semibold text-foreground">{author.data.name}</span>
+                    <span className="text-xs">{author.data.role}</span>
+                  </div>
+                </div>
+              )}
+              <span className="hidden h-8 w-px bg-foreground/15 sm:block" aria-hidden="true" />
+              <span>
+                <time dateTime={post.data.date ?? ""}>{formatPostDate(post.data.date ?? "")}</time> · {post.data.readingTime ?? 4} min read
+              </span>
+              {reviewer && (
+                <span className="rounded-full bg-background/70 px-3 py-1 text-xs">
+                  Clinically reviewed by <strong className="font-semibold text-foreground">{reviewer.data.name}</strong>
+                </span>
+              )}
             </div>
+          </div>
+        </header>
 
-            {/* Cover Image */}
-            <div className="rounded-xl overflow-hidden border border-border/40 mb-12">
+        <div className="mx-auto max-w-6xl px-6">
+          {post.data.image && (
+            <div className="relative -mt-2 aspect-[16/9] overflow-hidden rounded-3xl bg-secondary md:mt-8">
               <Image
-                src={post.coverImage}
-                alt={post.title}
-                width={1200}
-                height={630}
-                className="w-full h-auto"
+                src={post.data.image || "/placeholder.svg"}
+                alt={post.data.imageAlt ?? ""}
+                fill
                 priority
+                sizes="(min-width: 1152px) 1104px, 100vw"
+                className="object-cover"
               />
             </div>
-          </FadeInSection>
+          )}
 
-          {/* Article Content */}
-          <FadeInSection>
-            <BlogContent content={post.content} />
-          </FadeInSection>
-
-          {/* CTA */}
-          <FadeInSection>
-            <div className="mt-16 p-8 md:p-10 rounded-2xl bg-foreground text-background text-center">
-              <h3 className="font-serif text-xl md:text-2xl font-bold">
-                Ready to move from burnout management to trauma load stabilization?
-              </h3>
-              <p className="mt-3 text-sm text-background/70 max-w-md mx-auto">
-                Learn how Recess helps organizations in healthcare, education, and public safety protect their workforce at the nervous system level.
-              </p>
-              <Button
-                asChild
-                className="mt-6 rounded-full font-serif font-semibold px-8 bg-background text-foreground hover:bg-background/90"
+          <div className="flex flex-col gap-10 py-10 lg:flex-row lg:gap-14 md:py-14">
+            <div className="min-w-0 lg:flex-1">
+              <section
+                aria-labelledby="short-answer"
+                className="flex flex-col gap-2 rounded-3xl border-2 border-mint bg-mint/25 p-5 md:p-7"
               >
-                <Link href="/get-started">Schedule Free Strategy Call</Link>
-              </Button>
+                <h2 id="short-answer" className="text-xs font-semibold uppercase tracking-wide text-foreground/70">
+                  The short answer
+                </h2>
+                <p className="text-base leading-relaxed text-foreground md:text-lg">{post.data.answer}</p>
+              </section>
+
+              {toc.length > 2 && (
+                <nav aria-label="In this article" className="mt-6 rounded-3xl border border-border p-5 lg:hidden">
+                  <details>
+                    <summary className="cursor-pointer font-serif font-semibold text-foreground">In this article</summary>
+                    <ol className="mt-3 flex flex-col gap-2 text-sm">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} className="text-muted-foreground hover:text-foreground">{item.heading}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                </nav>
+              )}
+
+              <div className="mt-8">
+                {sections.map((section, index) => (
+                  <div key={section.id ?? `intro-${index}`}>
+                    {section.heading && (
+                      <h2
+                        id={section.id ?? undefined}
+                        className="mt-10 scroll-mt-28 font-serif text-2xl font-bold leading-snug text-foreground text-balance md:text-3xl"
+                      >
+                        {section.heading}
+                      </h2>
+                    )}
+                    {section.body && <Content markdown={section.body} className={PROSE} />}
+                    {index === ctaAfter - 1 && sections.length > 3 && <InlineCta variant={post.data.cta} />}
+                  </div>
+                ))}
+              </div>
+
+              {post.data.faqs.length > 0 && (
+                <section aria-labelledby="faq" className="mt-12 flex flex-col gap-4">
+                  <h2 id="faq" className="scroll-mt-28 font-serif text-2xl font-bold text-foreground md:text-3xl">
+                    Frequently asked questions
+                  </h2>
+                  <div className="flex flex-col gap-3">
+                    {post.data.faqs.map((faq) => (
+                      <details key={faq.question} className="group rounded-2xl border border-border bg-card p-5 open:bg-secondary/40">
+                        <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-foreground">
+                          <h3 className="text-base leading-snug">{faq.question}</h3>
+                          <span className="mt-0.5 text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                        </summary>
+                        <p className="mt-3 leading-relaxed text-foreground/80">{faq.answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <InlineCta variant={post.data.cta} />
+
+              {post.data.sources.length > 0 && (
+                <section aria-labelledby="sources" className="flex flex-col gap-3 border-t border-border pt-8">
+                  <h2 id="sources" className="font-serif text-xl font-bold text-foreground">Sources</h2>
+                  <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                    {post.data.sources.map((source) => (
+                      <li key={source.url + source.label}>
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline underline decoration-border underline-offset-4 hover:text-foreground hover:decoration-foreground"
+                        >
+                          {source.label}
+                          <ExternalLink className="ml-1 inline size-3" aria-hidden="true" />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {author && (
+                <section aria-label="About the author" className="mt-10 flex flex-col gap-4 rounded-3xl bg-secondary/60 p-5 sm:flex-row md:p-7">
+                  {author.data.avatar && (
+                    <Image src={author.data.avatar || "/placeholder.svg"} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" />
+                  )}
+                  <div className="flex flex-col gap-1">
+                    <p className="font-serif text-lg font-semibold text-foreground">{author.data.name}</p>
+                    <p className="text-sm text-muted-foreground">{author.data.role}</p>
+                    {author.data.bio && <p className="mt-1 text-sm leading-relaxed text-foreground/80">{author.data.bio}</p>}
+                  </div>
+                </section>
+              )}
             </div>
-          </FadeInSection>
+
+            <aside className="flex flex-col gap-6 lg:w-72 lg:shrink-0">
+              <div className="flex flex-col gap-6 lg:sticky lg:top-28">
+                {toc.length > 2 && (
+                  <nav aria-label="On this page" className="hidden flex-col gap-3 lg:flex">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">On this page</p>
+                    <ol className="flex flex-col gap-2 border-l border-border text-sm">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a href={`#${item.id}`} className="-ml-px block border-l border-transparent pl-4 text-muted-foreground hover:border-foreground hover:text-foreground">
+                            {item.heading}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                )}
+                <SidebarCta />
+                {industries.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    {industries.map((industry) => (
+                      <Link
+                        key={industry.href}
+                        href={industry.href}
+                        className="inline-flex items-center justify-between gap-2 rounded-2xl border border-border px-4 py-3 text-sm font-medium text-foreground hover:border-foreground"
+                      >
+                        {industry.label}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </aside>
+          </div>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related" className="bg-secondary/40">
+          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-14">
+            <h2 id="related" className="font-serif text-2xl font-bold text-foreground md:text-3xl">Keep reading</h2>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => {
+                const itemCategory = getCategory(item.data.category)
+                return (
+                  <li key={item.slug}>
+                    <BlogCard
+                      post={{
+                        slug: item.slug,
+                        title: item.data.title,
+                        description: item.data.description ?? "",
+                        image: item.data.image ?? "/images/frontline-workers.jpg",
+                        imageAlt: item.data.imageAlt ?? "",
+                        categoryLabel: itemCategory.label,
+                        categorySlug: itemCategory.slug,
+                        date: item.data.date ?? "",
+                        readingTime: item.data.readingTime ?? 4,
+                        sectors: item.data.sectors,
+                      }}
+                    />
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <SharedCTA />
     </PageWrapper>
   )
 }

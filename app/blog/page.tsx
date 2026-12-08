@@ -1,35 +1,117 @@
 import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 import { PageWrapper } from "@/components/page-wrapper"
-import { FadeInSection } from "@/components/fade-in-section"
 import { SharedCTA } from "@/components/shared-cta"
 import { BlogGrid } from "@/components/blog/blog-grid"
+import { formatPostDate, type BlogCardData } from "@/components/blog/blog-card"
+import { getCategory, getPublishedPosts, SITE_URL } from "@/lib/blog"
 
 export const metadata: Metadata = {
-  title: "The Recess Blog | Science, Strategy & Workforce Stability",
+  title: { absolute: "Blog: Frontline Staff Wellbeing, EAPs and Burnout | Recess" },
   description:
-    "Science, strategy, and workforce stability in high-exposure environments. Insights from the Recess team.",
+    "Evidence-based guides on EAP alternatives, secondary traumatic stress, burnout and turnover for leaders of nurses, teachers, first responders and care staff.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "The Recess Blog",
+    description: "Evidence-based guides for leaders who support frontline staff after hard shifts.",
+  },
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedPosts()
+  const cards: BlogCardData[] = posts.map((post) => {
+    const category = getCategory(post.data.category)
+    return {
+      slug: post.slug,
+      title: post.data.title,
+      description: post.data.description ?? "",
+      image: post.data.image ?? "/images/frontline-workers.jpg",
+      imageAlt: post.data.imageAlt ?? "",
+      categoryLabel: category.label,
+      categorySlug: category.slug,
+      date: post.data.date ?? "",
+      readingTime: post.data.readingTime ?? 4,
+      sectors: post.data.sectors,
+    }
+  })
+  const lead = cards.find((card) => posts.find((post) => post.slug === card.slug)?.data.featured) ?? cards[0]
+  const rest = cards.filter((card) => card.slug !== lead?.slug)
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog#blog`,
+    name: "The Recess Blog",
+    url: `${SITE_URL}/blog`,
+    publisher: { "@type": "Organization", name: "Recess", url: SITE_URL },
+    blogPost: cards.map((card) => ({
+      "@type": "BlogPosting",
+      headline: card.title,
+      url: `${SITE_URL}/blog/${card.slug}`,
+      datePublished: card.date,
+    })),
+  }
+
   return (
     <PageWrapper>
-      <section className="py-20 md:py-28 bg-background">
-        <div className="mx-auto max-w-7xl px-6">
-          <FadeInSection>
-            <div className="text-center mb-16">
-              <p className="text-sm font-medium text-accent tracking-wide uppercase mb-3">
-                Resources
-              </p>
-              <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight text-balance">
-                The Recess Blog
-              </h1>
-              <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Science, strategy, and workforce stability in high-exposure environments.
-              </p>
-            </div>
-          </FadeInSection>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <section className="bg-sky">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-14 md:py-20">
+          <div className="flex max-w-2xl flex-col gap-4">
+            <p className="text-sm font-medium uppercase tracking-wide text-foreground/60">The Recess Blog</p>
+            <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
+              What frontline staff need after the hardest shifts
+            </h1>
+            <p className="text-lg leading-relaxed text-foreground/75 text-pretty">
+              Plain-English, sourced guides on EAPs, secondary trauma, burnout and turnover.
+            </p>
+          </div>
 
-          <BlogGrid />
+          {lead && (
+            <article className="group relative flex flex-col overflow-hidden rounded-3xl bg-background shadow-sm md:flex-row">
+              <div className="relative aspect-[16/10] md:aspect-auto md:w-1/2">
+                <Image
+                  src={lead.image || "/placeholder.svg"}
+                  alt={lead.imageAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-col gap-4 p-6 md:w-1/2 md:p-10">
+                <span className="w-fit rounded-full bg-mint px-3 py-1 text-xs font-semibold text-foreground">
+                  Start here
+                </span>
+                <h2 className="font-serif text-2xl font-bold leading-snug text-foreground text-balance md:text-3xl">
+                  <Link href={`/blog/${lead.slug}`} className="after:absolute after:inset-0">
+                    {lead.title}
+                  </Link>
+                </h2>
+                <p className="leading-relaxed text-muted-foreground">{lead.description}</p>
+                <div className="mt-auto flex items-center justify-between gap-4 text-sm text-muted-foreground">
+                  <span>
+                    {lead.categoryLabel} · {formatPostDate(lead.date)} · {lead.readingTime} min
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-foreground">
+                    Read
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </article>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-background">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-14 md:py-20">
+          <h2 className="font-serif text-2xl font-bold text-foreground md:text-3xl">All posts</h2>
+          <BlogGrid posts={rest} />
         </div>
       </section>
 

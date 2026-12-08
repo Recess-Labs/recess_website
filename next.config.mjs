@@ -3,6 +3,7 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  outputFileTracingIncludes: { "/**": ["./.v0-cms/**/*.md"] },
   images: {
     unoptimized: true,
   },
