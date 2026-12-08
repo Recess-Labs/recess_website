@@ -26,8 +26,8 @@ export function IndustryHero({ industry }: { industry: Industry }) {
           </ol>
         </nav>
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-center lg:gap-14">
-          <div className="flex flex-col gap-4 sm:gap-5 lg:w-[calc(54%-1.75rem)]">
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:gap-8 lg:gap-14">
+          <div className="flex flex-col gap-4 sm:gap-5 md:w-[calc(56%-1rem)] lg:w-[calc(54%-1.75rem)]">
             <p className="hero-rise inline-flex w-fit items-center gap-2 rounded-full bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground sm:text-sm">
               <span className="relative flex size-2" aria-hidden="true">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
@@ -36,19 +36,19 @@ export function IndustryHero({ industry }: { industry: Industry }) {
               {industry.shortName}
             </p>
             <h1
-              className="hero-rise text-balance font-serif text-[1.85rem] font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]"
+              className="hero-rise text-balance font-serif text-[1.85rem] font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-[2.5rem] lg:text-[3.4rem]"
               style={{ animationDelay: "80ms" }}
             >
               {industry.h1}
             </h1>
             <p
-              className="hero-rise text-pretty text-base leading-relaxed text-foreground/80 sm:text-lg"
+              className="hero-rise text-pretty text-base leading-relaxed text-foreground/80 sm:text-lg md:text-base lg:text-lg"
               style={{ animationDelay: "160ms" }}
             >
               {pain}
             </p>
             <div
-              className="hero-rise hidden flex-row items-center gap-6 pt-1 lg:flex"
+              className="hero-rise hidden flex-row flex-wrap items-center gap-x-6 gap-y-3 pt-1 md:flex"
               style={{ animationDelay: "240ms" }}
             >
               <BookCta />
@@ -56,26 +56,26 @@ export function IndustryHero({ industry }: { industry: Industry }) {
             </div>
           </div>
 
-          <figure className="hero-rise relative lg:w-[calc(46%-1.75rem)]" style={{ animationDelay: "200ms" }}>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-foreground/10 sm:aspect-[16/9] lg:aspect-[4/5]">
+          <figure className="hero-rise relative md:w-[calc(44%-1rem)] lg:w-[calc(46%-1.75rem)]" style={{ animationDelay: "200ms" }}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-foreground/10 sm:aspect-[16/9] md:aspect-[4/5]">
               <Image
                 src={industry.image.src}
                 alt={industry.image.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes="(min-width: 768px) 45vw, 100vw"
                 className="animate-ken-burns object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-foreground/85 to-transparent" aria-hidden="true" />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                <span className="text-pretty font-serif text-base font-semibold leading-snug text-primary-foreground sm:text-2xl">
+                <span className="text-pretty font-serif text-base font-semibold leading-snug text-primary-foreground sm:text-2xl md:text-lg lg:text-2xl">
                   {industry.image.caption}
                 </span>
               </figcaption>
             </div>
 
             <div
-              className="animate-float absolute right-3 top-3 flex items-center gap-2 rounded-2xl bg-background px-3 py-2 shadow-lg sm:right-4 sm:top-4 sm:px-4 sm:py-3 lg:-right-4 lg:top-6"
+              className="animate-float absolute right-3 top-3 flex items-center gap-2 rounded-2xl bg-background px-3 py-2 shadow-lg sm:right-4 sm:top-4 sm:px-4 sm:py-3 md:-right-3 md:top-5 lg:-right-4 lg:top-6"
               aria-hidden="true"
             >
               <span className="flex size-7 items-center justify-center rounded-full bg-butter sm:size-8">
@@ -98,7 +98,7 @@ export function IndustryHero({ industry }: { industry: Industry }) {
           </figure>
 
           <div
-            className="hero-rise -mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6 lg:hidden"
+            className="hero-rise -mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6 md:hidden"
             style={{ animationDelay: "280ms" }}
           >
             <BookCta className="w-full sm:w-auto" />

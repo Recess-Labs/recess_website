@@ -19,8 +19,8 @@ const LEVEL_TEXT: Record<Level, string> = { yes: "Yes", some: "Sometimes", no: "
 function Mark({ level, highlight }: { level: Level; highlight: boolean }) {
   if (level === "yes") {
     return (
-      <span className={`flex size-7 items-center justify-center rounded-full ${highlight ? "bg-mint" : "bg-foreground/10"}`}>
-        <Check className="size-4 text-foreground" strokeWidth={3} aria-hidden="true" />
+      <span className={`flex size-7 items-center justify-center rounded-full ${highlight ? "bg-background shadow-sm" : "bg-foreground/10"}`}>
+        <Check className={`size-4 ${highlight ? "text-accent" : "text-foreground"}`} strokeWidth={3} aria-hidden="true" />
         <span className="sr-only">{LEVEL_TEXT[level]}</span>
       </span>
     )
@@ -41,66 +41,83 @@ function Mark({ level, highlight }: { level: Level; highlight: boolean }) {
   )
 }
 
+const GRID = "grid grid-cols-[repeat(3,minmax(0,1fr))_5rem] sm:grid-cols-[minmax(0,1fr)_5.5rem_5.5rem_5.5rem_7rem]"
+
+const MARK_PLACEMENT = [
+  "col-start-1 row-start-2 sm:col-start-2 sm:row-start-1",
+  "col-start-2 row-start-2 sm:col-start-3 sm:row-start-1",
+  "col-start-3 row-start-2 sm:col-start-4 sm:row-start-1",
+] as const
+
 function Comparison() {
+  const alternatives = COLUMNS.slice(0, -1)
+
   return (
-    <div className="overflow-hidden rounded-3xl bg-background shadow-sm ring-1 ring-foreground/10">
-      <table className="w-full table-fixed border-collapse text-left">
-        <caption className="sr-only">How Recess compares with an EAP line, training and debriefs</caption>
-        <colgroup>
-          <col />
-          <col className="w-11 sm:w-24" />
-          <col className="w-11 sm:w-24" />
-          <col className="w-11 sm:w-24" />
-          <col className="w-14 sm:w-28" />
-        </colgroup>
-        <thead>
-          <tr>
-            <th scope="col" className="p-3 sm:p-5">
-              <span className="sr-only">What your support needs to do</span>
-            </th>
-            {COLUMNS.map((col, i) => {
-              const isRecess = i === COLUMNS.length - 1
-              return (
-                <th
-                  key={col}
-                  scope="col"
-                  className={`px-0.5 pb-3 pt-4 text-center align-bottom text-[11px] font-semibold leading-tight sm:px-2 sm:text-sm ${
-                    isRecess ? "rounded-t-2xl bg-foreground font-serif text-mint" : "text-muted-foreground"
-                  }`}
-                >
-                  {col}
-                </th>
-              )
-            })}
-          </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((row, r) => (
-            <tr key={row.label} className="border-t border-foreground/10">
-              <th scope="row" className="py-3 pl-3 pr-2 text-[13px] font-medium leading-snug text-foreground sm:py-4 sm:pl-6 sm:text-base">
-                {row.label}
-              </th>
-              {row.values.map((level, i) => {
-                const isRecess = i === row.values.length - 1
-                const isLast = r === ROWS.length - 1
-                return (
-                  <td
-                    key={COLUMNS[i]}
-                    className={`py-3 sm:py-4 ${isRecess ? `bg-foreground ${isLast ? "rounded-b-2xl" : ""}` : ""}`}
-                  >
-                    <span className="flex justify-center">
-                      <Mark level={level} highlight={isRecess} />
-                    </span>
-                  </td>
-                )
-              })}
-            </tr>
+    <div
+      role="table"
+      aria-label="How Recess compares with an EAP line, training and debriefs"
+      className="overflow-hidden rounded-3xl bg-background shadow-sm ring-1 ring-foreground/10"
+    >
+      <div role="rowgroup">
+        <div role="row" className={GRID}>
+          <div role="columnheader" className="hidden sm:block">
+            <span className="sr-only">What your support needs to do</span>
+          </div>
+          {alternatives.map((col) => (
+            <div
+              key={col}
+              role="columnheader"
+              className="flex items-end justify-center px-1 pb-3 pt-5 text-center text-xs font-semibold leading-tight text-muted-foreground sm:text-sm"
+            >
+              {col}
+            </div>
           ))}
-        </tbody>
-      </table>
+          <div
+            role="columnheader"
+            className="flex items-end justify-center rounded-t-2xl bg-accent px-1 pb-3 pt-5 font-serif text-sm font-bold text-accent-foreground sm:text-base"
+          >
+            Recess
+          </div>
+        </div>
+      </div>
+
+      <div role="rowgroup">
+        {ROWS.map((row, r) => {
+          const isLast = r === ROWS.length - 1
+          const recessLevel = row.values[row.values.length - 1]
+          return (
+            <div key={row.label} role="row" className={GRID}>
+              <div
+                role="rowheader"
+                className="col-span-3 col-start-1 row-start-1 border-t border-foreground/10 px-4 pb-2 pt-4 text-sm font-medium leading-snug text-foreground text-pretty sm:col-span-1 sm:flex sm:items-center sm:py-4 sm:pl-6 sm:pr-3 sm:text-base"
+              >
+                {row.label}
+              </div>
+              {row.values.slice(0, -1).map((level, i) => (
+                <div
+                  key={COLUMNS[i]}
+                  role="cell"
+                  className={`flex items-center justify-center pb-4 sm:border-t sm:border-foreground/10 sm:py-4 ${MARK_PLACEMENT[i]}`}
+                >
+                  <Mark level={level} highlight={false} />
+                </div>
+              ))}
+              <div
+                role="cell"
+                className={`col-start-4 row-span-2 row-start-1 flex items-center justify-center border-t border-accent-foreground/20 bg-accent sm:col-start-5 sm:row-span-1 ${
+                  isLast ? "rounded-b-2xl" : ""
+                }`}
+              >
+                <Mark level={recessLevel} highlight />
+              </div>
+            </div>
+          )
+        })}
+      </div>
+
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-foreground/10 px-4 py-3 text-xs text-muted-foreground sm:px-6">
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-mint" aria-hidden="true" /> Yes
+          <span className="size-2.5 rounded-full bg-accent" aria-hidden="true" /> Yes
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-butter" aria-hidden="true" /> Sometimes
