@@ -5,7 +5,7 @@ import { BusinessCaseLink } from "@/components/industry/business-case-link"
 import { SHARED, type Industry, type CaseItem } from "@/lib/industries"
 
 function tenTimes(figure: string) {
-  const match = figure.match(/^([^\d]*)([\d,]+)(.*)$/)
+  const match = figure.match(/^([£$€])([\d,]+)(.*)$/)
   if (!match) return null
   const [, prefix, digits, suffix] = match
   const value = Number(digits.replace(/,/g, "")) * 10

@@ -550,7 +550,10 @@ export const INDUSTRIES: Industry[] = [
     caseHeading: "The business case for supporting school staff",
     caseItems: [
       {
-        title: "What one leaver costs",
+        title: "Who's close to leaving",
+        figure: "29%",
+        figureNote:
+          "of UK education staff have tried to leave or change role because of their mental health (Teacher Wellbeing Index 2025). Each one means supply cover and recruitment.",
         text: "A teacher who leaves mid-year means supply cover, recruitment and training a replacement, and pupils lose the adult they trusted. We'll work out your number with you on the call.",
       },
       {
@@ -859,7 +862,10 @@ export const INDUSTRIES: Industry[] = [
     caseHeading: "The business case for supporting aid workers",
     caseItems: [
       {
-        title: "What one leaver costs",
+        title: "What the field costs your people",
+        figure: "24%",
+        figureNote:
+          "of aid workers in a South Sudan study had signs of post-traumatic stress. Each leaver means new recruitment, security training and lost community trust.",
         text: "Recruitment, security and safety training, and lost relationships with the communities you serve. We'll work out your number with you on the call.",
       },
       {
