@@ -19,7 +19,7 @@ export const SHARED = {
 
 export type Stat = { value: string; label: string; source: string }
 export type Step = { title: string; text: string }
-export type CaseItem = { title: string; text: string }
+export type CaseItem = { title: string; text: string; figure?: string; figureNote?: string }
 export type Faq = { q: string; a: string }
 
 export type Industry = {
@@ -141,6 +141,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "£8,000+",
+        figureNote: "to replace one care worker in the UK (Joseph Rowntree Foundation, 2026)",
         text: "More than £8,000 per care worker. The Joseph Rowntree Foundation, a UK research charity, found median costs of £800 to recruit, £884 to train, £3,684 in agency cover, and £3,288 in lost time while a new worker learns the job (2026). We'll work out your number with you on the call.",
       },
       {
@@ -238,6 +240,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "$60,090",
+        figureNote: "to replace one bedside nurse in the US (NSI Nursing Solutions, 2026). Up to £12,000 in the NHS.",
         text: "About $60,090 per bedside nurse in the US (NSI Nursing Solutions, 2026). In the UK, NHS analysis puts the cost of replacing a fully trained nurse at up to £12,000. We'll work out your number with you on the call.",
       },
       {
@@ -338,6 +342,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "$60,090",
+        figureNote: "to replace one nurse in a US hospital, a healthcare benchmark (NSI Nursing Solutions, 2026). Mental health services lose staff fastest.",
         text: "As a healthcare benchmark, replacing one nurse costs a US hospital about $60,090 (NSI Nursing Solutions, 2026), and NHS analysis puts it at up to £12,000 in the UK. Mental health services lose staff faster than any other part of healthcare. We'll work out your number with you on the call.",
       },
       {
@@ -442,6 +448,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "£12,000",
+        figureNote: "to replace one trained nurse in the NHS, a benchmark. Social work adds agency cover on top.",
         text: "Each social worker who leaves means recruitment, a long induction and agency cover, which costs more and stays for less time. As a benchmark from healthcare, NHS analysis puts the cost of replacing one trained nurse at up to £12,000. We'll work out your number with you on the call.",
       },
       {
@@ -644,6 +652,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "£12,000",
+        figureNote: "to replace one trained nurse in the NHS, a benchmark. Responders take years longer to train.",
         text: "Experienced officers, paramedics and firefighters take years to train. As a benchmark from healthcare, replacing one trained nurse costs up to £12,000 in the NHS and about $60,090 in a US hospital. We'll work out your number with you on the call.",
       },
       {
@@ -744,6 +754,8 @@ export const INDUSTRIES: Industry[] = [
     caseItems: [
       {
         title: "What one leaver costs",
+        figure: "£12,000",
+        figureNote: "to replace one trained nurse in the NHS, a benchmark. Add sick leave after assaults and overtime.",
         text: "Sick leave after assaults, overtime to cover gaps, and constant recruitment. As a benchmark from healthcare, replacing one trained nurse costs up to £12,000 in the NHS and about $60,090 in a US hospital. We'll work out your number with you on the call.",
       },
       {

@@ -57,7 +57,7 @@ export function IndustryHero({ industry }: { industry: Industry }) {
           </div>
 
           <figure className="hero-rise relative lg:w-[calc(46%-1.75rem)]" style={{ animationDelay: "200ms" }}>
-            <div className="relative aspect-[16/11] overflow-hidden rounded-3xl bg-foreground/10 lg:aspect-[4/5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-foreground/10 sm:aspect-[16/9] lg:aspect-[4/5]">
               <Image
                 src={industry.image.src}
                 alt={industry.image.alt}
@@ -75,7 +75,7 @@ export function IndustryHero({ industry }: { industry: Industry }) {
             </div>
 
             <div
-              className="animate-float absolute -top-3 right-3 flex items-center gap-2 rounded-2xl bg-background px-3 py-2 shadow-lg sm:-right-4 sm:top-6 sm:px-4 sm:py-3"
+              className="animate-float absolute right-3 top-3 flex items-center gap-2 rounded-2xl bg-background px-3 py-2 shadow-lg sm:right-4 sm:top-4 sm:px-4 sm:py-3 lg:-right-4 lg:top-6"
               aria-hidden="true"
             >
               <span className="flex size-7 items-center justify-center rounded-full bg-butter sm:size-8">
@@ -87,7 +87,7 @@ export function IndustryHero({ industry }: { industry: Industry }) {
               </span>
             </div>
             <div
-              className="animate-float-delayed absolute -left-2 top-1/3 hidden items-center gap-2 rounded-2xl bg-background px-3 py-2 shadow-lg sm:-left-5 sm:flex sm:px-4 sm:py-3"
+              className="animate-float-delayed absolute -left-5 top-1/3 hidden items-center gap-2 rounded-2xl bg-background px-4 py-3 shadow-lg lg:flex"
               aria-hidden="true"
             >
               <span className="flex size-8 items-center justify-center rounded-full bg-mint">

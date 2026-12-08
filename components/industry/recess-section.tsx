@@ -1,13 +1,14 @@
 import Image from "next/image"
-import { CheckCircle2, Timer, TrendingUp, Lock, Smartphone, LineChart } from "lucide-react"
+import { CheckCircle2, Timer, TrendingUp, Lock, Smartphone, LineChart, HeartHandshake } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 import { splitIntro } from "@/components/industry/industry-utils"
 import type { Industry } from "@/lib/industries"
 
 const FEATURES = [
-  { icon: Smartphone, title: "Check in", text: "A few taps after a hard moment.", bg: "bg-sky" },
-  { icon: Timer, title: "Reset in 10 minutes", text: "Guided, right there on shift.", bg: "bg-butter" },
-  { icon: LineChart, title: "See strain early", text: "Anonymous team trends for leaders.", bg: "bg-rose" },
+  { icon: Timer, title: "Reset on shift", text: "10 guided minutes after a hard moment.", bg: "bg-butter" },
+  { icon: Smartphone, title: "Skills that stick", text: "Practised every week, not once a year.", bg: "bg-sky" },
+  { icon: HeartHandshake, title: "Follow-up after incidents", text: "Routes people to your EAP when needed.", bg: "bg-mint" },
+  { icon: LineChart, title: "Early warning", text: "Anonymous team trends for leaders.", bg: "bg-rose" },
 ]
 
 function PhoneStage() {
@@ -62,14 +63,14 @@ export function RecessSection({ industry }: { industry: Industry }) {
 
   return (
     <section aria-labelledby="recess-heading" className="overflow-hidden bg-foreground px-4 py-16 text-primary-foreground sm:px-6 md:py-24">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-center md:gap-16">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-center md:gap-10 lg:gap-16">
         <FadeInSection className="flex flex-col gap-5 md:order-2 md:w-1/2">
           <p className="inline-flex w-fit items-center gap-2 rounded-full bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-mint sm:text-sm">
             <span className="size-1.5 rounded-full bg-mint" aria-hidden="true" />
             Meet Recess
           </p>
           <h2 id="recess-heading" className="text-balance font-serif text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            A reset in their pocket. <span className="text-mint">A signal for you.</span>
+            One system for every hard moment. <span className="text-mint">Not another thing on the list.</span>
           </h2>
           {recess ? (
             <p className="text-pretty text-base leading-relaxed text-primary-foreground/80 sm:text-lg">{recess}</p>
@@ -81,11 +82,11 @@ export function RecessSection({ industry }: { industry: Industry }) {
         </FadeInSection>
       </div>
 
-      <ul className="mx-auto mt-10 grid max-w-6xl gap-3 md:mt-16 md:grid-cols-3 md:gap-4">
+      <ul className="mx-auto mt-10 grid max-w-6xl gap-3 sm:grid-cols-2 md:mt-16 md:gap-4 lg:grid-cols-4">
         {FEATURES.map((feature, i) => (
           <li key={feature.title}>
             <FadeInSection delay={i * 90} className="h-full">
-              <div className="flex h-full items-center gap-4 rounded-2xl bg-primary-foreground/[0.07] p-4 sm:p-5">
+              <div className="flex h-full items-center gap-4 rounded-2xl bg-primary-foreground/[0.07] p-4 sm:flex-col sm:items-start sm:p-5">
                 <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${feature.bg}`}>
                   <feature.icon className="size-5 text-foreground" aria-hidden="true" />
                 </span>
