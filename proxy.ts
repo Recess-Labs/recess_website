@@ -19,5 +19,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/uk", "/eu", "/intl"],
+  matcher: ["/", "/uk", "/eu", "/anz", "/intl"],
 }

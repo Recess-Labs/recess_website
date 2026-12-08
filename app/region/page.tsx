@@ -4,7 +4,7 @@ import { RegionPicker } from "@/components/regional/region-picker"
 
 export const metadata: Metadata = {
   title: "Choose your region",
-  description: "Pick the Recess site for where you work: the US and Americas, the United Kingdom, Europe or International.",
+  description: "Pick the Recess site for where you work: US & Canada, the United Kingdom, Europe, Australia & New Zealand, or Africa, Asia & the Middle East.",
   alternates: { canonical: "/region" },
 }
 

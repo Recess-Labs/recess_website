@@ -140,7 +140,7 @@ const layers = (r: RegionId) => {
   ]
 }
 
-const content: Record<RegionId, HomeContent> = {
+const content: Record<Exclude<RegionId, "anz">, HomeContent> = {
   us: {
     metaTitle: "Recess | Emotional infrastructure for trauma-exposed workforces",
     metaDescription:
@@ -521,7 +521,7 @@ const content: Record<RegionId, HomeContent> = {
   },
 
   intl: {
-    metaTitle: "Recess International | Emotional infrastructure for frontline teams",
+    metaTitle: "Recess | Emotional infrastructure for frontline teams in Africa, Asia & the Middle East",
     metaDescription:
       "Your people carry everyone else's worst days. Then they leave. Recess gives frontline staff in care, health, education, emergency services and field teams a ten-minute way to put the load down during the shift.",
     hero: {
@@ -586,9 +586,9 @@ const content: Record<RegionId, HomeContent> = {
       title: "Built to support psychosocial risk management under ISO 45003.",
       body: "ISO 45003 is the international standard for psychological health and safety at work. Recess gives you a control that reaches staff during the shift, plus the trend data to show it's being used.",
       chain: [
-        { label: "Australia", text: "Employers must now identify and control psychosocial hazards under WHS regulations (Safe Work Australia, Comcare)." },
+        { label: "Hospital accreditation", text: "Accreditors, including JCI, expect hospitals to run a staff health and safety programme." },
         { label: "Boards and funders", text: "They want evidence that duty of care is more than a policy." },
-        { label: "Everywhere else", text: "Health and education workforces are short-staffed almost everywhere." },
+        { label: "Field teams", text: "NGOs and international employers owe a duty of care to staff working in hard places." },
       ],
       disclaimer: "Recess supports psychosocial risk management. It isn't a certification.",
     },
@@ -604,7 +604,7 @@ const content: Record<RegionId, HomeContent> = {
     whyNow: {
       title: "Why now",
       items: [
-        { title: "Psychosocial hazards are regulated", text: "In Australia, employers must now identify and control psychosocial hazards under WHS regulations." },
+        { title: "Accreditors are asking", text: "Hospital accreditors, including JCI, expect a staff health and safety programme. Show yours reaches the shift." },
         { title: "Boards and funders are asking", text: "They want evidence that duty of care is more than a policy." },
         { title: "The workforce is short", text: "Health and education workforces are short-staffed almost everywhere. Keeping people is the fastest lever." },
       ],
@@ -617,6 +617,42 @@ const content: Record<RegionId, HomeContent> = {
   },
 }
 
+const intl = content.intl
+
+const anz: HomeContent = {
+  ...intl,
+  metaTitle: "Recess Australia & New Zealand | Emotional infrastructure for frontline teams",
+  metaDescription:
+    "Your people carry everyone else's worst days. Then they leave. Recess gives frontline staff in aged care, health, education, disability and emergency services a ten-minute way to put the load down during the shift.",
+  hero: {
+    ...intl.hero,
+    eyebrow: "For aged care, health, education and emergency services",
+    sectors: ["Aged care", "Hospitals & health services", "Schools", "Disability services", "Police, fire & ambulance"],
+  },
+  story: intl.story.map((s, i) => (i === 0 ? { ...s, voice: "An aged care corridor, nights" } : s)),
+  pattern: { ...intl.pattern, events: ["A death", "An assault", "A child in crisis", "A violent call-out"] },
+  system: { ...intl.system, layers: layers("anz") },
+  argument: {
+    eyebrow: "Psychosocial hazards",
+    title: "Built to help you manage psychosocial hazards at work.",
+    body: "Australian WHS laws require employers to identify and control psychosocial hazards, and New Zealand's Health and Safety at Work Act covers mental harm as well as physical. Recess gives you a control that reaches staff during the shift, plus the trend data to show it's being used.",
+    chain: [
+      { label: "Australia", text: "Employers must identify and control psychosocial hazards under WHS regulations (Safe Work Australia, Comcare)." },
+      { label: "New Zealand", text: "The Health and Safety at Work Act 2015 treats mental health as part of health and safety. WorkSafe expects psychosocial risks to be managed." },
+      { label: "Boards and funders", text: "They want evidence that duty of care is more than a policy." },
+    ],
+    disclaimer: "Recess supports psychosocial risk management. It isn't a certification or legal advice.",
+  },
+  whyNow: {
+    ...intl.whyNow,
+    items: [
+      { title: "Psychosocial hazards are regulated", text: "In Australia, employers must identify and control psychosocial hazards under WHS regulations." },
+      { title: "Mental harm counts in New Zealand", text: "Under the Health and Safety at Work Act, a duty of care covers mental health, not just physical injury." },
+      { title: "The workforce is short", text: "Aged care, health and education are short-staffed. Keeping people is the fastest lever." },
+    ],
+  },
+}
+
 export function getHomeContent(region: RegionId) {
-  return content[region]
+  return region === "anz" ? anz : content[region]
 }
