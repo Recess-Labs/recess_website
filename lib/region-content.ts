@@ -2,9 +2,9 @@ import type { RegionId } from "@/lib/regions"
 
 export const LOW_COMMIT_URL = "https://pulse.withrecess.com"
 export const BOOK_HREF = "/get-started"
-export const BOOK_LABEL = "Book a free strategy call"
+export const BOOK_LABEL = "Talk to our team"
 export const BOOK_MICROCOPY =
-  "30 minutes with a founder. You'll leave knowing where strain is building in your team and what to do about it, whether or not you work with us."
+  "20 minutes with a founder. You'll leave knowing where strain is building in your team and what to do about it, whether or not you work with us."
 
 export type Stat = { value: string; label: string; source: string }
 export type SectorCard = { name: string; headline: string; asking: string; cost: string; href: string; linkLabel: string; tone: "peach" | "sky" | "mint" | "butter" }
@@ -79,8 +79,8 @@ const sharedPlan = (spelling: "us" | "uk") => [
     title: BOOK_LABEL,
     text:
       spelling === "us"
-        ? "30 minutes with a founder. We'll look at where exposure sits in your workforce and what to do first."
-        : "30 minutes with a founder. We'll look at where the pressure sits in your teams and what to do first.",
+        ? "20 minutes with a founder. We'll look at where exposure sits in your workforce and what to do first."
+        : "20 minutes with a founder. We'll look at where the pressure sits in your teams and what to do first.",
   },
   {
     title: "Map the load",
@@ -269,7 +269,7 @@ const content: Record<Exclude<RegionId, "anz">, HomeContent> = {
     },
     finalCta: {
       title: "The next resignation is already building.",
-      body: "It started with the last hard shift nobody had time to talk about. In 30 minutes we'll show you where it's building in your team, and what to do first.",
+      body: "It started with the last hard shift nobody had time to talk about. In 20 minutes we'll show you where it's building in your team, and what to do first.",
     },
   },
 
@@ -429,7 +429,7 @@ const content: Record<Exclude<RegionId, "anz">, HomeContent> = {
       highlight: "Give them somewhere to put it down.",
       body: "Ten minutes, during the shift, to come down after hard moments. And anonymised team trends for you, so you can act on psychosocial risk early.",
       secondary: { label: "See how we handle data", href: "/privacy", external: false },
-      microcopy: "30 minutes with a founder. You'll leave with a clear first step on psychosocial risk.",
+      microcopy: "20 minutes with a founder. You'll leave with a clear first step on psychosocial risk.",
       sectors: ["Residential & elder care", "Health", "Education", "Emergency services"],
     },
     story: [
@@ -516,7 +516,7 @@ const content: Record<Exclude<RegionId, "anz">, HomeContent> = {
     },
     finalCta: {
       title: "Give your staff somewhere to put it down.",
-      body: "In 30 minutes we'll look at where psychosocial risk sits in your teams, how Recess fits your data rules, and what to do first.",
+      body: "In 20 minutes we'll look at where psychosocial risk sits in your teams, how Recess fits your data rules, and what to do first.",
     },
   },
 
@@ -612,7 +612,7 @@ const content: Record<Exclude<RegionId, "anz">, HomeContent> = {
     },
     finalCta: {
       title: "The next resignation is already building.",
-      body: "In 30 minutes we'll show you where strain is building in your team, and what to do first.",
+      body: "In 20 minutes we'll show you where strain is building in your team, and what to do first.",
     },
   },
 }

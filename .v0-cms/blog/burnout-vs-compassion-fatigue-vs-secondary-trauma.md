@@ -85,4 +85,4 @@ We built Recess for the second question, mostly. It works on the physical side o
 
 It doesn't fix staffing or workload. Nothing we build can. What it adds is a signal: leaders see stress and burnout risk across teams, which helps you tell which problem you're dealing with and where.
 
-If you're trying to work out what your team is actually facing, book a free strategy call. We'll help you think it through, whether or not Recess ends up being part of the answer.
+If you're trying to work out what your team is actually facing, talk to our team. We'll help you think it through, whether or not Recess ends up being part of the answer.

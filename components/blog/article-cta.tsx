@@ -13,14 +13,14 @@ export function InlineCta({ variant }: { variant: "strategy-call" | "champions" 
         <p className="text-sm leading-relaxed text-background/70">
           {champions
             ? "Champions help us bring Recess to their workplace."
-            : "Free 30-minute strategy call. No commitment."}
+            : "20 minutes. No pitch. We'll tell you honestly whether Recess can help."}
         </p>
       </div>
       <Link
         href={champions ? "/champions" : "/get-started"}
         className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-lilac px-5 py-3 font-serif text-sm font-semibold text-foreground transition-transform hover:scale-[1.02]"
       >
-        {champions ? "Become a Champion" : "Book a free strategy call"}
+        {champions ? "Become a Champion" : "Talk to our team"}
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </aside>
@@ -66,7 +66,7 @@ export function FrontlineAllyBand() {
               href="/get-started"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-lilac px-6 py-3.5 font-serif text-sm font-semibold text-foreground transition-transform hover:scale-[1.02]"
             >
-              Book a strategy call
+              Talk to our team
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link

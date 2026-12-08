@@ -122,7 +122,7 @@ function HowItWorks({ industry }: { industry: Industry }) {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <BookCta className="w-full sm:w-auto" />
-          <p className="text-center text-sm text-muted-foreground sm:text-left">Free, 30 minutes, with our team.</p>
+          <p className="text-center text-sm text-muted-foreground sm:text-left">Free, 20 minutes, with our team.</p>
         </div>
       </div>
     </section>

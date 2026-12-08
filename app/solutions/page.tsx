@@ -79,7 +79,7 @@ export default function SolutionsPage() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Button asChild className="rounded-full font-serif font-semibold px-7 h-12 bg-foreground text-background hover:bg-foreground/90">
-                  <Link href="/get-started">Schedule Free Strategy Call</Link>
+                  <Link href="/get-started">Talk to our team</Link>
                 </Button>
                 <Button asChild variant="outline" className="rounded-full font-serif font-semibold px-7 h-12 border-border hover:bg-[#8D7AA0] hover:text-background hover:border-[#8D7AA0] transition-all">
                   <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer">
@@ -188,7 +188,7 @@ export default function SolutionsPage() {
             </p>
             <div className="mt-6">
               <Button asChild className="rounded-full font-serif font-semibold px-7 bg-background text-foreground hover:bg-background/90 hover:scale-[1.02] transition-all">
-                <Link href="/get-started">Schedule Free Strategy Call</Link>
+                <Link href="/get-started">Talk to our team</Link>
               </Button>
             </div>
           </FadeInSection>

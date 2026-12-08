@@ -76,4 +76,4 @@ Recess gives staff a ten-minute session they can use on a break or at the end of
 
 It won't fix pay or sick pay. What it can do is support the people who are already staying.
 
-If you're looking at how to keep your team, book a free strategy call. We'll talk through what you've got in place now and whether Recess would make a real difference. If it wouldn't, we'll say so.
+If you're looking at how to keep your team, talk to our team. We'll talk through what you've got in place now and whether Recess would make a real difference. If it wouldn't, we'll say so.

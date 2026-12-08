@@ -69,4 +69,4 @@ A design note: because the research points to mental load as the likely mechanis
 
 Want to see it?
 
-If you'd like to see how a Recess session works, or have your clinical lead ask us hard questions about it, book a free strategy call. We're happy to go into as much detail as you want.
+If you'd like to see how a Recess session works, or have your clinical lead ask us hard questions about it, talk to our team. We're happy to go into as much detail as you want.

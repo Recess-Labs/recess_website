@@ -96,4 +96,4 @@ In a Teladoc Health and Employee Benefit News survey, four in ten HR leaders sai
 
 We designed Recess around the metrics above rather than around availability. Sessions are ten minutes and start with a quick face scan to read stress state, so each session produces a before-and-after signal, not just a log entry. Organizations see engagement and burnout risk across teams. Individuals' sessions stay private.
 
-If you want a second opinion on your own numbers, book a free strategy call. Send your last EAP utilization report beforehand and we'll show you what it does and doesn't tell you. No pitch deck.
+If you want a second opinion on your own numbers, talk to our team. Send your last EAP utilization report beforehand and we'll show you what it does and doesn't tell you. No pitch deck.

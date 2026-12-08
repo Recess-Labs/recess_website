@@ -17,13 +17,13 @@ export function SharedCTA() {
       <div className="relative mx-auto max-w-3xl px-6 text-center">
         <div className="inline-flex items-center gap-2 bg-background/5 border border-background/10 rounded-full px-4 py-1.5 mb-6">
           <span className="w-2 h-2 rounded-full bg-[#AAF5D4] animate-pulse" />
-          <span className="text-xs font-sans font-medium text-background/60 tracking-wide">30-minute discovery call</span>
+          <span className="text-xs font-sans font-medium text-background/60 tracking-wide">Talk to our team</span>
         </div>
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-background text-balance">
           {"If your workforce is exposed to trauma as part of the job, Let's Talk."}
         </h2>
         <p className="mt-5 text-lg text-background/50 leading-relaxed max-w-lg mx-auto">
-          {"In 30 minutes, you'll see how the system works, and whether it fits your environment."}
+          {"20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether Recess can help."}
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <div className="relative">
@@ -35,7 +35,7 @@ export function SharedCTA() {
               onMouseLeave={() => setHoveredCta(false)}
             >
               <Link href="/get-started">
-                Schedule Free Strategy Call
+                Talk to our team
                 <ArrowRight className={`w-4 h-4 ml-1 transition-transform ${hoveredCta ? "translate-x-1" : ""}`} />
               </Link>
             </Button>

@@ -76,4 +76,4 @@ Recess gives teachers and school staff a ten-minute session they can use in a pl
 
 District leaders get a view of stress and burnout risk across schools, so you can see where to send support before resignations come in.
 
-If you're looking at what you can do this semester, book a free strategy call. We'll talk through your current staff support and where the gaps are. Straight answers, no pressure.
+If you're looking at what you can do this semester, talk to our team. We'll talk through your current staff support and where the gaps are. Straight answers, no pressure.

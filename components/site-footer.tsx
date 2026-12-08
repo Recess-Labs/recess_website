@@ -56,7 +56,7 @@ export function SiteFooter() {
             href="/get-started"
             className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-lilac px-6 py-3.5 font-serif text-sm font-semibold text-foreground transition-transform hover:scale-[1.02]"
           >
-            Book a free strategy call
+            Talk to our team
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </div>

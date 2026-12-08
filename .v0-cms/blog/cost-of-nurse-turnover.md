@@ -78,4 +78,4 @@ I'd also look closely at the units at the top of the specialty table. Spending t
 
 We built Recess as a retention tool, not a perk. Nurses use ten-minute sessions on a break or after a shift. A quick face scan reads stress state, then [bilateral stimulation](/blog/what-is-bilateral-stimulation) (guided eye movements, alternating tones and taps) helps the body come down. Leaders get a view of burnout and turnover risk by unit, which is the leading indicator most retention budgets are missing.
 
-If you're building a business case, book a free strategy call. Bring your RN headcount and turnover rate. We'll run the numbers with you and talk honestly about what a realistic improvement looks like.
+If you're building a business case, talk to our team. Bring your RN headcount and turnover rate. We'll run the numbers with you and talk honestly about what a realistic improvement looks like.

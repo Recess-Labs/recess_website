@@ -68,7 +68,7 @@ export default async function BlogPage() {
               {"On the emotional cost of frontline work, and who's paying it."}
             </h1>
             <p className="text-lg leading-relaxed text-muted-foreground text-pretty md:text-xl">
-              Burnout, secondary trauma, turnover and the support that actually reaches people.
+              Burnout, secondary trauma, turnover and the support that actually reaches people. Written for the people doing the work and the people responsible for them.
             </p>
           </div>
 

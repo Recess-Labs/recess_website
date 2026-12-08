@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Get Started",
-  description: "Schedule a free 30-minute strategy call and see how Recess stabilizes trauma-exposed teams.",
+  description: "Talk to our team. 20 minutes, no pitch. Tell us what's happening with your staff, and we'll tell you honestly whether Recess can help.",
 }
 
 const benefits = [
@@ -41,7 +41,7 @@ export default function GetStartedPage() {
     <PageWrapper>
       <section className="py-20 lg:py-28" style={{ backgroundColor: "#FDF0ED" }}>
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 gap-16 items-start">
             <FadeInSection>
               <div>
                 <p className="text-accent font-serif font-semibold text-sm uppercase tracking-widest mb-4">Connect with Recess</p>
@@ -49,11 +49,11 @@ export default function GetStartedPage() {
                   See How Recess Stabilizes Trauma-Exposed Teams
                 </h1>
                 <p className="mt-4 text-muted-foreground leading-relaxed">
-                  Recess helps trauma-exposed organizations detect risk early and stabilize teams before it leads to turnover, leave, or operational disruption. In this 30-minute call, you&#39;ll see how our system works, and whether it fits your workforce.
+                  Recess helps trauma-exposed organizations detect risk early and stabilize teams before it leads to turnover, leave, or operational disruption. In this 20-minute call, you&#39;ll see how our system works, and whether it fits your workforce.
                 </p>
 
                 <h3 className="font-serif text-lg font-bold text-foreground mt-10 mb-6">
-                  In Your First 30 Minutes, You&#39;ll Learn:
+                  In Your First 20 Minutes, You&#39;ll Learn:
                 </h3>
                 <div className="space-y-4">
                   {benefits.map((b) => (
@@ -87,16 +87,16 @@ export default function GetStartedPage() {
 
             <FadeInSection>
               <div className="bg-secondary rounded-2xl border border-border/40 p-8 lg:sticky lg:top-28">
-                <h2 className="font-serif text-xl font-bold text-foreground mb-2">Schedule Your Free 30-Minute Strategy Call</h2>
+                <h2 className="font-serif text-xl font-bold text-foreground mb-2">Talk to our team</h2>
                 <p className="text-sm text-muted-foreground mb-6">
-                  We&#39;ll map your exposure, identify risk points, and show you what stabilization can look like.
+                  20 minutes. No pitch. Tell us what&#39;s happening with your staff, and we&#39;ll tell you honestly whether Recess can help.
                 </p>
 
                 {/* Pipedrive Scheduler */}
                 <div className="bg-background rounded-xl border border-border/40 overflow-hidden mb-6">
                   <iframe
                     src="https://withrecess.pipedrive.com/scheduler/bE7DW9FO/insight-discussion"
-                    title="Schedule a Strategy Call with Recess"
+                    title="Talk to the Recess team"
                     width="100%"
                     height="600"
                     style={{ maxWidth: "800px", border: "none" }}

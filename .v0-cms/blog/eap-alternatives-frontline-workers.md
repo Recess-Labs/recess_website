@@ -88,4 +88,4 @@ We built Recess for the people your EAP isn't reaching. It's emotional infrastru
 
 It sits alongside your EAP, not instead of it. Leaders get a view of burnout and [turnover](/blog/cost-of-nurse-turnover) risk across teams, so you can act before people quit.
 
-If you'd like a clear picture of how far your current support actually reaches, book a free strategy call. Bring your last EAP report. We'll go through it with you, and if Recess isn't the right fit, we'll say so.
+If you'd like a clear picture of how far your current support actually reaches, talk to our team. Bring your last EAP report. We'll go through it with you, and if Recess isn't the right fit, we'll say so.

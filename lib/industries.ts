@@ -1,10 +1,10 @@
 export const SITE_URL = "https://www.withrecess.com"
 
 export const SHARED = {
-  bookLabel: "Book a free strategy call",
+  bookLabel: "Talk to our team",
   bookHref: "/get-started",
   underButton:
-    "30 minutes with someone from our team. You'll leave knowing where strain is building in your team, whether you work with us or not.",
+    "20 minutes with someone from our team. You'll leave knowing where strain is building in your team, whether you work with us or not.",
   notTheDecider: "Not the one who decides? Book anyway, and we'll help you make the case.",
   businessCaseLabel: "Get the business case",
   businessCaseNote: "A one-page summary to share with your leadership",
@@ -57,7 +57,7 @@ export type Industry = {
   closeText: string
 }
 
-const step1 = "Book a free strategy call."
+const step1 = "Talk to our team."
 const step2 = "See where the strain is."
 const sessionStop: Faq = {
   q: "What if a session brings something up?",
@@ -82,7 +82,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Care Home Staff Wellbeing & Support | Recess",
       description:
-        "Care staff deal with death, aggression and crisis every week. Recess gives them 10 minutes to reset during the shift. Book a free strategy call.",
+        "Care staff deal with death, aggression and crisis every week. Recess gives them 10 minutes to reset during the shift. Talk to our team.",
       primary: "care home staff wellbeing",
       secondary: [
         "care worker burnout",
@@ -94,7 +94,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Care home staff wellbeing, built for the shifts that hurt",
     intro:
       "Care workers deal with death, grief and aggression as part of the job, and it builds up until they go off sick or leave. Recess, emotional infrastructure for frontline workers, gives care staff a 10-minute way to reset during the shift, and shows managers where strain is building before they lose people.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building in your homes.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building in your homes.",
     image: {
       src: "/images/industries/healthcare.jpg",
       alt: "A care worker supporting an older resident in a care home",
@@ -192,7 +192,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     closeHeading: "The next resignation is already building",
     closeText:
-      "It started with the last hard shift nobody had time to talk about. In 30 minutes, we'll show you where it's building in your homes and what to do first.",
+      "It started with the last hard shift nobody had time to talk about. In 20 minutes, we'll show you where it's building in your homes and what to do first.",
   },
   {
     slug: "hospitals-acute-care",
@@ -202,7 +202,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Support for Nurses After Workplace Violence | Recess",
       description:
-        "Nurses go straight from a death or an assault to the next patient. Recess gives them 10 minutes to reset on shift. Book a free strategy call.",
+        "Nurses go straight from a death or an assault to the next patient. Recess gives them 10 minutes to reset on shift. Talk to our team.",
       primary: "support for nurses after workplace violence",
       secondary: [
         "nurse burnout solutions for hospitals",
@@ -214,7 +214,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Support for nurses and hospital staff after the hardest moments",
     intro:
       "Hospital staff face patient deaths, violence and failed resuscitations, then go straight to the next patient. Recess, emotional infrastructure for frontline workers, gives nurses a 10-minute way to reset after hard moments, and shows leaders which wards are struggling before people leave.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building on your wards.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building on your wards.",
     image: {
       src: "/images/industries/hospitals.png",
       alt: "A nurse in scrubs pausing for a quiet moment in a hospital corridor at night",
@@ -308,7 +308,7 @@ export const INDUSTRIES: Industry[] = [
       setupFaq("hospitals"),
     ],
     closeHeading: "Your next leaver has already had their worst shift",
-    closeText: "In 30 minutes, we'll show you where strain is building on your wards and what to put in place first.",
+    closeText: "In 20 minutes, we'll show you where strain is building on your wards and what to put in place first.",
   },
   {
     slug: "mental-behavioural-health",
@@ -318,7 +318,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Behavioral Health Staff Burnout Support | Recess",
       description:
-        "Mental health staff deal with restraint, self-harm and assault, then carry on. Recess gives them 10 minutes to reset on shift. Book a free strategy call.",
+        "Mental health staff deal with restraint, self-harm and assault, then carry on. Recess gives them 10 minutes to reset on shift. Talk to our team.",
       primary: "behavioral health staff burnout",
       secondary: [
         "mental health staff wellbeing",
@@ -331,7 +331,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Support for mental health staff, after the moments no one else sees",
     intro:
       "Mental health staff work with people at their most distressed. They're more likely than most to be hurt at work, to deal with self-harm and to carry it home. Recess, emotional infrastructure for frontline workers, gives staff a 10-minute way to reset during the shift, and shows leaders where strain is building before people leave. (In the US this is called behavioral health.)",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building in your services.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building in your services.",
     image: {
       src: "/images/industries/mental-health.png",
       alt: "A mental health support worker taking a quiet break in a staff room on a ward",
@@ -429,7 +429,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     closeHeading: "Your services can't run on staff who are running on empty",
     closeText:
-      "In 30 minutes, we'll show you where strain is building and what to put in place before the next serious incident.",
+      "In 20 minutes, we'll show you where strain is building and what to put in place before the next serious incident.",
   },
   {
     slug: "social-work-child-protection",
@@ -439,7 +439,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Secondary Trauma Support for Social Workers | Recess",
       description:
-        "Child protection teams carry the worst of what happens to children. Recess gives social workers 10 minutes to reset in the day. Book a free strategy call.",
+        "Child protection teams carry the worst of what happens to children. Recess gives social workers 10 minutes to reset in the day. Talk to our team.",
       primary: "secondary trauma in social workers",
       secondary: [
         "vicarious trauma in child protection",
@@ -451,7 +451,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Secondary trauma support for social workers and child protection teams",
     intro:
       "Child protection workers hear, read and see what happens to children at their worst, every working day. Over time this causes secondary trauma: stress symptoms like those of the person who went through it. Recess, emotional infrastructure for frontline workers, gives social workers a 10-minute way to reset between visits and case notes, and shows leaders where strain is building before people go off sick or leave.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building in your teams.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building in your teams.",
     image: {
       src: "/images/industries/social-work.png",
       alt: "A social worker sitting in her parked car between home visits with a case folder beside her",
@@ -553,7 +553,7 @@ export const INDUSTRIES: Industry[] = [
     ],
     closeHeading: "Your next agency post is already being created",
     closeText:
-      "It started with the case your social worker couldn't put down. In 30 minutes, we'll show you where secondary trauma is building in your teams.",
+      "It started with the case your social worker couldn't put down. In 20 minutes, we'll show you where secondary trauma is building in your teams.",
   },
   {
     slug: "education",
@@ -563,7 +563,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "School Staff Wellbeing & Teacher Burnout Support | Recess",
       description:
-        "Teachers now carry pupils' crises as well as their learning. Recess gives school staff 10 minutes to reset in the day. Book a free strategy call.",
+        "Teachers now carry pupils' crises as well as their learning. Recess gives school staff 10 minutes to reset in the day. Talk to our team.",
       primary: "school staff wellbeing",
       secondary: [
         "teacher burnout",
@@ -575,7 +575,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "School staff wellbeing, for the part of the job nobody trained them for",
     intro:
       "Teachers and school staff now deal with disclosures of abuse, violent incidents and pupils in crisis, as well as teaching. It builds up, and it's pushing good people out of the profession. Recess, emotional infrastructure for frontline workers, gives school staff a 10-minute way to reset during the school day, and shows leaders where strain is building before people go off sick or leave.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building across your schools.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building across your schools.",
     image: {
       src: "/images/industries/education.jpg",
       alt: "A teacher in a classroom with pupils",
@@ -673,7 +673,7 @@ export const INDUSTRIES: Industry[] = [
       setupFaq("schools and trusts"),
     ],
     closeHeading: "July is when they leave. Now is when they decide.",
-    closeText: "In 30 minutes, we'll show you where strain is building across your schools and what to do before the summer.",
+    closeText: "In 20 minutes, we'll show you where strain is building across your schools and what to do before the summer.",
   },
   {
     slug: "emergency-services",
@@ -683,7 +683,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "First Responder Mental Health & Wellbeing | Recess",
       description:
-        "Police, fire crews, paramedics and call handlers carry hard calls home. Recess gives them 10 minutes to reset between calls. Book a free strategy call.",
+        "Police, fire crews, paramedics and call handlers carry hard calls home. Recess gives them 10 minutes to reset between calls. Talk to our team.",
       primary: "first responder mental health",
       secondary: [
         "police officer wellbeing",
@@ -696,7 +696,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "First responder mental health support, for the calls that don't leave you",
     intro:
       "Police officers, firefighters, paramedics and call handlers see death, violence and injured children as part of the job, and it builds up call after call. Recess, emotional infrastructure for frontline workers, gives responders a 10-minute way to reset between calls, and shows leaders where strain is building before people go off long-term sick.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building across your teams.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building across your teams.",
     image: {
       src: "/images/industries/public-safety.jpg",
       alt: "Emergency responders at work",
@@ -794,7 +794,7 @@ export const INDUSTRIES: Industry[] = [
       setupFaq("services"),
     ],
     closeHeading: "The calls won't stop. The build-up can.",
-    closeText: "In 30 minutes, we'll show you where strain is building across your teams and what to put in place first.",
+    closeText: "In 20 minutes, we'll show you where strain is building across your teams and what to put in place first.",
   },
   {
     slug: "prisons-probation",
@@ -804,7 +804,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Prison Officer Mental Health & Wellbeing | Recess",
       description:
-        "Prison and probation staff live with threat, assaults and deaths in custody. Recess gives them 10 minutes to reset on shift. Book a free strategy call.",
+        "Prison and probation staff live with threat, assaults and deaths in custody. Recess gives them 10 minutes to reset on shift. Talk to our team.",
       primary: "prison officer mental health",
       secondary: [
         "correctional officer mental health",
@@ -816,7 +816,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Prison officer mental health support, for staff who never get to switch off",
     intro:
       "Prison and probation staff work under constant threat. They deal with assaults, self-harm and deaths in custody, and stay on high alert long after they've gone home. Recess, emotional infrastructure for frontline workers, gives officers a 10-minute way to reset during the working day, and shows governors and managers where strain is building before people go off sick or leave.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing where strain is building in your prison.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing where strain is building in your prison.",
     image: {
       src: "/images/industries/prisons.png",
       alt: "A prison officer standing by his car in the staff car park at the end of a shift",
@@ -914,7 +914,7 @@ export const INDUSTRIES: Industry[] = [
       setupFaq("prisons and probation services"),
     ],
     closeHeading: "Every assault leaves more than one injury",
-    closeText: "In 30 minutes, we'll show you where strain is building in your prison and what to put in place first.",
+    closeText: "In 20 minutes, we'll show you where strain is building in your prison and what to put in place first.",
   },
   {
     slug: "humanitarian-ngo",
@@ -924,7 +924,7 @@ export const INDUSTRIES: Industry[] = [
     seo: {
       title: "Aid Worker Mental Health Support for NGOs | Recess",
       description:
-        "Aid workers face disaster, conflict and loss far from support. Recess gives field teams 10 minutes to reset, even offline. Book a free strategy call.",
+        "Aid workers face disaster, conflict and loss far from support. Recess gives field teams 10 minutes to reset, even offline. Talk to our team.",
       primary: "aid worker mental health",
       secondary: [
         "humanitarian staff wellbeing",
@@ -936,7 +936,7 @@ export const INDUSTRIES: Industry[] = [
     h1: "Aid worker mental health support, wherever your teams are",
     intro:
       "Humanitarian and charity field staff witness disaster, conflict and loss, often far from home and far from help. Local staff often carry the most and get the least support. Recess, emotional infrastructure for frontline workers, gives field teams a 10-minute way to reset after hard days, even with poor signal, and shows staff care leads where strain is building across countries.",
-    heroUnder: "30 minutes with someone from our team. You'll leave knowing how to reach every field team.",
+    heroUnder: "20 minutes with someone from our team. You'll leave knowing how to reach every field team.",
     image: {
       src: "/images/industries/humanitarian.png",
       alt: "A local aid worker taking a quiet moment at a field distribution site in the late afternoon",
@@ -1038,7 +1038,7 @@ export const INDUSTRIES: Industry[] = [
       setupFaq("organisations"),
     ],
     closeHeading: "Your duty of care doesn't end at the airport",
-    closeText: "In 30 minutes, we'll show you how to reach every field team, local and international.",
+    closeText: "In 20 minutes, we'll show you how to reach every field team, local and international.",
   },
 ]
 

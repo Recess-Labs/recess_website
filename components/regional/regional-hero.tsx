@@ -5,7 +5,7 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { BookCta } from "@/components/regional/book-cta"
 import type { HomeContent, Stat } from "@/lib/region-content"
 
-const REASSURANCE = ["Free", "30 minutes", "With a founder"]
+const REASSURANCE = ["Free", "20 minutes", "With a founder"]
 
 function SecondaryLink({ secondary }: { secondary: HomeContent["hero"]["secondary"] }) {
   const className =
@@ -83,7 +83,7 @@ export function RegionalHero({ hero, stat }: { hero: HomeContent["hero"]; stat?:
               <SecondaryLink secondary={hero.secondary} />
             </div>
 
-            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start" aria-label="About the strategy call">
+            <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:justify-start" aria-label="About the call">
               {REASSURANCE.map((item) => (
                 <li key={item} className="flex items-center gap-1.5 text-sm font-medium text-foreground/80">
                   <Check className="size-4 text-accent" aria-hidden="true" />

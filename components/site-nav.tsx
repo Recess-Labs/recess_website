@@ -60,7 +60,7 @@ export function SiteNav() {
         <div className="hidden lg:flex items-center gap-2">
           <RegionSelector />
           <Button asChild size="sm" className="rounded-full font-serif font-semibold px-5 bg-foreground text-background hover:bg-foreground/90">
-            <Link href="/get-started">Schedule Free Strategy Call</Link>
+            <Link href="/get-started">Talk to our team</Link>
           </Button>
         </div>
 
@@ -98,7 +98,7 @@ export function SiteNav() {
             ))}
           </MobileGroup>
           <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-2 bg-foreground text-background">
-            <Link href="/get-started" onClick={() => setMobileOpen(false)}>Schedule Free Strategy Call</Link>
+            <Link href="/get-started" onClick={() => setMobileOpen(false)}>Talk to our team</Link>
           </Button>
         </div>
       )}

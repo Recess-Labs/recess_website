@@ -73,4 +73,4 @@ Recess gives staff something they can use right away, on their own terms. A ten-
 
 It doesn't replace counseling or your incident process. It gives people something in between. And it gives leaders a view of stress and burnout risk across the unit, so the quiet ones don't get missed.
 
-If you're rethinking how your unit handles the days after an incident, book a free strategy call. We'll talk through what you do now and where people tend to fall through. No hard sell.
+If you're rethinking how your unit handles the days after an incident, talk to our team. We'll talk through what you do now and where people tend to fall through. No hard sell.

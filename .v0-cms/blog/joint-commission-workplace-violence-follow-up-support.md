@@ -75,4 +75,4 @@ Recess is not a substitute for counseling, and it doesn't make you compliant on 
 
 After an incident, staff can use a ten-minute Recess session on their break or before they drive home. A quick face scan reads their stress state, then [bilateral stimulation](/blog/what-is-bilateral-stimulation) (guided eye movements, alternating tones and taps) helps the body come down. Leaders see stress and burnout risk across the unit, which gives your program another signal for who might need follow-up.
 
-If you're reviewing your post-incident process before your next survey, book a free strategy call. We'll walk through your current follow-up steps with you and point out where staff are likely falling through.
+If you're reviewing your post-incident process before your next survey, talk to our team. We'll walk through your current follow-up steps with you and point out where staff are likely falling through.

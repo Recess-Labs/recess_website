@@ -318,7 +318,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   href="/get-started"
                   className="inline-flex items-center justify-between gap-2 rounded-2xl bg-lavender px-4 py-3 font-serif text-sm font-semibold text-foreground transition-colors hover:bg-lilac"
                 >
-                  Book a strategy call
+                  Talk to our team
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </div>

@@ -99,4 +99,4 @@ Most STS support depends on people talking. Supervision, debriefs, counseling. A
 
 Recess works on that side. A ten-minute session, on a break or between visits. A quick face scan reads stress state, then guided eye movements, alternating tones and taps help the body come down. Nobody has to retell the case. Leaders see stress and burnout risk across teams, which adds a signal to the conversations you're already having in supervision.
 
-If you're trying to build a more STS-informed team, book a free strategy call. We'll look at what you have in place and where Recess could sit alongside it. If something else would serve your team better, we'll tell you.
+If you're trying to build a more STS-informed team, talk to our team. We'll look at what you have in place and where Recess could sit alongside it. If something else would serve your team better, we'll tell you.
