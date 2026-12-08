@@ -4,14 +4,14 @@ description: "Bilateral stimulation uses alternating left-right input like eye m
 date: "2026-09-15"
 status: "published"
 tags: ["what is bilateral stimulation", "bilateral stimulation for stress", "eye movements and emotional memories", "bilateral stimulation vs EMDR"]
-image: "/images/recess-app-phone.png"
+image: "/images/blog/covers/what-is-bilateral-stimulation.png"
 imageAlt: "Cover image for: Bilateral stimulation, explained without the jargon"
 seoTitle: "What Is Bilateral Stimulation? A Plain-English Guide | Recess"
 keyword: "bilateral stimulation"
 category: "inside-recess"
 sectors: ["All sectors"]
 author: "lisanne-fellinger"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For buyers, clinical advisors and anyone curious about what's inside Recess."
 answer: "Bilateral stimulation is rhythmic input that alternates between the left and right sides of the body: eyes tracking side to side, taps on alternating knees, or sounds that switch between ears. It's best known as part of EMDR therapy. Lab research shows that doing a demanding task like eye movements while recalling an upsetting memory can make that memory feel less vivid and less intense. Exactly why is still debated. It isn't a cure for anything, and it isn't therapy on its own."
 readingTime: 3

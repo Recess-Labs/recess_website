@@ -4,14 +4,14 @@ description: "Secondary traumatic stress hits people who hear about trauma all d
 date: "2026-11-03"
 status: "published"
 tags: ["secondary traumatic stress symptoms", "STS informed organization", "secondary trauma child welfare staff", "vicarious trauma at work"]
-image: "/images/industries/social-work.png"
+image: "/images/blog/covers/secondary-traumatic-stress-workplace.png"
 imageAlt: "Cover image for: Secondary traumatic stress: what managers need to know"
 seoTitle: "Secondary Traumatic Stress at Work: A Guide for Managers | Recess"
 keyword: "secondary traumatic stress in the workplace"
 category: "secondary-trauma"
 sectors: ["Child welfare and social work", "Behavioral health"]
 author: "kelz-bethel"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For supervisors and leaders in child welfare, behavioral health, social work, victim services and healthcare."
 answer: "Secondary traumatic stress (STS) is the emotional toll of hearing about other people's trauma, again and again, as part of your job. It can look a lot like PTSD: intrusive thoughts, avoidance, feeling numb, being on edge. It's an occupational hazard, not a weakness, and it affects whole teams, not only individuals. Managers can't prevent all of it, but they can make a big difference to how much it builds."
 readingTime: 3

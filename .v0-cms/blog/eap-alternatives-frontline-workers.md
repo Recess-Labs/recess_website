@@ -4,7 +4,7 @@ description: "Most nurses, officers and teachers never touch their EAP. Here's w
 date: "2026-12-01"
 status: "published"
 tags: ["low EAP utilization", "why employees don't use EAP", "EAP for nurses", "EAP for first responders"]
-image: "/images/frontline-workers.jpg"
+image: "/images/blog/covers/eap-alternatives-frontline-workers.png"
 imageAlt: "Cover image for: Why frontline staff don't use their EAP (and what to offer instead)"
 seoTitle: "Why Frontline Staff Don't Use Their EAP | Recess"
 keyword: "EAP alternatives for frontline workers"

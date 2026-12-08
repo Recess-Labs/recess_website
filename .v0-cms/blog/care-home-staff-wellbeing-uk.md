@@ -4,7 +4,7 @@ description: "Care home staff turnover in England is around 25% a year. What the
 date: "2026-10-06"
 status: "published"
 tags: ["care home staff turnover", "care worker burnout", "social care staff retention UK", "supporting care home staff mental health"]
-image: "/images/industries/healthcare.jpg"
+image: "/images/blog/covers/care-home-staff-wellbeing-uk.png"
 imageAlt: "Cover image for: One in four care home staff leave every year. What actually helps?"
 seoTitle: "Care Home Staff Turnover and Wellbeing in the UK | Recess"
 keyword: "care home staff wellbeing"

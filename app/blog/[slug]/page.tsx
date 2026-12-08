@@ -2,12 +2,13 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, ExternalLink } from "lucide-react"
+import { ArrowRight, BadgeCheck, ExternalLink, Sparkles } from "lucide-react"
 import { Content } from "v0-cms/react"
 import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
 import { BlogCard, formatPostDate } from "@/components/blog/blog-card"
 import { InlineCta, SidebarCta } from "@/components/blog/article-cta"
+import { CategoryBadge } from "@/components/blog/category-badge"
 import {
   getAuthor,
   getCategory,
@@ -19,8 +20,13 @@ import {
   splitSections,
 } from "@/lib/blog"
 
-const PROSE =
-  "blog-prose text-base leading-relaxed text-foreground/85 md:text-[1.0625rem] md:leading-8"
+const PROSE = "blog-prose text-[1.0625rem] leading-[1.75] text-foreground/85 md:text-lg md:leading-[1.8]"
+
+const LIST_LEAD_IN = /^(\s*(?:[-*]|\d+\.)\s+)(?!\*\*)([^:*\n[\]()]{2,60}):\s+/gm
+
+function emphasiseLeadIns(markdown: string) {
+  return markdown.replace(LIST_LEAD_IN, "$1**$2:** ")
+}
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts()
@@ -123,87 +129,89 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <PageWrapper>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article>
-        <header className="bg-sky">
-          <div className="mx-auto flex max-w-4xl flex-col gap-5 px-6 pb-10 pt-8 md:pb-14 md:pt-12">
+        <header className="bg-lavender">
+          <div className="mx-auto flex max-w-3xl flex-col gap-5 px-5 pb-10 pt-8 sm:px-6 md:pb-14 md:pt-14">
             <nav aria-label="Breadcrumb" className="text-sm text-foreground/70">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <li>
-                  <Link href="/" className="hover:text-foreground">Home</Link>
-                </li>
-                <li aria-hidden="true">/</li>
                 <li>
                   <Link href="/blog" className="hover:text-foreground">Blog</Link>
                 </li>
                 <li aria-hidden="true">/</li>
-                <li className="font-medium text-foreground">{category.label}</li>
+                <li>
+                  <CategoryBadge slug={category.slug} label={category.label} />
+                </li>
               </ol>
             </nav>
-            <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
+            <h1 className="font-serif text-[1.75rem] font-bold leading-[1.15] tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl">
               {post.data.title}
             </h1>
-            {post.data.audience && <p className="text-base text-foreground/75 md:text-lg">{post.data.audience}</p>}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-foreground/75">
+            {post.data.description && (
+              <p className="text-lg leading-relaxed text-foreground/75 text-pretty md:text-xl">{post.data.description}</p>
+            )}
+            <div className="flex flex-col gap-4 border-t border-foreground/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
               {author && (
                 <div className="flex items-center gap-3">
                   {author.data.avatar && (
                     <Image
                       src={author.data.avatar || "/placeholder.svg"}
                       alt=""
-                      width={40}
-                      height={40}
-                      className="size-10 rounded-full object-cover"
+                      width={44}
+                      height={44}
+                      className="size-11 rounded-full object-cover"
                     />
                   )}
-                  <div className="flex flex-col">
+                  <div className="flex flex-col text-sm">
                     <span className="font-semibold text-foreground">{author.data.name}</span>
-                    <span className="text-xs">{author.data.role}</span>
+                    <span className="text-foreground/65">
+                      <time dateTime={post.data.date ?? ""}>{formatPostDate(post.data.date ?? "")}</time> · {post.data.readingTime ?? 4} min read
+                    </span>
                   </div>
                 </div>
               )}
-              <span className="hidden h-8 w-px bg-foreground/15 sm:block" aria-hidden="true" />
-              <span>
-                <time dateTime={post.data.date ?? ""}>{formatPostDate(post.data.date ?? "")}</time> · {post.data.readingTime ?? 4} min read
-              </span>
               {reviewer && (
-                <span className="rounded-full bg-background/70 px-3 py-1 text-xs">
-                  Clinically reviewed by <strong className="font-semibold text-foreground">{reviewer.data.name}</strong>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-background px-3 py-1.5 text-xs text-foreground/75">
+                  <BadgeCheck className="size-4 text-accent" aria-hidden="true" />
+                  <span>
+                    Clinically reviewed by <strong className="font-semibold text-foreground">{reviewer.data.name}</strong>
+                  </span>
                 </span>
               )}
             </div>
           </div>
         </header>
 
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
           {post.data.image && (
-            <div className="relative -mt-2 aspect-[16/9] overflow-hidden rounded-3xl bg-secondary md:mt-8">
+            <div className="relative mx-auto mt-6 aspect-[16/10] max-w-5xl overflow-hidden rounded-2xl bg-lavender md:mt-10 md:rounded-3xl">
               <Image
                 src={post.data.image || "/placeholder.svg"}
                 alt={post.data.imageAlt ?? ""}
                 fill
                 priority
-                sizes="(min-width: 1152px) 1104px, 100vw"
+                sizes="(min-width: 1024px) 1024px, 100vw"
                 className="object-cover"
               />
             </div>
           )}
 
-          <div className="flex flex-col gap-10 py-10 lg:flex-row lg:gap-14 md:py-14">
-            <div className="min-w-0 lg:flex-1">
+          <div className="flex flex-col gap-12 py-10 lg:flex-row lg:justify-center lg:gap-16 md:py-14">
+            <div className="min-w-0 lg:max-w-[680px] lg:flex-1">
               <section
                 aria-labelledby="short-answer"
-                className="flex flex-col gap-2 rounded-3xl border-2 border-mint bg-mint/25 p-5 md:p-7"
+                className="flex flex-col gap-3 rounded-2xl bg-foreground p-5 text-background md:p-7"
               >
-                <h2 id="short-answer" className="text-xs font-semibold uppercase tracking-wide text-foreground/70">
+                <h2 id="short-answer" className="inline-flex items-center gap-2 font-serif text-xs font-semibold uppercase tracking-widest text-lilac">
+                  <Sparkles className="size-4" aria-hidden="true" />
                   The short answer
                 </h2>
-                <p className="text-base leading-relaxed text-foreground md:text-lg">{post.data.answer}</p>
+                <p className="text-base font-medium leading-relaxed md:text-lg">{post.data.answer}</p>
               </section>
 
               {toc.length > 2 && (
-                <nav aria-label="In this article" className="mt-6 rounded-3xl border border-border p-5 lg:hidden">
+                <nav aria-label="In this article" className="mt-6 rounded-2xl bg-lavender p-5 lg:hidden">
                   <details>
                     <summary className="cursor-pointer font-serif font-semibold text-foreground">In this article</summary>
-                    <ol className="mt-3 flex flex-col gap-2 text-sm">
+                    <ol className="mt-4 flex flex-col gap-3 text-sm">
                       {toc.map((item) => (
                         <li key={item.id}>
                           <a href={`#${item.id}`} className="text-muted-foreground hover:text-foreground">{item.heading}</a>
@@ -220,12 +228,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     {section.heading && (
                       <h2
                         id={section.id ?? undefined}
-                        className="mt-10 scroll-mt-28 font-serif text-2xl font-bold leading-snug text-foreground text-balance md:text-3xl"
+                        className="mt-14 scroll-mt-28 font-serif text-[1.5rem] font-bold leading-tight tracking-tight text-foreground text-balance md:text-[2rem]"
                       >
                         {section.heading}
                       </h2>
                     )}
-                    {section.body && <Content markdown={section.body} className={PROSE} />}
+                    {section.body && <Content markdown={emphasiseLeadIns(section.body)} className={PROSE} />}
                     {index === ctaAfter - 1 && sections.length > 3 && <InlineCta variant={post.data.cta} />}
                   </div>
                 ))}
@@ -238,7 +246,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   </h2>
                   <div className="flex flex-col gap-3">
                     {post.data.faqs.map((faq) => (
-                      <details key={faq.question} className="group rounded-2xl border border-border bg-card p-5 open:bg-secondary/40">
+                      <details key={faq.question} className="group rounded-2xl bg-lavender p-5">
                         <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-foreground">
                           <h3 className="text-base leading-snug">{faq.question}</h3>
                           <span className="mt-0.5 text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
@@ -275,7 +283,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               )}
 
               {author && (
-                <section aria-label="About the author" className="mt-10 flex flex-col gap-4 rounded-3xl bg-secondary/60 p-5 sm:flex-row md:p-7">
+                <section aria-label="About the author" className="mt-10 flex flex-col gap-4 rounded-2xl border border-border p-5 sm:flex-row md:p-7">
                   {author.data.avatar && (
                     <Image src={author.data.avatar || "/placeholder.svg"} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" />
                   )}
@@ -296,7 +304,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     <ol className="flex flex-col gap-2 border-l border-border text-sm">
                       {toc.map((item) => (
                         <li key={item.id}>
-                          <a href={`#${item.id}`} className="-ml-px block border-l border-transparent pl-4 text-muted-foreground hover:border-foreground hover:text-foreground">
+                          <a href={`#${item.id}`} className="-ml-px block border-l-2 border-transparent pl-4 leading-snug text-muted-foreground hover:border-accent hover:text-foreground">
                             {item.heading}
                           </a>
                         </li>
@@ -311,7 +319,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                       <Link
                         key={industry.href}
                         href={industry.href}
-                        className="inline-flex items-center justify-between gap-2 rounded-2xl border border-border px-4 py-3 text-sm font-medium text-foreground hover:border-foreground"
+                        className="inline-flex items-center justify-between gap-2 rounded-2xl bg-lavender px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-lilac"
                       >
                         {industry.label}
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -326,8 +334,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="related" className="bg-secondary/40">
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-14">
+        <section aria-labelledby="related" className="bg-lavender/60">
+          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-6">
             <h2 id="related" className="font-serif text-2xl font-bold text-foreground md:text-3xl">Keep reading</h2>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => {

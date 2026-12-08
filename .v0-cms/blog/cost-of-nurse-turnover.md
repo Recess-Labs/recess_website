@@ -4,7 +4,7 @@ description: "Replacing one bedside RN costs about $60,090, and each point of tu
 date: "2026-10-13"
 status: "published"
 tags: ["nurse turnover rate 2026", "RN turnover cost", "reduce nurse turnover", "nurse retention ROI"]
-image: "/images/industries/hospitals.png"
+image: "/images/blog/covers/cost-of-nurse-turnover.png"
 imageAlt: "Cover image for: The real cost of nurse turnover"
 seoTitle: "The Cost of Nurse Turnover in 2026: $60,090 per RN | Recess"
 keyword: "cost of nurse turnover"

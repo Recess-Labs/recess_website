@@ -4,7 +4,7 @@ description: "Published EAP utilization rates run from about 1% to 9% depending 
 date: "2026-11-24"
 status: "published"
 tags: ["EAP utilization by industry", "average EAP utilization", "EAP utilization benchmark", "EAP usage statistics"]
-image: "/images/industries/public-safety.jpg"
+image: "/images/blog/covers/eap-utilization-rate-by-industry.png"
 imageAlt: "Cover image for: EAP utilization by industry: why public safety sits near 1%"
 seoTitle: "EAP Utilization Rates by Industry: What the Data Shows | Recess"
 keyword: "EAP utilization rate"

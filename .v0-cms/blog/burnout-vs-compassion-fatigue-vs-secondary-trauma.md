@@ -4,14 +4,14 @@ description: "Burnout, compassion fatigue and secondary traumatic stress overlap
 date: "2026-10-27"
 status: "published"
 tags: ["secondary traumatic stress vs burnout", "vicarious trauma vs compassion fatigue", "burnout definition WHO"]
-image: "/images/industries/mental-health.png"
+image: "/images/blog/covers/burnout-vs-compassion-fatigue-vs-secondary-trauma.png"
 imageAlt: "Cover image for: Burnout, compassion fatigue or secondary trauma? How to tell them apart"
 seoTitle: "Burnout vs Compassion Fatigue vs Secondary Trauma | Recess"
 keyword: "compassion fatigue vs burnout"
 category: "secondary-trauma"
 sectors: ["All sectors"]
 author: "lisanne-fellinger"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For leaders in healthcare, social services, education and public safety, and anyone trying to name what their team is going through."
 answer: "Burnout comes from chronic workplace stress that hasn't been managed, whatever the job. Secondary traumatic stress (STS) comes from indirect exposure to other people's trauma, and can look like PTSD. Compassion fatigue is the broader cost of caring for people in distress, and is often used as an umbrella over both. They can overlap in the same person. The difference matters because each one points to a different fix."
 readingTime: 4

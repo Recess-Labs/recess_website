@@ -4,14 +4,14 @@ description: "Home, but your head's still at work and your body won't settle. Wh
 date: "2026-10-20"
 status: "published"
 tags: ["can't stop thinking about work", "wired after night shift", "how to decompress after a shift", "psychological detachment"]
-image: "/images/blog/burnout-turnover-cover.jpg"
+image: "/images/blog/covers/cant-switch-off-after-work.png"
 imageAlt: "Cover image for: Why you can't switch off after a shift"
 seoTitle: "Can't Switch Off After a Shift? Here's What's Going On | Recess"
 keyword: "can't switch off after work"
 category: "still-wired"
 sectors: ["All sectors"]
 author: "kelz-bethel"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For nurses, teachers, officers, caseworkers, care staff, anyone who carries other people's hard days."
 answer: "If you work the frontline, your body spends the shift on alert. It doesn't get the memo when you clock out. Researchers call the ability to leave work behind \"psychological detachment,\" and when it doesn't happen, sleep gets worse and exhaustion builds. It's not a character flaw. It's what a hard job does to a nervous system, and there are ways to help it come down."
 readingTime: 3

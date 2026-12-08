@@ -4,14 +4,14 @@ description: "Steady all shift, then short-tempered and running on empty at home
 date: "2026-09-29"
 status: "published"
 tags: ["irritable after work", "no energy for family after work", "snapping at family after work", "tired and wired"]
-image: "/images/frontline-workers.jpg"
+image: "/images/blog/covers/calm-at-work-wired-at-home.png"
 imageAlt: "Cover image for: Calm at work, wired at home"
 seoTitle: "Calm at Work, Wired at Home: Why It Happens | Recess"
 keyword: "wired but tired after night shift"
 category: "still-wired"
 sectors: ["All sectors"]
 author: "kelz-bethel"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For nurses, teachers, officers, care staff, caseworkers, and the people who live with them."
 answer: "You hold it together all shift because you have to. When you get home and finally stop, everything you held comes out, usually at the people you love most. It's common in frontline work, and it has more to do with a stressed nervous system and broken sleep than with who you are. There are ways to break the pattern."
 readingTime: 3

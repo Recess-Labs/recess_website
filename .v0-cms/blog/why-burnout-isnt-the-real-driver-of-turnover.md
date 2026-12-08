@@ -4,7 +4,7 @@ description: "The hidden operational risk most leaders are misdiagnosing. Across
 date: "2026-02-15"
 status: "published"
 tags: ["trauma exposure","nurse turnover","burnout"]
-image: "/images/blog/burnout-turnover-cover.jpg"
+image: "/images/blog/covers/why-burnout-isnt-the-real-driver-of-turnover.png"
 imageAlt: "Cover image for: Why Burnout Isn't the Real Driver of Turnover in Healthcare, Education, and Public Safety"
 seoTitle: "Burnout Isn’t the Real Driver of Turnover | Recess"
 keyword: "burnout and turnover"

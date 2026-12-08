@@ -4,14 +4,14 @@ description: "A practical guide for nurse managers: what to do in the first hour
 date: "2026-11-10"
 status: "published"
 tags: ["post-incident support healthcare workers", "after a violent incident at work", "code gray staff support", "nurse manager workplace violence"]
-image: "/images/industries/healthcare.jpg"
+image: "/images/blog/covers/support-nurses-after-workplace-violence.png"
 imageAlt: "Cover image for: The first 72 hours after a violent incident on the unit"
 seoTitle: "How to Support Nurses After Workplace Violence: First 72 Hours | Recess"
 keyword: "support for nurses after workplace violence"
 category: "after-an-incident"
 sectors: ["Hospitals and nursing"]
 author: "kelz-bethel"
-reviewer: "matthew-swartz"
+reviewer: "ayelet-hirshfeld"
 audience: "For nurse managers, charge nurses and unit leaders."
 answer: "In the first 72 hours after a violent incident, what matters most is that nobody is left alone with it. Get people safe and seen to. Offer the rest of the shift off. Make one named person responsible for following up with every victim and every witness, within a day. Then check in again before they're back on the unit. Most nurses say this is exactly where support falls apart."
 readingTime: 3

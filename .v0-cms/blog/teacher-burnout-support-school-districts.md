@@ -4,7 +4,7 @@ description: "55% of teachers report frequent job stress, against 34% of similar
 date: "2026-09-22"
 status: "published"
 tags: ["teacher burnout statistics 2026", "school staff wellbeing", "teacher stress", "teacher retention strategies"]
-image: "/images/industries/education.jpg"
+image: "/images/blog/covers/teacher-burnout-support-school-districts.png"
 imageAlt: "Cover image for: Teacher burnout: what districts can do mid-year"
 seoTitle: "Teacher Burnout: What School Districts Can Do Mid-Year | Recess"
 keyword: "teacher burnout support for school districts"

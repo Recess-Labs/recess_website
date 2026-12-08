@@ -4,7 +4,7 @@ description: "The Joint Commission requires a process to follow up and support v
 date: "2026-11-17"
 status: "published"
 tags: ["LD.03.01.01 EP 9", "workplace violence prevention program requirements", "post-incident support healthcare workers"]
-image: "/images/industries/hospitals.png"
+image: "/images/blog/covers/joint-commission-workplace-violence-follow-up-support.png"
 imageAlt: "Cover image for: What the Joint Commission expects after workplace violence"
 seoTitle: "Joint Commission Workplace Violence: Follow-Up and Support | Recess"
 keyword: "Joint Commission workplace violence follow up and support"
