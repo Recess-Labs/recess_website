@@ -196,7 +196,7 @@ function Close({ industry }: { industry: Industry }) {
   )
 }
 
-export function IndustryPage({ industry }: { industry: Industry }) {
+export function IndustryPage({ industry, territory = "us" }: { industry: Industry; territory?: "us" | "uk" }) {
   return (
     <PageWrapper>
       <IndustryHero industry={industry} />
@@ -204,7 +204,7 @@ export function IndustryPage({ industry }: { industry: Industry }) {
       <Moments industry={industry} />
       <Stats industry={industry} />
       <AlternativesSection industry={industry} />
-      <BusinessCaseSection industry={industry} />
+      <BusinessCaseSection industry={industry} territory={territory} />
       <HowItWorks industry={industry} />
       <Faqs industry={industry} />
       <Related industry={industry} />

@@ -49,7 +49,7 @@ export type Industry = {
   privacyLead: string
   extraNote?: string
   caseHeading: string
-  caseItems: CaseItem[]
+  caseItems: Record<"us" | "uk", CaseItem[]>
   caseCta: string
   faqHeading: string
   faqs: Faq[]
@@ -138,22 +138,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Managers see how the team is doing overall.",
     caseHeading: "The business case for supporting care staff",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "£8,000+",
-        figureNote: "to replace one care worker in the UK (Joseph Rowntree Foundation, 2026)",
-        text: "More than £8,000 per care worker. The Joseph Rowntree Foundation, a UK research charity, found median costs of £800 to recruit, £884 to train, £3,684 in agency cover, and £3,288 in lost time while a new worker learns the job (2026). We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "In England, the Care Quality Commission checks whether you look after staff wellbeing and safety, and Ofsted inspects children's homes. In every country, health and safety law covers stress and violence at work.",
-      },
-      {
-        title: "Why it matters for residents",
-        text: "Research in English care homes found poorer care was more likely where staff burnout was higher.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$4,200",
+          figureNote: "to replace one direct care worker (Pennsylvania study, Innovation in Aging, 2025). In England, it's about £7,870 (Joseph Rowntree Foundation, 2026).",
+          text: "Each direct care worker who leaves costs a provider about $4,200 (Pennsylvania study, Innovation in Aging, 2025). In England, replacing one care worker costs about £7,870 (Joseph Rowntree Foundation, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "The Occupational Safety and Health Administration, the federal workplace safety regulator, expects care employers to prevent workplace violence. The Joint Commission, which accredits care organizations, now requires violence-prevention programs in nursing care centers and assisted living (2025). Recess supports the staff-support part of that work.",
+        },
+        {
+          title: "Why it matters for residents",
+          text: "Typical nursing homes see nursing staff turnover of 94% a year, and homes with higher turnover tend to have lower quality (Health Affairs, 2021).",
+        },
+      ],
+      uk: [
+        {
+          title: "What one leaver costs",
+          figure: "£7,870",
+          figureNote: "to replace one care worker in England, covering recruitment, training, agency cover and supervision time (Joseph Rowntree Foundation, 2026).",
+          text: "Replacing one care worker costs a typical provider about £7,870. That covers recruitment, training, agency cover and supervision time (Joseph Rowntree Foundation, 2026). In the United States, Pennsylvania research puts it at about $4,200 per direct care worker (Innovation in Aging, 2025).",
+        },
+        {
+          title: "What the rules say",
+          text: "The Care Quality Commission, which inspects care services in England, checks whether you care about and promote the wellbeing of your staff. Health and safety law also requires you to assess risks from stress and violence (Health and Safety Executive). Recess helps you provide that support on every shift.",
+        },
+        {
+          title: "Why it matters for residents",
+          text: "About one in five care staff leave each year (Skills for Care, 2026). In the United States, nursing homes with higher staff turnover tend to deliver lower-quality care (Health Affairs, 2021).",
+        },
+      ],
+    },
     caseCta: "Get the business case for care providers",
     faqHeading: "Questions care managers ask",
     faqs: [
@@ -237,22 +255,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Managers see how the team is doing overall.",
     caseHeading: "The business case for supporting nurses",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "$60,090",
-        figureNote: "to replace one bedside nurse in the US (NSI Nursing Solutions, 2026). Up to £12,000 in the NHS.",
-        text: "About $60,090 per bedside nurse in the US (NSI Nursing Solutions, 2026). In the UK, NHS analysis puts the cost of replacing a fully trained nurse at up to £12,000. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "In the US, the Joint Commission (the organisation that accredits many US hospitals) requires every hospital's workplace violence programme to include follow-up and support for staff who are hurt or who witness violence. In the UK, NHS Employers (the body that represents NHS organisations) published a framework in July 2026 on supporting staff after violence and abuse.",
-      },
-      {
-        title: "Why it matters for patients",
-        text: "Staff who stay are staff who know your patients and your wards.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$60,090",
+          figureNote: "to replace one bedside nurse (NSI Nursing Solutions, 2026). In England, an older NHS estimate puts it at up to £12,000.",
+          text: "Losing one bedside nurse costs a hospital about $60,090 (NSI Nursing Solutions, 2026). In England, an older National Health Service estimate puts it at up to £12,000.",
+        },
+        {
+          title: "What the rules say",
+          text: "The Joint Commission, which accredits most United States hospitals, requires a violence-prevention program with follow-up and support for staff who are victims or witnesses (The Joint Commission, 2022). Recess helps you provide that support. In England, national standards now expect \"timely and compassionate support after any incident\" (NHS Employers, 2026).",
+        },
+        {
+          title: "Why it matters for patients",
+          text: "Each one-point rise in nurse turnover costs the average hospital $295,000 a year (NSI Nursing Solutions, 2026).",
+        },
+      ],
+      uk: [
+        {
+          title: "What one leaver costs",
+          figure: "£12,000",
+          figureNote: "to replace one fully trained nurse, an older NHS estimate (\"up to\"). In US hospitals, it's $60,090 per bedside nurse (NSI Nursing Solutions, 2026).",
+          text: "Replacing one fully trained nurse has been estimated at up to £12,000 (older National Health Service estimate). In United States hospitals, it is $60,090 per bedside nurse (NSI Nursing Solutions, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "NHS employers are now expected to give staff \"timely and compassionate support after any incident\" of violence or abuse, under a national framework published in July 2026 (NHS Employers, 2026). Recess helps you provide that support during the shift. In the United States, The Joint Commission requires support for staff who experience or witness violence (The Joint Commission, 2022).",
+        },
+        {
+          title: "Why it matters for patients",
+          text: "One in seven NHS staff was physically attacked by a patient or member of the public last year, and almost a third often feel burnt out (NHS Staff Survey, 2025).",
+        },
+      ],
+    },
     caseCta: "Get the business case for hospitals",
     faqHeading: "Questions hospital leaders ask",
     faqs: [
@@ -339,22 +375,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Managers see how the team is doing overall.",
     caseHeading: "The business case for supporting mental health staff",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "$60,090",
-        figureNote: "to replace one nurse in a US hospital, a healthcare benchmark (NSI Nursing Solutions, 2026). Mental health services lose staff fastest.",
-        text: "As a healthcare benchmark, replacing one nurse costs a US hospital about $60,090 (NSI Nursing Solutions, 2026), and NHS analysis puts it at up to £12,000 in the UK. Mental health services lose staff faster than any other part of healthcare. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "In the US, accredited mental health services must support staff after workplace violence. In the UK, health and safety law covers stress and violence at work, and the Care Quality Commission (England's health and care inspector) checks staff wellbeing.",
-      },
-      {
-        title: "Why it matters for patients",
-        text: "When the same staff stay, patients feel safer and there are fewer incidents.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$60,090",
+          figureNote: "to replace one nurse, a healthcare benchmark (NSI Nursing Solutions, 2026). Behavioral health nurses leave at 22.5% a year, the highest of any specialty.",
+          text: "Behavioral health nurses leave at 22.5% a year, the highest of any specialty, and each nurse who leaves costs about $60,090 (NSI Nursing Solutions, 2026). In England, replacing a nurse has been estimated at up to £12,000 (older National Health Service estimate).",
+        },
+        {
+          title: "What the rules say",
+          text: "Since July 2024, The Joint Commission has required accredited behavioral health providers to offer follow-up and support, including counseling if needed, to staff who experience or witness violence. Recess helps you provide that support (The Joint Commission, 2024). In England, national standards expect the same after every incident (NHS Employers, 2026).",
+        },
+        {
+          title: "Why it matters for patients",
+          text: "The Joint Commission says violence in behavioral health settings feeds burnout and staffing shortages (The Joint Commission, 2024).",
+        },
+      ],
+      uk: [
+        {
+          title: "What one leaver costs",
+          figure: "£12,000",
+          figureNote: "to replace a trained nurse, an older NHS estimate (\"up to\"; no mental-health-specific figure exists). In the US, it's about $60,090 (NSI Nursing Solutions, 2026).",
+          text: "Replacing a trained nurse has been estimated at up to £12,000 (older National Health Service estimate; no mental-health-specific figure exists). In the United States, losing one nurse costs a hospital about $60,090 (NSI Nursing Solutions, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "Mental health trusts are covered by national standards that expect timely, compassionate support after any violent incident (NHS Employers, 2026). Recess helps you provide it. In the United States, The Joint Commission has required support and counselling for staff victims and witnesses in behavioural health since July 2024.",
+        },
+        {
+          title: "Why it matters for patients",
+          text: "One in seven NHS staff was physically attacked at work last year (NHS Staff Survey, 2025). In the United States, psychiatric nurses have the highest turnover of any nursing specialty, at 22.5% a year (NSI Nursing Solutions, 2026).",
+        },
+      ],
+    },
     caseCta: "Get the business case for mental health services",
     faqHeading: "Questions mental health leaders ask",
     faqs: [
@@ -445,22 +499,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Managers see how the team is doing overall.",
     caseHeading: "The business case for supporting social workers",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "£12,000",
-        figureNote: "to replace one trained nurse in the NHS, a benchmark. Social work adds agency cover on top.",
-        text: "Each social worker who leaves means recruitment, a long induction and agency cover, which costs more and stays for less time. As a benchmark from healthcare, NHS analysis puts the cost of replacing one trained nurse at up to £12,000. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "In England, Ofsted (the inspector for children's services) inspects children's services, and every employer must protect staff from work-related stress under health and safety law.",
-      },
-      {
-        title: "Why it matters for children",
-        text: "Every time a social worker leaves, children have to start again with someone new.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$54,000",
+          figureNote: "to replace one child welfare caseworker, covering separation, recruitment, training and overtime (National Child Welfare Workforce Institute).",
+          text: "Replacing one child welfare caseworker costs an agency about $54,000 (National Child Welfare Workforce Institute). In England, about one in eight children's social workers left their council in the year to September 2025 (Department for Education).",
+        },
+        {
+          title: "What the rules say",
+          text: "Federal workplace safety guidance covers violence against social service workers, but public agencies are covered only in states with their own approved safety plan (Occupational Safety and Health Administration). Recess supports the staff wellbeing work that federal child welfare guidance encourages.",
+        },
+        {
+          title: "Why it matters for children",
+          text: "Children who kept one caseworker reached a permanent home in 74.5% of cases, compared with 17.5% for those who had two (Milwaukee child welfare study, 2005).",
+        },
+      ],
+      uk: [
+        {
+          title: "What leavers cost",
+          figure: "1 in 8",
+          figureNote: "children's social workers in England are agency staff, the clearest cost signal, as there's no official cost per leaver (Department for Education, 2025). In the US, replacing one caseworker costs about $54,000 (National Child Welfare Workforce Institute).",
+          text: "There is no official national cost per social worker leaver in England. The clearest cost signal is agency cover: agency staff still make up about one in eight children's social workers (Department for Education, 2025). In the United States, replacing one child welfare caseworker costs about $54,000 (National Child Welfare Workforce Institute).",
+        },
+        {
+          title: "What the rules say",
+          text: "Councils must assess and manage work-related stress under health and safety law. National employer standards for social work expect manageable workloads, supervision and wellbeing support (Health and Safety Executive; Local Government Association). Recess helps you provide that support between visits.",
+        },
+        {
+          title: "Why it matters for children",
+          text: "Nearly one in four children in care had three or more social workers in a single year (Department for Education, 2025). In the United States, about one in four to one in three caseworkers leave each year (Casey Family Programs).",
+        },
+      ],
+    },
     caseCta: "Get the business case for children's services",
     faqHeading: "Questions social work leaders ask",
     faqs: [
@@ -548,23 +620,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Leaders see how the team is doing overall.",
     caseHeading: "The business case for supporting school staff",
-    caseItems: [
-      {
-        title: "Who's close to leaving",
-        figure: "29%",
-        figureNote:
-          "of UK education staff have tried to leave or change role because of their mental health (Teacher Wellbeing Index 2025). Each one means supply cover and recruitment.",
-        text: "A teacher who leaves mid-year means supply cover, recruitment and training a replacement, and pupils lose the adult they trusted. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "Schools have the same legal duty as any employer to protect staff from work-related stress (Health and Safety Executive, the UK's workplace safety regulator).",
-      },
-      {
-        title: "Why it matters for pupils",
-        text: "When staff stay, classrooms are calmer and pupils keep the adults they trust.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$11,860+",
+          figureNote: "to replace one teacher, rising to $24,930 in large districts, before any lost learning (Learning Policy Institute, 2024).",
+          text: "Replacing one teacher costs a district $11,860 to $24,930, depending on its size (Learning Policy Institute, 2024). In England, about one in twelve teachers left state schools last year (Department for Education, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "Federal law sets no teacher-wellbeing standard, and federal workplace safety rules reach public schools only in states with their own approved plan (Occupational Safety and Health Administration). Recess supports your district's own staff-wellbeing commitments.",
+        },
+        {
+          title: "Why it matters for students",
+          text: "Students in grades with higher teacher turnover score lower in English and math (American Educational Research Journal, 2013).",
+        },
+      ],
+      uk: [
+        {
+          title: "Who's leaving",
+          figure: "1 in 12",
+          figureNote: "teachers left state schools in England last year, and there's no official cost per leaver (Department for Education, 2026). In the US, each one costs a district $11,860 to $24,930 (Learning Policy Institute, 2024).",
+          text: "There is no official cost per teacher leaver in England, but about one in twelve teachers left state schools last year (Department for Education, 2026). In the United States, each teacher who leaves costs a district $11,860 to $24,930 (Learning Policy Institute, 2024).",
+        },
+        {
+          title: "What the rules say",
+          text: "As the employer, your school or trust must assess and reduce work-related stress under health and safety law (Health and Safety Executive). Recess helps you provide practical, in-the-day support.",
+        },
+        {
+          title: "Why it matters for pupils",
+          text: "More than a third of education staff show signs of probable clinical depression, and 29% have taken steps to leave (Education Support, 2025).",
+        },
+      ],
+    },
     caseCta: "Get the business case for schools",
     faqHeading: "Questions school leaders ask",
     faqs: [
@@ -652,22 +741,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Leaders see how the team is doing overall.",
     caseHeading: "The business case for supporting first responders",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "£12,000",
-        figureNote: "to replace one trained nurse in the NHS, a benchmark. Responders take years longer to train.",
-        text: "Experienced officers, paramedics and firefighters take years to train. As a benchmark from healthcare, replacing one trained nurse costs up to £12,000 in the NHS and about $60,090 in a US hospital. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "In the UK, employers have a legal duty to protect staff from stress and violence at work (Health and Safety Executive). In the US and Canada, most agencies run peer support or critical incident programmes, and Recess fits alongside them.",
-      },
-      {
-        title: "Why it matters for the public",
-        text: "Steadier responders make better decisions under pressure.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$9,100",
+          figureNote: "to replace one paramedic, and about $6,800 per EMT, before overtime (American Ambulance Association, 2021).",
+          text: "Replacing one EMT costs about $6,800, and one paramedic about $9,100, before overtime (American Ambulance Association, 2021). In England and Wales, about one in sixteen police officers left in the past year (Home Office, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "The Law Enforcement Mental Health and Wellness Act funds peer support and wellness programs. Many states treat on-duty trauma as a compensable injury for first responders (Department of Justice; state laws). Recess supports your peer-support and wellness program.",
+        },
+        {
+          title: "Why it matters for the public",
+          text: "EMS agencies lose 20–30% of their EMTs and paramedics every year (American Ambulance Association, 2024).",
+        },
+      ],
+      uk: [
+        {
+          title: "What one leaver costs",
+          figure: "£14,000+",
+          figureNote: "to train one new constable in London, up to about £39,000 depending on entry route (Mayor of London, 2021–2024). In the US, replacing a paramedic costs about $9,100 (American Ambulance Association, 2021).",
+          text: "Training one new constable in London costs between about £14,000 and £39,000, depending on the entry route (Mayor of London, 2021–2024). In the United States, replacing one paramedic costs about $9,100 (American Ambulance Association, 2021).",
+        },
+        {
+          title: "What the rules say",
+          text: "The Police Covenant, set in law in 2022, requires the government to report each year on officers' health and wellbeing. Ambulance services are now expected to give staff timely support after every violent incident (Home Office; NHS Employers, 2026). Recess helps you provide that support between calls.",
+        },
+        {
+          title: "Why it matters for the public",
+          text: "6,670 police officers in England and Wales were on long-term absence in March 2026 (Home Office). Ambulance staff take more sick leave than any other part of the health service (NHS England, 2025).",
+        },
+      ],
+    },
     caseCta: "Get the business case for emergency services",
     faqHeading: "Questions emergency service leaders ask",
     faqs: [
@@ -754,22 +861,40 @@ export const INDUSTRIES: Industry[] = [
     ],
     privacyLead: "Managers see how the team is doing overall.",
     caseHeading: "The business case for supporting prison staff",
-    caseItems: [
-      {
-        title: "What one leaver costs",
-        figure: "£12,000",
-        figureNote: "to replace one trained nurse in the NHS, a benchmark. Add sick leave after assaults and overtime.",
-        text: "Sick leave after assaults, overtime to cover gaps, and constant recruitment. As a benchmark from healthcare, replacing one trained nurse costs up to £12,000 in the NHS and about $60,090 in a US hospital. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the rules say",
-        text: "UK employers have a legal duty to protect staff from violence at work (Health and Safety Executive), and the independent prisons inspector reports on safety for staff and prisoners.",
-      },
-      {
-        title: "Why it matters for safety",
-        text: "Steady staffing means calmer wings, and calmer wings mean fewer assaults.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What one leaver costs",
+          figure: "$78,402",
+          figureNote: "per correctional officer who leaves, and nearly half of that is overtime to cover the empty post (Alabama Commission on the Evaluation of Services, 2024).",
+          text: "Each correctional officer who leaves costs about $78,402, and nearly half of that is overtime to cover the empty post (Alabama Commission on the Evaluation of Services, 2024). In England and Wales, about one in thirteen prison officers left in the past year (HM Prison and Probation Service, 2026).",
+        },
+        {
+          title: "What the rules say",
+          text: "Corrections staff protections are mainly set state by state; federal workplace safety rules reach state prisons only in states with their own approved plan (Occupational Safety and Health Administration). Recess supports your agency's officer wellness program.",
+        },
+        {
+          title: "Why it matters for safety",
+          text: "Several southern states have seen officer turnover above 35% a year (Alabama Commission on the Evaluation of Services, 2024).",
+        },
+      ],
+      uk: [
+        {
+          title: "Who's leaving",
+          figure: "1 in 13",
+          figureNote: "prison officers left in the past year, and there's no published cost per leaver (HM Prison and Probation Service, 2026). In the US, one state puts it at $78,402 per officer (Alabama Commission on the Evaluation of Services, 2024).",
+          text: "There is no published cost per prison officer leaver, but about one in thirteen prison officers left in the past year (HM Prison and Probation Service, 2026). In the United States, one state puts the cost at $78,402 per officer (Alabama Commission on the Evaluation of Services, 2024).",
+        },
+        {
+          title: "What the rules say",
+          text: "Health and safety law requires prisons to assess and reduce risks from stress and violence, and serious assault injuries must be reported to the Health and Safety Executive, the national workplace safety regulator. Recess helps you provide support to staff after incidents.",
+        },
+        {
+          title: "Why it matters for safety",
+          text: "Staff in prisons in England and Wales were assaulted 9,481 times in a year, about 26 times a day (Ministry of Justice, 2026).",
+        },
+      ],
+    },
     caseCta: "Get the business case for prisons and probation",
     faqHeading: "Questions prison leaders ask",
     faqs: [
@@ -860,23 +985,40 @@ export const INDUSTRIES: Industry[] = [
     privacyLead: "Staff care leads see how teams are doing overall.",
     extraNote: SHARED.languages,
     caseHeading: "The business case for supporting aid workers",
-    caseItems: [
-      {
-        title: "What the field costs your people",
-        figure: "24%",
-        figureNote:
-          "of aid workers in a South Sudan study had signs of post-traumatic stress. Each leaver means new recruitment, security training and lost community trust.",
-        text: "Recruitment, security and safety training, and lost relationships with the communities you serve. We'll work out your number with you on the call.",
-      },
-      {
-        title: "What the standards say",
-        text: "ISO 45003, the international standard for looking after mental health at work, expects organisations to manage risks like these. Donors increasingly ask how you meet your duty of care to staff.",
-      },
-      {
-        title: "Why it matters",
-        text: "In the research above, staff who felt well supported by their organisation had far fewer signs of depression and post-traumatic stress.",
-      },
-    ],
+    caseItems: {
+      us: [
+        {
+          title: "What the field costs your people",
+          figure: "1 in 4",
+          figureNote: "aid workers show symptoms of post-traumatic stress (PLoS ONE systematic review, 2024). There's no reliable published cost per aid worker leaver, so we show the human risk.",
+          text: "There is no reliable published cost per aid worker leaver. Instead, we show the human risk: up to one in four aid workers show symptoms of post-traumatic stress (PLoS ONE systematic review, 2024).",
+        },
+        {
+          title: "What the standards say",
+          text: "In 2015, a court in Oslo found the Norwegian Refugee Council grossly negligent towards a kidnapped employee, including his psychological injuries, and said aid employers owe the same duty of care as any other employer (Oslo District Court). Recess helps you provide ongoing psychological support.",
+        },
+        {
+          title: "Why it matters",
+          text: "Reviews find depression in up to 39% and burnout in up to 32% of aid workers (PLoS ONE, 2024). Local staff are affected at similar or higher rates (European Journal of Psychotraumatology, 2015).",
+        },
+      ],
+      uk: [
+        {
+          title: "What the field costs your people",
+          figure: "1 in 4",
+          figureNote: "aid workers show symptoms of post-traumatic stress (PLoS ONE systematic review, 2024). There's no reliable published cost per aid worker leaver, so we show the human risk.",
+          text: "There is no reliable published cost per aid worker leaver. Instead, we show the human risk: up to one in four aid workers show symptoms of post-traumatic stress (PLoS ONE systematic review, 2024).",
+        },
+        {
+          title: "What the standards say",
+          text: "In 2015, a court in Oslo found the Norwegian Refugee Council grossly negligent towards a kidnapped employee, including his psychological injuries, and said aid employers owe the same duty of care as any other employer (Oslo District Court). Recess helps you provide ongoing psychological support.",
+        },
+        {
+          title: "Why it matters",
+          text: "Reviews find depression in up to 39% and burnout in up to 32% of aid workers (PLoS ONE, 2024). Local staff are affected at similar or higher rates (European Journal of Psychotraumatology, 2015).",
+        },
+      ],
+    },
     caseCta: "Get the business case for NGOs",
     faqHeading: "Questions NGO leaders ask",
     faqs: [

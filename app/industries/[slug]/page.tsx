@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { cookies, headers } from "next/headers"
+import { GEO_COOKIE, REGION_COOKIE, isRegionId, regionForCountry } from "@/lib/regions"
 import { IndustryPage } from "@/components/industry/industry-page"
 import { INDUSTRIES, SITE_URL, getIndustry, type Industry } from "@/lib/industries"
 
@@ -85,10 +87,20 @@ function structuredData(industry: Industry) {
   }
 }
 
+async function getTerritory(): Promise<"us" | "uk"> {
+  const [cookieStore, headerStore] = await Promise.all([cookies(), headers()])
+  const pref = cookieStore.get(REGION_COOKIE)?.value
+  const region = isRegionId(pref)
+    ? pref
+    : regionForCountry(cookieStore.get(GEO_COOKIE)?.value ?? headerStore.get("x-vercel-ip-country"))
+  return region === "uk" ? "uk" : "us"
+}
+
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const industry = getIndustry(slug)
   if (!industry) notFound()
+  const territory = await getTerritory()
 
   return (
     <>
@@ -96,7 +108,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(industry)).replace(/</g, "\\u003c") }}
       />
-      <IndustryPage industry={industry} />
+      <IndustryPage industry={industry} territory={territory} />
     </>
   )
 }

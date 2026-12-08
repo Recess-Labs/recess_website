@@ -95,8 +95,8 @@ function WhyCard({ item }: { item: CaseItem }) {
   )
 }
 
-export function BusinessCaseSection({ industry }: { industry: Industry }) {
-  const [cost, rules, why] = industry.caseItems
+export function BusinessCaseSection({ industry, territory = "us" }: { industry: Industry; territory?: "us" | "uk" }) {
+  const [cost, rules, why] = industry.caseItems[territory]
   return (
     <section aria-labelledby="case-heading" className="bg-background px-4 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-6xl rounded-[2rem] bg-foreground px-4 py-10 text-primary-foreground sm:px-8 md:py-14 lg:px-12">
