@@ -1,6 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { RegionSelector } from "@/components/regional/region-selector"
+import { INDUSTRY_NAV } from "@/lib/industries"
 
 export function SiteFooter() {
   return (
@@ -33,9 +34,9 @@ export function SiteFooter() {
           <div>
             <p className="font-serif font-semibold text-sm mb-4 text-primary-foreground/80">Industries</p>
             <ul className="flex flex-col gap-2.5">
-              <li><Link href="/industries/healthcare" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Healthcare</Link></li>
-              <li><Link href="/industries/education" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Education</Link></li>
-              <li><Link href="/industries/public-safety" className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">Public Safety</Link></li>
+              {INDUSTRY_NAV.map((item) => (
+                <li key={item.href}><Link href={item.href} className="text-sm text-primary-foreground/50 hover:text-primary-foreground transition-colors">{item.label}</Link></li>
+              ))}
             </ul>
           </div>
           <div>

@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X, ChevronDown } from "lucide-react"
 import { RegionSelector } from "@/components/regional/region-selector"
+import { INDUSTRY_NAV } from "@/lib/industries"
 
 const solutions = [
   { label: "Recess Foundation\u2122", href: "/solutions/workforce-system" },
@@ -16,11 +17,7 @@ const solutions = [
   { label: "Full System & Implementation", href: "/solutions" },
 ]
 
-const industries = [
-  { label: "Healthcare & Behavioral Health", href: "/industries/healthcare" },
-  { label: "Education", href: "/industries/education" },
-  { label: "Public Safety", href: "/industries/public-safety" },
-]
+const industries = INDUSTRY_NAV
 
 const resources = [
   { label: "See Your Risk", href: "https://pulse.withrecess.com", external: true },
