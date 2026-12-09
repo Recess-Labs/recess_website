@@ -7,7 +7,7 @@ const STORIES = [
     role: "Cofounder and CEO",
     image: "/images/team/kelz-bethel.png",
     paragraphs: [
-      "Kelz trained in psychology, specialising in secondary trauma: what happens to people who absorb other people's pain for a living. Then it happened to her. She started waking up in cold sweats from stories she couldn't put down.",
+      "Kelz was a psychologist. She saw up close what happens to people who absorb other people's pain for a living. Then it happened to her. She started waking up in cold sweats from stories she couldn't put down.",
       "She left psychology for technology, and went on to found three companies and sell one.",
     ],
   },

@@ -2,22 +2,19 @@ import { FadeInSection } from "@/components/fade-in-section"
 
 const GOALS = [
   {
-    goal: "8",
-    title: "Decent work",
-    text: "Safe and secure working environments for all workers (target 8.8), including protection from the mental toll of the job.",
-    tone: "bg-rose",
+    target: "8.8",
+    goal: "SDG 8: Decent work and economic growth",
+    text: "Safe and secure working environments for all workers, including protection from the mental toll of the job.",
   },
   {
-    goal: "3",
-    title: "Good health and wellbeing",
-    text: "Keeping health workers in their jobs (target 3.c), with offline and low-bandwidth versions for places with the fewest staff.",
-    tone: "bg-mint",
+    target: "3.c",
+    goal: "SDG 3: Good health and wellbeing",
+    text: "Keeping health workers in their jobs, with offline and low-bandwidth versions for places with the fewest staff.",
   },
   {
-    goal: "4",
-    title: "Quality education",
-    text: "Keeping teachers in the classroom.",
-    tone: "bg-sky",
+    target: "4.c",
+    goal: "SDG 4: Quality education",
+    text: "Increasing the supply of qualified teachers by keeping them in the classroom.",
   },
 ]
 
@@ -37,18 +34,10 @@ export function ImpactGoals() {
 
         <ul className="grid gap-4 md:grid-cols-3">
           {GOALS.map((g, i) => (
-            <li key={g.goal}>
-              <FadeInSection delay={i * 80} className="flex h-full flex-col gap-4 rounded-3xl border border-border p-6 md:p-8">
-                <span className="flex items-center gap-3">
-                  <span
-                    className={`flex size-12 items-center justify-center rounded-full font-serif text-xl font-bold text-foreground ${g.tone}`}
-                    aria-hidden="true"
-                  >
-                    {g.goal}
-                  </span>
-                  <span className="font-serif text-sm font-semibold uppercase tracking-widest text-muted-foreground">Goal {g.goal}</span>
-                </span>
-                <h3 className="font-serif text-xl font-bold text-foreground">{g.title}</h3>
+            <li key={g.target}>
+              <FadeInSection delay={i * 80} className="flex h-full flex-col gap-3 rounded-3xl border border-border p-6 md:p-8">
+                <h3 className="font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">SDG Target {g.target}</h3>
+                <p className="font-serif text-sm font-semibold uppercase tracking-widest text-muted-foreground">{g.goal}</p>
                 <p className="text-base leading-relaxed text-foreground/80">{g.text}</p>
               </FadeInSection>
             </li>

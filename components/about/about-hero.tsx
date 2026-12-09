@@ -1,4 +1,3 @@
-import Image from "next/image"
 import { WaveLines } from "@/components/home/wave-lines"
 import { FadeInSection } from "@/components/fade-in-section"
 import { WHAT_IS_RECESS } from "@/lib/about-content"
@@ -8,8 +7,8 @@ export function AboutHero() {
     <>
       <section className="relative overflow-hidden bg-foreground py-20 lg:py-32" aria-labelledby="about-title">
         <WaveLines color="var(--lilac)" />
-        <div className="relative mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:px-6 lg:flex-row lg:items-center lg:gap-16">
-          <FadeInSection className="flex flex-1 flex-col gap-8">
+        <div className="relative mx-auto flex max-w-7xl flex-col px-4 sm:px-6">
+          <FadeInSection className="flex max-w-4xl flex-col gap-8">
             <p className="font-serif text-sm font-semibold uppercase tracking-widest text-lilac">About Recess</p>
             <h1
               id="about-title"
@@ -23,19 +22,6 @@ export function AboutHero() {
                 To support <strong className="font-semibold text-primary-foreground">1 million frontline workers by 2030</strong>, by reducing the toll
                 trauma exposure takes on the job.
               </p>
-            </div>
-          </FadeInSection>
-
-          <FadeInSection delay={120} className="lg:w-[420px] lg:shrink-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl lg:aspect-square">
-              <Image
-                src="/images/frontline-workers.jpg"
-                alt="A team of nurses in navy scrubs gathered around a table in a break room"
-                fill
-                priority
-                sizes="(min-width: 1024px) 420px, 100vw"
-                className="object-cover"
-              />
             </div>
           </FadeInSection>
         </div>

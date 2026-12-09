@@ -14,7 +14,7 @@ export const LEADERSHIP: Person[] = [
     name: "Kelz Bethel",
     role: "Cofounder and CEO",
     image: "/images/team/kelz-bethel.png",
-    bio: "Three-time founder with one exit. Master's in psychology, specialising in secondary trauma. Builds technology for impact.",
+    bio: "Former psychologist and three-time founder with one exit. Builds technology for impact.",
   },
   {
     name: "Lisanne Fellinger",
