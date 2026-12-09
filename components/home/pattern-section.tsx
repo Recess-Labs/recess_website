@@ -67,7 +67,7 @@ export function PatternSection({ events, threshold }: { events: [string, string,
             <h2 id="pattern-title" className="font-serif text-[clamp(1.75rem,7vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-foreground">
               The pattern we address
             </h2>
-            <div role="group" aria-label="Compare the week" className="inline-flex self-start rounded-full bg-background p-1 md:self-auto">
+            <div role="group" aria-label="Compare the week" className="grid w-full shrink-0 grid-cols-2 rounded-full bg-background p-1 shadow-sm sm:w-auto">
               {[
                 { v: false, label: "Without Recess" },
                 { v: true, label: "With Recess" },
@@ -77,7 +77,7 @@ export function PatternSection({ events, threshold }: { events: [string, string,
                   type="button"
                   aria-pressed={withRecess === o.v}
                   onClick={() => setWithRecess(o.v)}
-                  className={`min-h-11 rounded-full px-4 font-serif text-sm font-semibold transition-all sm:px-5 ${
+                  className={`min-h-11 whitespace-nowrap rounded-full px-3 font-serif text-sm font-semibold transition-all sm:px-6 ${
                     withRecess === o.v ? (o.v ? "bg-accent text-primary-foreground" : "bg-foreground text-primary-foreground") : "text-muted-foreground hover:text-foreground"
                   }`}
                 >

@@ -16,12 +16,12 @@ export function CostSection({ figures }: { figures: Figure[] }) {
           {figures.map((f, i) => (
             <li key={f.value + f.text}>
               <FadeInSection delay={i * 90} className="h-full">
-                <div className={`flex h-full flex-col gap-4 rounded-3xl p-6 md:p-8 ${i === 0 ? "bg-foreground text-primary-foreground" : "bg-secondary text-foreground"}`}>
-                  <p className="font-serif">
+                <div className={`@container flex h-full min-w-0 flex-col gap-4 rounded-3xl p-6 lg:p-8 ${i === 0 ? "bg-foreground text-primary-foreground" : "bg-secondary text-foreground"}`}>
+                  <p className="min-w-0 font-serif">
                     {f.prefix && <span className="block text-lg font-semibold">{f.prefix}</span>}
-                    <span className="block text-[clamp(3rem,14vw,4.5rem)] font-bold leading-none tracking-[-0.04em] tabular-nums">{f.value}</span>
+                    <span className="block whitespace-nowrap text-[clamp(2rem,19cqi,4.5rem)] font-bold leading-none tracking-[-0.03em] tabular-nums">{f.value}</span>
                   </p>
-                  <p className="text-lg leading-relaxed">{f.text}</p>
+                  <p className="text-base leading-relaxed lg:text-lg">{f.text}</p>
                   <p className={`mt-auto text-sm ${i === 0 ? "text-primary-foreground/75" : "text-muted-foreground"}`}>
                     Source: <SourceLink id={f.source} />
                   </p>

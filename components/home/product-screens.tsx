@@ -90,9 +90,11 @@ export function SignalScreen() {
       <p className="mt-3 font-serif text-lg font-bold text-foreground">Strain rising for 3 weeks</p>
       <div className="mt-4 flex h-28 items-end gap-2" aria-hidden="true">
         {WEEKS.map((v, i) => (
-          <div key={i} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className={`w-full rounded-t-lg ${i >= 3 ? "bg-rose" : "bg-lilac"}`} style={{ height: `${(v / max) * 100}%` }} />
-            <span className="text-[11px] text-muted-foreground">W{i + 1}</span>
+          <div key={i} className="flex h-full flex-1 flex-col items-center gap-1.5">
+            <span className="flex w-full flex-1 items-end">
+              <span className={`block w-full rounded-t-lg ${i >= 3 ? "bg-accent" : "bg-lilac"}`} style={{ height: `${(v / max) * 100}%` }} />
+            </span>
+            <span className="text-xs text-muted-foreground">W{i + 1}</span>
           </div>
         ))}
       </div>
