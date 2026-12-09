@@ -36,7 +36,9 @@ export function ImpactGoals() {
           {GOALS.map((g, i) => (
             <li key={g.target}>
               <FadeInSection delay={i * 80} className="flex h-full flex-col gap-3 rounded-3xl border border-border p-6 md:p-8">
-                <h3 className="font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">SDG Target {g.target}</h3>
+                <h3 className="font-serif text-2xl font-bold tracking-tight text-foreground lg:text-3xl">
+                  <span className="whitespace-nowrap">SDG Target {g.target}</span>
+                </h3>
                 <p className="font-serif text-sm font-semibold uppercase tracking-widest text-muted-foreground">{g.goal}</p>
                 <p className="text-base leading-relaxed text-foreground/80">{g.text}</p>
               </FadeInSection>
