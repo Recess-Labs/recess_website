@@ -4,6 +4,7 @@ import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
 import { FadeInSection } from "@/components/fade-in-section"
 import { AlertTriangle } from "lucide-react"
+import { SITE_URL } from "@/lib/blog"
 
 export const metadata: Metadata = {
   title: { absolute: "About Recess: Emotional Infrastructure for Frontline Workers" },
@@ -48,6 +49,79 @@ const leadership = [
   },
 ]
 
+function AboutJsonLd() {
+  const person = (p: { name: string; role: string; image: string }, jobTitle = p.role) => ({
+    "@type": "Person",
+    name: p.name,
+    jobTitle,
+    image: `${SITE_URL}${p.image}`,
+  })
+
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#webpage`,
+        url: `${SITE_URL}/about`,
+        name: "About Recess: Emotional Infrastructure for Frontline Workers",
+        isPartOf: { "@id": `${SITE_URL}#website` },
+        mainEntity: { "@id": `${SITE_URL}#organization` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}#organization`,
+        name: "Recess",
+        legalName: "Recess Labs",
+        alternateName: ["Recess Labs", "withrecess"],
+        url: SITE_URL,
+        logo: `${SITE_URL}/images/recess-logo-colour.png`,
+        description:
+          "Recess is emotional infrastructure for frontline workers. It gives nurses, care staff, teachers and first responders a short, adaptive reset after hard shifts, and gives their leaders anonymous team-level insight into strain before it becomes sick leave or resignations.",
+        slogan: "Infrastructure should protect the people who protect others.",
+        founder: leadership.slice(0, 2).map((p) => person(p)),
+        employee: leadership.map((p) => person(p)),
+        member: advisors.map((p) => ({
+          "@type": "OrganizationRole",
+          roleName: "Advisory Board",
+          member: person(p),
+        })),
+        knowsAbout: [
+          "Secondary traumatic stress",
+          "Vicarious trauma",
+          "Compassion fatigue",
+          "Post-incident support",
+          "Trauma-informed workplace",
+          "Psychosocial risk",
+          "Bilateral stimulation",
+          "Heart rate variability",
+          "Adaptive Information Processing",
+        ],
+        audience: {
+          "@type": "Audience",
+          audienceType: "Healthcare systems, care providers, schools and public safety agencies",
+        },
+        sameAs: [
+          "https://www.linkedin.com/company/withrecess",
+          "https://www.crunchbase.com/organization/recess-labs",
+          "https://open.spotify.com/show/2JDOlLsdj2PBoUjACmO7Wc",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}#website`,
+        name: "Recess",
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}#organization` },
+        inLanguage: "en",
+      },
+    ],
+  }
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+}
+
 function PersonCard({ person }: { person: { name: string; role: string; image: string } }) {
   return (
     <div className="flex flex-col items-center text-center">
@@ -69,6 +143,7 @@ function PersonCard({ person }: { person: { name: string; role: string; image: s
 export default function AboutPage() {
   return (
     <PageWrapper>
+      <AboutJsonLd />
       {/* Vision Hero */}
       <section className="relative py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: "#FDF0ED" }}>
         <svg className="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1400 500">
