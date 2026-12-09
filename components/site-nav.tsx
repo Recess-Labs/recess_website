@@ -88,7 +88,6 @@ export function SiteNav() {
           <MobileLink href="/about" label="About" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           <MobileGroup title="Resources" active={false}>
             <MobileItems items={resources} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
-            <InGoodCompanyCard onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
           <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-3 bg-foreground text-background">
             <Link href="/get-started" onClick={() => setMobileOpen(false)}>Talk to our team</Link>
@@ -140,31 +139,16 @@ function DropdownNavItem({ label, href, items, active }: { label: string; href?:
                 </div>
               )
             )}
-            {label === "Resources" && <InGoodCompanyCard onNavigate={() => setOpen(false)} />}
+            {label === "Resources" && (
+              <div className="mt-1 mx-2 p-3 bg-[#F5F5FF] rounded-lg border border-border/40">
+                <p className="text-xs font-serif font-semibold text-foreground">In Good Company</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Writing by our founder</p>
+              </div>
+            )}
           </div>
         </div>
       )}
     </div>
-  )
-}
-
-// Set this to the In Good Company series URL to make the card clickable.
-const IN_GOOD_COMPANY_URL = ""
-
-function InGoodCompanyCard({ onNavigate }: { onNavigate: () => void }) {
-  const body = (
-    <>
-      <p className="text-xs font-serif font-semibold text-foreground">In Good Company</p>
-      <p className="text-xs text-muted-foreground mt-0.5">Writing by our founder</p>
-    </>
-  )
-  const cls = "mt-1 mx-2 block p-3 bg-[#F5F5FF] rounded-lg border border-border/40"
-  return IN_GOOD_COMPANY_URL ? (
-    <a href={IN_GOOD_COMPANY_URL} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={`${cls} transition-colors hover:bg-[#ECECFB]`}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls}>{body}</div>
   )
 }
 
@@ -227,7 +211,7 @@ function MobileGroup({ title, active, children }: { title: string; active: boole
         {title}
         <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="mb-1 flex flex-col gap-0.5 pl-3">{children}</div>}
+      {open && <div className="ml-3 mb-1 flex flex-col gap-0.5 pl-2">{children}</div>}
     </div>
   )
 }

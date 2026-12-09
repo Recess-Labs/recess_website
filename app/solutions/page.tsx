@@ -31,7 +31,7 @@ export default function SolutionsPage() {
   return (
     <PageWrapper>
       <SolutionHero
-        eyebrow="The Recess System™"
+        eyebrow="THE RECESS SYSTEM™"
         title="Notice it, support it, act on it"
         intro="Recess Foundation, Recess Frontline Ally and Recess Signal are three parts of one system. Staff come down after hard shifts, leaders see which teams are carrying too much, and managers know exactly what to do about it. Our team supports you through rollout."
         secondary={{ label: "Take the team check", href: "https://pulse.withrecess.com", external: true }}
