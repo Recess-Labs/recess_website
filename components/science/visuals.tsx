@@ -21,9 +21,17 @@ function singleShiftPath() {
   return `M${x0} 200 L${x0 + 14} 200 C${x0 + 24} 200 ${x0 + 28} 72 ${x0 + 36} 72 C${x0 + 60} 72 ${x0 + 90} 196 ${x0 + 150} 200 L${PLOT.right} 200`
 }
 
+function RevealRect({ delay, duration }: { delay: string; duration: string }) {
+  return (
+    <rect x="0" y="0" width="0" height="260" className="sci-reveal-rect">
+      <animate attributeName="width" from="0" to="480" begin={delay} dur={duration} fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.3 1" keyTimes="0;1" />
+    </rect>
+  )
+}
+
 export function ActivationChart() {
   return (
-    <figure className="flex w-full flex-col gap-4 rounded-2xl border border-border/60 bg-background p-5 md:p-6">
+    <figure className="flex w-full max-w-xl lg:max-w-none flex-col gap-4 rounded-2xl border border-border/60 bg-background p-4 sm:p-6">
       <figcaption className="flex flex-col gap-1">
         <span className="font-serif text-xs font-semibold uppercase tracking-widest text-accent">Fig. 1</span>
         <span className="font-serif text-base font-semibold text-foreground">Stress activation across repeated shifts</span>
@@ -41,12 +49,13 @@ export function ActivationChart() {
             x2={PLOT.left + i * SHIFT_WIDTH}
             y1={PLOT.top}
             y2={PLOT.bottom}
-            className="stroke-border"
+            className="stroke-foreground/15"
             strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
           />
         ))}
-        <line x1={PLOT.left} x2={PLOT.right} y1={PLOT.bottom} y2={PLOT.bottom} className="stroke-foreground/40" strokeWidth="1" />
-        <line x1={PLOT.left} x2={PLOT.left} y1={PLOT.top} y2={PLOT.bottom} className="stroke-foreground/40" strokeWidth="1" />
+        <line x1={PLOT.left} x2={PLOT.right} y1={PLOT.bottom} y2={PLOT.bottom} className="stroke-foreground/40" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1={PLOT.left} x2={PLOT.left} y1={PLOT.top} y2={PLOT.bottom} className="stroke-foreground/40" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         <line
           x1={PLOT.left}
           x2={PLOT.right}
@@ -55,8 +64,9 @@ export function ActivationChart() {
           className="stroke-foreground/30"
           strokeWidth="1"
           strokeDasharray="4 4"
+          vectorEffect="non-scaling-stroke"
         />
-        <text x={PLOT.right} y={PLOT.baseline + 14} textAnchor="end" className="fill-muted-foreground text-[20px] sm:text-[11px]">
+        <text x={PLOT.right} y={PLOT.baseline + 14} textAnchor="end" className="fill-muted-foreground text-[18px] sm:text-[12px]">
           Resting baseline
         </text>
         <text
@@ -64,7 +74,7 @@ export function ActivationChart() {
           y={(PLOT.top + PLOT.bottom) / 2}
           textAnchor="middle"
           transform={`rotate(-90 18 ${(PLOT.top + PLOT.bottom) / 2})`}
-          className="fill-muted-foreground text-[20px] sm:text-[11px]"
+          className="fill-muted-foreground text-[18px] sm:text-[12px]"
         >
           Activation
         </text>
@@ -74,27 +84,37 @@ export function ActivationChart() {
             x={PLOT.left + (n - 0.5) * SHIFT_WIDTH}
             y={PLOT.bottom + 18}
             textAnchor="middle"
-            className="fill-muted-foreground text-[20px] sm:text-[11px]"
+            className="fill-muted-foreground text-[18px] sm:text-[12px]"
           >
             {`Shift ${n}`}
           </text>
         ))}
+        <defs>
+          <clipPath id="sci-reveal-single">
+            <RevealRect delay="0.2s" duration="1.6s" />
+          </clipPath>
+          <clipPath id="sci-reveal-repeated">
+            <RevealRect delay="0.9s" duration="2.4s" />
+          </clipPath>
+        </defs>
         <path
           d={singleShiftPath()}
           fill="none"
-          className="stroke-accent sci-draw"
+          className="stroke-accent"
           strokeWidth="2.5"
           strokeLinecap="round"
-          pathLength={1}
+          vectorEffect="non-scaling-stroke"
+          clipPath="url(#sci-reveal-single)"
         />
         <path
           d={repeatedExposurePath()}
           fill="none"
-          className="stroke-foreground sci-draw sci-draw-delay"
+          className="stroke-foreground"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          pathLength={1}
+          vectorEffect="non-scaling-stroke"
+          clipPath="url(#sci-reveal-repeated)"
         />
       </svg>
       <ul className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:gap-6">
@@ -152,9 +172,9 @@ function IntervalMarks({ beats, y }: { beats: number[]; y: number }) {
         const next = beats[i + 1]
         return (
           <g key={x}>
-            <line x1={x + 4} x2={next + 4} y1={y} y2={y} className="stroke-accent" strokeWidth="1" />
-            <line x1={x + 4} x2={x + 4} y1={y - 3} y2={y + 3} className="stroke-accent" strokeWidth="1" />
-            <text x={(x + next) / 2 + 4} y={y + 13} textAnchor="middle" className="hidden fill-muted-foreground text-[10px] sm:inline">
+            <line x1={x + 4} x2={next + 4} y1={y} y2={y} className="stroke-accent" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <line x1={x + 4} x2={x + 4} y1={y - 3} y2={y + 3} className="stroke-accent" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <text x={(x + next) / 2 + 4} y={y + 16} textAnchor="middle" className="fill-muted-foreground text-[15px] sm:text-[11px]">
               {`${Math.round((next - x) * 13.5)}ms`}
             </text>
           </g>
@@ -166,22 +186,22 @@ function IntervalMarks({ beats, y }: { beats: number[]; y: number }) {
 
 export function HrvTraces() {
   return (
-    <figure className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-background p-5 md:p-6">
+    <figure className="flex w-full max-w-xl lg:max-w-none flex-col gap-5 rounded-2xl border border-border/60 bg-background p-4 sm:p-6">
       <figcaption className="flex flex-col gap-1">
         <span className="font-serif text-xs font-semibold uppercase tracking-widest text-accent">Fig. 2</span>
         <span className="font-serif text-base font-semibold text-foreground">Heart rate variability, calm vs. stressed</span>
       </figcaption>
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold text-foreground">Calm: the gaps between beats vary (higher HRV)</p>
-        <svg viewBox="0 0 400 84" className="h-auto w-full" role="img" aria-label="Heartbeat trace with unevenly spaced beats, showing higher heart rate variability.">
-          <path d={ecgPath(CALM_BEATS, 44, 400)} fill="none" className="stroke-foreground" strokeWidth="1.75" strokeLinejoin="round" />
+        <p className="text-sm font-semibold leading-snug text-foreground text-pretty">Calm: the gaps between beats vary (higher HRV)</p>
+        <svg viewBox="0 0 400 88" className="h-auto w-full" role="img" aria-label="Heartbeat trace with unevenly spaced beats, showing higher heart rate variability.">
+          <path d={ecgPath(CALM_BEATS, 44, 400)} fill="none" className="stroke-foreground" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           <IntervalMarks beats={CALM_BEATS} y={64} />
         </svg>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold text-foreground">Stressed: the gaps become rigid and even (lower HRV)</p>
-        <svg viewBox="0 0 400 84" className="h-auto w-full" role="img" aria-label="Heartbeat trace with faster, evenly spaced beats, showing lower heart rate variability.">
-          <path d={ecgPath(STRESSED_BEATS, 44, 400)} fill="none" className="stroke-foreground" strokeWidth="1.75" strokeLinejoin="round" />
+        <p className="text-sm font-semibold leading-snug text-foreground text-pretty">Stressed: the gaps become rigid and even (lower HRV)</p>
+        <svg viewBox="0 0 400 88" className="h-auto w-full" role="img" aria-label="Heartbeat trace with faster, evenly spaced beats, showing lower heart rate variability.">
+          <path d={ecgPath(STRESSED_BEATS, 44, 400)} fill="none" className="stroke-foreground" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           <IntervalMarks beats={STRESSED_BEATS} y={64} />
         </svg>
       </div>
