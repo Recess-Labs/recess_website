@@ -17,7 +17,7 @@ export function WhyNow({ reasons }: { reasons: HomeCopy["whyNow"] }) {
           {reasons.map((r, i) => (
             <li key={r.title}>
               <FadeInSection delay={(i % 2) * 80} className="flex flex-col gap-3">
-                <h3 className="font-serif text-2xl font-bold text-mint">{r.title}</h3>
+                <h3 className="font-serif text-2xl font-bold text-lilac">{r.title}</h3>
                 <p className="text-lg leading-relaxed text-primary-foreground">{r.text}</p>
                 {r.source && (
                   <p className="text-sm text-primary-foreground/70">
@@ -42,7 +42,7 @@ export function TrustSection({ copy }: { copy: HomeCopy }) {
           <h2 id="trust-title" className="font-serif text-[clamp(1.75rem,7vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-foreground text-balance">
             Built for trust, not monitoring
           </h2>
-          <p className="flex items-start gap-3 rounded-3xl bg-mint p-5 text-base font-medium leading-relaxed text-foreground">
+          <p className="flex items-start gap-3 rounded-3xl bg-lilac p-5 text-base font-medium leading-relaxed text-foreground">
             <ShieldCheck className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
             {copy.dataLine}
           </p>
@@ -57,7 +57,7 @@ export function TrustSection({ copy }: { copy: HomeCopy }) {
           {copy.trust.map((t, i) => (
             <li key={t.title}>
               <FadeInSection delay={i * 70}>
-                <div className="flex flex-col gap-2 rounded-3xl bg-secondary p-6">
+                <div className="flex flex-col gap-2 rounded-3xl bg-blush p-6">
                   <h3 className="font-serif text-xl font-bold text-foreground">{t.title}</h3>
                   <p className="text-base leading-relaxed text-foreground">{t.text}</p>
                   {t.link && <DeeperLink href={t.link.href}>{t.link.label}</DeeperLink>}

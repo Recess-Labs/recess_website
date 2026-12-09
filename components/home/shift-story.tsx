@@ -24,10 +24,10 @@ export function ShiftStory({ story }: { story: StoryBeat[] }) {
                 <FadeInSection delay={60}>
                   <div
                     className={`grid gap-6 rounded-[2rem] p-6 md:grid-cols-[9rem_1fr_20rem] md:items-center md:gap-10 md:p-10 ${
-                      isManager ? "bg-foreground" : i === 0 ? "bg-blush" : "bg-secondary"
+                      isManager ? "bg-foreground" : "bg-blush"
                     }`}
                   >
-                    <p className={`font-serif text-3xl font-bold tabular-nums tracking-tight md:text-4xl ${isManager ? "text-mint" : "text-accent"}`}>
+                    <p className={`font-serif text-3xl font-bold tabular-nums tracking-tight md:text-4xl ${isManager ? "text-lilac" : "text-accent"}`}>
                       <time>{beat.time}</time>
                     </p>
                     <div className="flex flex-col gap-2">

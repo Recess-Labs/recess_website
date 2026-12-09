@@ -67,7 +67,7 @@ export function CheckinDemo() {
                           setFeeling(f)
                           setStep("suggest")
                         }}
-                        className="flex min-h-12 w-full items-center gap-3 rounded-2xl bg-secondary px-4 text-left font-serif text-base font-medium text-foreground transition-all hover:bg-lavender active:scale-[0.98]"
+                        className="flex min-h-12 w-full items-center gap-3 rounded-2xl bg-secondary px-4 text-left font-serif text-base font-medium text-foreground transition-all hover:bg-blush active:scale-[0.98]"
                       >
                         <span className={`size-4 shrink-0 rounded-full ${f.tone}`} aria-hidden="true" />
                         {f.label}

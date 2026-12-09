@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
 import { PrimaryCtas } from "@/components/home/home-ui"
+import { WaveLines } from "@/components/home/wave-lines"
 import { FAQ, SOURCES, type HomeCopy, type SourceId } from "@/lib/home-content"
 
 export function FaqSection({ spelling }: { spelling: HomeCopy["spelling"] }) {
@@ -11,7 +12,7 @@ export function FaqSection({ spelling }: { spelling: HomeCopy["spelling"] }) {
     mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   }
   return (
-    <section aria-labelledby="faq-title" className="bg-secondary">
+    <section aria-labelledby="faq-title" className="bg-blush">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28">
         <FadeInSection>
@@ -37,8 +38,9 @@ export function FaqSection({ spelling }: { spelling: HomeCopy["spelling"] }) {
 
 export function FinalCta({ extra }: { extra?: string }) {
   return (
-    <section aria-labelledby="final-title" className="bg-lavender">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-20 sm:px-6 lg:py-32">
+    <section aria-labelledby="final-title" className="relative overflow-hidden bg-blush">
+      <WaveLines />
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-4 py-20 sm:px-6 lg:py-32">
         <FadeInSection className="flex max-w-4xl flex-col gap-6">
           <h2 id="final-title" className="font-serif text-[clamp(2rem,8vw,4rem)] font-bold leading-[1.04] tracking-[-0.03em] text-foreground text-balance">
             If your staff deal with trauma as part of the job, let&apos;s talk.

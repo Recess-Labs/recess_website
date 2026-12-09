@@ -11,7 +11,7 @@ const ROWS = [
 export function GapTable({ copy }: { copy: HomeCopy }) {
   const cols = [copy.eapHeader, "Wellbeing apps", "Training"]
   return (
-    <section aria-labelledby="gap-title" className="bg-lavender">
+    <section aria-labelledby="gap-title" className="bg-blush">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 sm:px-6 lg:py-28">
         <FadeInSection>
           <h2 id="gap-title" className="max-w-4xl font-serif text-[clamp(1.75rem,7vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-foreground text-balance">
@@ -24,7 +24,7 @@ export function GapTable({ copy }: { copy: HomeCopy }) {
             {ROWS.map((r) => (
               <div key={r.label} className="flex flex-col gap-4 rounded-3xl bg-background p-5">
                 <h3 className="font-serif text-lg font-bold text-foreground">{r.label}</h3>
-                <div className="rounded-2xl bg-mint p-4">
+                <div className="rounded-2xl bg-foreground p-4 [&_p]:text-primary-foreground">
                   <p className="text-sm font-semibold text-foreground">Recess</p>
                   <p className="mt-1 font-serif text-lg font-semibold leading-snug text-foreground">{r.recess}</p>
                 </div>
@@ -51,14 +51,14 @@ export function GapTable({ copy }: { copy: HomeCopy }) {
                       {c}
                     </th>
                   ))}
-                  <th scope="col" className="bg-mint p-6 align-bottom font-serif text-xl font-bold text-foreground">
+                  <th scope="col" className="bg-foreground p-6 align-bottom font-serif text-xl font-bold text-primary-foreground">
                     Recess
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {ROWS.map((r, ri) => (
-                  <tr key={r.label} className={ri % 2 === 0 ? "bg-secondary" : ""}>
+                  <tr key={r.label} className={ri % 2 === 0 ? "bg-blush/50" : ""}>
                     <th scope="row" className="p-6 align-top font-serif text-base font-bold text-foreground">
                       {r.label}
                     </th>
@@ -67,7 +67,7 @@ export function GapTable({ copy }: { copy: HomeCopy }) {
                         {v}
                       </td>
                     ))}
-                    <td className="bg-mint p-6 align-top font-serif text-lg font-semibold leading-snug text-foreground">{r.recess}</td>
+                    <td className="bg-foreground p-6 align-top font-serif text-lg font-semibold leading-snug text-primary-foreground">{r.recess}</td>
                   </tr>
                 ))}
               </tbody>

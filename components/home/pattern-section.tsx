@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react"
 import { ArrowDown, ArrowRight } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
+import { WaveLines } from "@/components/home/wave-lines"
 
 const W = 960
 const H = 300
@@ -77,7 +78,7 @@ export function PatternSection({ events, threshold }: { events: [string, string,
                   aria-pressed={withRecess === o.v}
                   onClick={() => setWithRecess(o.v)}
                   className={`min-h-11 rounded-full px-4 font-serif text-sm font-semibold transition-all sm:px-5 ${
-                    withRecess === o.v ? (o.v ? "bg-mint text-foreground" : "bg-foreground text-primary-foreground") : "text-muted-foreground hover:text-foreground"
+                    withRecess === o.v ? (o.v ? "bg-accent text-primary-foreground" : "bg-foreground text-primary-foreground") : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {o.label}
@@ -93,11 +94,18 @@ export function PatternSection({ events, threshold }: { events: [string, string,
             {arrow}
             {step(STEPS[1])}
             <li
-              className={`flex items-center justify-center rounded-3xl px-5 py-4 text-center font-serif text-base font-bold transition-colors duration-500 md:w-36 md:flex-col ${
-                withRecess ? "bg-mint text-foreground" : "bg-foreground text-primary-foreground"
+              className={`relative flex items-center justify-center overflow-hidden rounded-3xl bg-accent px-5 py-6 text-left md:text-center transition-all duration-500 md:w-44 md:flex-col ${
+                withRecess ? "shadow-[0_0_0_6px_var(--lilac)] md:scale-105" : ""
               }`}
             >
-              Recess steps in here
+              <WaveLines color="var(--primary-foreground)" />
+              <span className="relative flex items-center gap-3 md:flex-col">
+                <span className="relative flex size-10 items-center justify-center" aria-hidden="true">
+                  <span className="absolute inset-0 rounded-full bg-primary-foreground/40 animate-[pulse-ring_2.4s_ease-out_infinite]" />
+                  <span className="size-4 rounded-full bg-primary-foreground" />
+                </span>
+                <span className="font-serif text-xl font-bold leading-tight text-primary-foreground">Recess steps in here</span>
+              </span>
             </li>
             {step(STEPS[2], withRecess)}
           </ol>
@@ -125,7 +133,7 @@ export function PatternSection({ events, threshold }: { events: [string, string,
               </text>
               <path
                 d={`${withRecess ? paths.with : paths.without} L${x(100)},${y(0)} L${x(0)},${y(0)} Z`}
-                fill={withRecess ? "var(--mint)" : "var(--lilac)"}
+                fill={withRecess ? "var(--lilac)" : "var(--rose)"}
                 opacity="0.45"
               />
               <path d={withRecess ? paths.without : paths.with} fill="none" stroke="var(--muted-foreground)" strokeWidth="1.5" strokeDasharray="4 5" opacity="0.4" />
@@ -145,7 +153,7 @@ export function PatternSection({ events, threshold }: { events: [string, string,
                   <text x={x(e.t)} y={PAD.top - 15} textAnchor="middle" className="fill-primary-foreground font-sans text-[15px] font-bold">
                     {i + 1}
                   </text>
-                  {withRecess && <circle cx={x(e.t + 3)} cy={y(loadAt(e.t + 3, true))} r="8" fill="var(--mint)" stroke="var(--foreground)" strokeWidth="2" />}
+                  {withRecess && <circle cx={x(e.t + 3)} cy={y(loadAt(e.t + 3, true))} r="8" fill="var(--accent)" stroke="var(--foreground)" strokeWidth="2" />}
                 </g>
               ))}
               <text x={PAD.left} y={H - 8} className="hidden fill-muted-foreground font-sans text-[14px] sm:block">Monday</text>

@@ -9,7 +9,6 @@ import { CostSection } from "@/components/home/cost-section"
 import { GapTable } from "@/components/home/gap-table"
 import { ShiftStory } from "@/components/home/shift-story"
 import { SystemSection } from "@/components/home/system-section"
-import { SectorList } from "@/components/home/sector-list"
 import { BusinessCase, TrustSection, WhyNow } from "@/components/home/why-trust"
 import { FaqSection, FinalCta, OrganizationJsonLd, SourcesList } from "@/components/home/closing"
 import { getHomeCopy } from "@/lib/home-content"
@@ -39,7 +38,6 @@ export function RegionalHome({ region }: { region: RegionId }) {
         <GapTable copy={c} />
         <ShiftStory story={c.story} />
         <SystemSection />
-        <SectorList sectors={c.sectors} />
         <WhyNow reasons={c.whyNow} />
         <TrustSection copy={c} />
         <BusinessCase />

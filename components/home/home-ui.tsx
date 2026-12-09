@@ -40,7 +40,7 @@ export function PrimaryCtas({ tone = "dark", reverse = false }: { tone?: "dark" 
       key="book"
       href={BOOK_URL}
       className={`inline-flex h-13 w-full items-center justify-center gap-2 rounded-full px-7 font-serif text-base font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
-        tone === "dark" ? "bg-foreground text-primary-foreground" : "bg-mint text-foreground"
+        tone === "dark" ? "bg-foreground text-primary-foreground" : "bg-primary-foreground text-foreground"
       }`}
     >
       {BOOK_LABEL}
@@ -54,7 +54,9 @@ export function PrimaryCtas({ tone = "dark", reverse = false }: { tone?: "dark" 
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex h-13 w-full items-center justify-center gap-2 rounded-full px-7 font-serif text-base font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
-        tone === "dark" ? "bg-mint text-foreground" : "bg-primary-foreground text-foreground"
+        tone === "dark"
+          ? "bg-background text-foreground ring-2 ring-inset ring-foreground/15 hover:ring-foreground/40"
+          : "text-primary-foreground ring-2 ring-inset ring-primary-foreground/40 hover:ring-primary-foreground"
       }`}
     >
       {reverse ? `Or ${TEAM_CHECK_LABEL.charAt(0).toLowerCase()}${TEAM_CHECK_LABEL.slice(1)}` : TEAM_CHECK_LABEL}
