@@ -1,7 +1,7 @@
 import type { RegionId } from "@/lib/regions"
 
 export const TEAM_CHECK_URL = "https://pulse.withrecess.com"
-export const TEAM_CHECK_LABEL = "Take the 3-minute team check"
+export const TEAM_CHECK_LABEL = "Check your team's strain"
 export const BOOK_URL = "/get-started"
 export const BOOK_LABEL = "Talk to our team"
 export const BUSINESS_CASE_URL = "/white-papers"
@@ -132,8 +132,8 @@ const storyBase = (eu = false): StoryBeat[] => [
   },
   {
     time: "7:31pm",
-    title: eu ? "Recess suggests a session based on what she told it in the check-in." : "Recess picks a 10-minute session for how she feels right now.",
-    text: "Guided eye movements, sounds and taps calm her body, using techniques from EMDR, a trauma therapy recommended by the World Health Organization.",
+    title: "Recess adapts a precision session to her unique state.",
+    text: "It adapts every time, to what she shares in the check-in. Guided eye movements, sounds and taps calm her body, using techniques from EMDR, a trauma therapy recommended by the World Health Organization.",
     screen: "session",
   },
   {
@@ -252,7 +252,7 @@ const uk: HomeCopy = {
       source: "nhsConfed",
     },
   ],
-  eapHeader: "Your helpline",
+  eapHeader: "Your EAP",
   storyName: "Priya",
   story: storyBase(),
   whyNow: [
@@ -315,7 +315,7 @@ const eu: HomeCopy = {
     },
     { value: "20", text: "EU countries report shortages of doctors, and 15 report shortages of nurses.", source: "europarl" },
   ],
-  eapHeader: "Counselling line",
+  eapHeader: "Your EAP",
   storyName: "Priya",
   story: storyBase(true),
   whyNow: [
@@ -371,7 +371,7 @@ const intl: HomeCopy = {
     },
     { value: "$60,090", text: "to replace one nurse in a US hospital, a useful benchmark for health systems anywhere.", source: "nsi" },
   ],
-  eapHeader: "Counselling line",
+  eapHeader: "Your EAP",
   storyName: "Priya",
   story: storyBase(),
   whyNow: [

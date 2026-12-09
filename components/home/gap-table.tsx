@@ -10,13 +10,18 @@ type Cell = string | Mark
 const ROWS: { label: string; values: [Cell, Cell, Cell]; recess: string }[] = [
   {
     label: "When it helps",
-    values: ["When someone decides to call", "When someone remembers to open it", "Once or twice a year"],
-    recess: "Between shifts, right after the hard moment",
+    values: ["When someone decides to call", "When a trained colleague is free", "Once or twice a year"],
+    recess: "Right after the hard moment, every shift",
   },
-  { label: "Built for trauma at work", values: ["no", "no", "partly"], recess: "Yes, built for frontline trauma" },
+  {
+    label: "What it does",
+    values: ["Talking, by appointment", "Talking, if someone asks", "Teaches skills in a classroom"],
+    recess: "A guided reset that calms the body, adapted to how they feel",
+  },
+  { label: "Built for trauma at work", values: ["no", "partly", "partly"], recess: "Yes, built for frontline trauma" },
   {
     label: "What leaders see",
-    values: ["A usage count, months later", "Little or nothing", "Who attended"],
+    values: ["A usage count, months later", "Little, it's informal", "Who attended"],
     recess: "Which teams are struggling, early enough to act",
   },
 ]
@@ -44,9 +49,12 @@ function CellValue({ v }: { v: Cell }) {
 
 export function GapTable({ copy }: { copy: HomeCopy }) {
   const cols = [
-    { name: copy.eapHeader, what: "A phone counselling line" },
-    { name: "Wellbeing apps", what: "Meditation and sleep apps" },
-    { name: "Resilience training", what: "Workshops and courses" },
+    {
+      name: copy.eapHeader,
+      what: copy.spelling === "us" ? "Employee assistance program" : "Employee assistance programme",
+    },
+    { name: "Peer support", what: "Trained colleagues and debriefs" },
+    { name: "Resilience or trauma training", what: "Workshops and courses" },
   ]
   return (
     <section aria-labelledby="gap-title" className="bg-secondary">

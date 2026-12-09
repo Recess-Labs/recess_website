@@ -70,7 +70,7 @@ export function SectorMarquee({ sectors }: { sectors: Sector[] }) {
       <Link
         href={`/industries/${s.slug}`}
         tabIndex={copy === 1 ? -1 : undefined}
-        className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-blush px-5 font-serif text-base font-semibold text-foreground transition-colors hover:bg-foreground hover:text-primary-foreground md:text-lg"
+        className="group inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-5 font-serif text-base font-semibold text-foreground ring-1 ring-inset ring-foreground/20 transition-colors hover:bg-foreground hover:text-primary-foreground hover:ring-foreground md:text-lg"
       >
         {s.name}
         <ArrowRight className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" aria-hidden="true" />
@@ -79,7 +79,7 @@ export function SectorMarquee({ sectors }: { sectors: Sector[] }) {
   )
 
   return (
-    <nav aria-label="Sectors we support" className="relative bg-background">
+    <nav aria-label="Sectors we support" className="relative border-t border-foreground/10">
       <div
         ref={trackRef}
         className="overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
