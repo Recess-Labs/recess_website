@@ -20,7 +20,7 @@ export default function FoundationPage() {
         visual={<FoundationPlanVisual />}
         title="When something terrible happens at work, do your managers know exactly what to do?"
         intro="Recess Foundation trains your leaders and gives them a clear, step-by-step plan for supporting staff after hard incidents. That way every member of staff gets the same support, whoever is on shift. It's the first step with Recess, and it needs no app rollout."
-        secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
+        secondary={{ label: "How it all fits together", href: "/solutions#three-parts" }}
         microcopy="20 minutes. No pitch. Tell us how you support staff after hard incidents now, and we'll tell you honestly whether Recess can help."
       />
 

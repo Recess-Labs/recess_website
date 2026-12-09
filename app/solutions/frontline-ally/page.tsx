@@ -31,7 +31,7 @@ export default function FrontlineAllyPage() {
         product="ally"
         title="Ten minutes to come down before you go home"
         intro="Recess Frontline Ally is a 10-minute guided reset that staff use between shifts. A quick, anonymous check-in, then a session of guided eye movements, sounds and taps that calms the body. The techniques come from EMDR, a trauma therapy recommended by the World Health Organization. Nobody has to talk about what happened."
-        secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
+        secondary={{ label: "How it all fits together", href: "/solutions#three-parts" }}
         microcopy="20 minutes. No pitch. Tell us what your staff deal with, and we'll tell you honestly whether Recess can help."
       />
 
