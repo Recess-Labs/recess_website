@@ -112,21 +112,41 @@ export function Section({
   )
 }
 
-export function ShiftTimeline({ moments }: { moments: { time: string; text: string }[] }) {
+export function ShiftTimeline({
+  moments,
+}: {
+  moments: { time: string; text: string; product?: ProductKey }[]
+}) {
   return (
     <ol className="flex max-w-3xl flex-col">
-      {moments.map((m, i) => (
-        <li key={m.time} className="relative flex gap-5 pb-8 last:pb-0">
-          {i < moments.length - 1 ? (
-            <span className="absolute left-[7px] top-5 h-full w-px bg-accent/30" aria-hidden="true" />
-          ) : null}
-          <span className="relative mt-1.5 size-[15px] shrink-0 rounded-full border-2 border-accent bg-background" aria-hidden="true" />
-          <div className="flex flex-col gap-1 sm:flex-row sm:gap-6">
-            <p className="shrink-0 font-serif text-base font-bold text-foreground sm:w-40">{m.time}</p>
-            <p className="text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">{m.text}</p>
-          </div>
-        </li>
-      ))}
+      {moments.map((m, i) => {
+        const p = m.product ? PRODUCTS[m.product] : null
+        const Icon = p?.icon
+        return (
+          <li key={m.time} className="relative flex gap-4 pb-6 last:pb-0 sm:gap-5">
+            {i < moments.length - 1 ? (
+              <span className="flow-line-y absolute bottom-0 left-[19px] top-11 w-0.5 rounded-full opacity-60" aria-hidden="true" />
+            ) : null}
+            <span
+              className={`relative flex size-10 shrink-0 items-center justify-center rounded-full ${p ? p.tint : "bg-secondary"} ring-4 ring-[#F5F5FF]`}
+              aria-hidden="true"
+            >
+              {Icon ? <Icon className="size-4 text-foreground" /> : <span className="size-2 rounded-full bg-accent" />}
+            </span>
+            <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-2xl bg-background p-4 shadow-sm sm:p-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="font-serif text-base font-bold text-foreground">{m.time}</p>
+                {p ? (
+                  <span className={`rounded-full ${p.tint} px-2.5 py-0.5 font-serif text-xs font-semibold text-foreground`}>
+                    {p.short}
+                  </span>
+                ) : null}
+              </div>
+              <p className="text-pretty text-base leading-relaxed text-muted-foreground">{m.text}</p>
+            </div>
+          </li>
+        )
+      })}
     </ol>
   )
 }

@@ -89,7 +89,7 @@ export function StepsSection() {
 
               <div className="mt-8 flex justify-center">
                 <Link
-                  href="/solutions"
+                  href="/how-recess-works"
                   className="inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-serif font-semibold text-base bg-foreground text-background hover:bg-foreground/90 hover:scale-[1.02] transition-all shadow-md"
                 >
                   Explore the Recess System <ArrowRight className="w-4 h-4" />

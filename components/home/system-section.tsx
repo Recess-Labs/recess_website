@@ -145,7 +145,7 @@ export function SystemSection() {
         {/* CTA */}
         <FadeInSection delay={400} className="mt-14 flex flex-col items-center gap-5">
           <Button asChild size="lg" className="rounded-full font-serif font-semibold px-10 h-14 text-base bg-foreground text-background hover:bg-foreground/90 hover:scale-[1.02] transition-all shadow-md">
-            <Link href="/solutions">
+            <Link href="/how-recess-works">
               Explore the Full System <ArrowRight className="w-4 h-4 ml-1" />
             </Link>
           </Button>

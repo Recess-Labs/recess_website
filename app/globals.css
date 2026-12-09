@@ -172,7 +172,33 @@
   animation: grow-x 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Animated dashed connector: vertical by default, horizontal from lg */
+@keyframes flow-y {
+  to { background-position: 0 24px; }
+}
+@keyframes flow-x {
+  to { background-position: 24px 0; }
+}
+.flow-line {
+  background-image: repeating-linear-gradient(180deg, var(--color-accent) 0 8px, transparent 8px 12px);
+  background-size: 100% 24px;
+  animation: flow-y 1.2s linear infinite;
+}
+@media (min-width: 1024px) {
+  .flow-line {
+    background-image: repeating-linear-gradient(90deg, var(--color-accent) 0 8px, transparent 8px 12px);
+    background-size: 24px 100%;
+    animation-name: flow-x;
+  }
+}
+.flow-line-y {
+  background-image: repeating-linear-gradient(180deg, var(--color-accent) 0 8px, transparent 8px 12px);
+  background-size: 100% 24px;
+  animation: flow-y 1.2s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .flow-line, .flow-line-y { animation: none; }
   .hero-rise, .animate-grow-x, .animate-track-dot, .animate-ken-burns, .animate-pulse-ring, .animate-float, .animate-float-delayed, .animate-float-slow {
     animation: none;
   }

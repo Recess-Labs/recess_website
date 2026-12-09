@@ -31,7 +31,7 @@ export default function SignalPage() {
         visual={<SignalDashboardVisual />}
         title="Find out a team is struggling before the resignation letter does"
         intro="Recess Signal turns the anonymous check-ins staff do in Recess Frontline Ally into a simple picture of how each team is doing. It shows where strain is rising and suggests what to do next. It only ever shows teams, never individuals."
-        secondary={{ label: "How it all fits together", href: "/solutions#three-parts" }}
+        secondary={{ label: "How it all fits together", href: "/how-recess-works#three-parts" }}
         microcopy="20 minutes. No pitch. Tell us how you spot struggling teams now, and we'll tell you honestly whether Recess can help."
       />
 

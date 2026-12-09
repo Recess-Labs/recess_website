@@ -3,7 +3,6 @@ import Link from "next/link"
 import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
 import {
-  ComparisonRows,
   Faqs,
   LANGUAGES_LINE,
   SAFETY_LINE,
@@ -15,6 +14,7 @@ import {
   TrustList,
 } from "@/components/solutions/sections"
 import { AllyPhoneVisual, ProductShowcase } from "@/components/solutions/product"
+import { BeforeAfter } from "@/components/solutions/how-it-works"
 
 export const metadata: Metadata = {
   title: "Frontline Ally: A 10-Minute Reset Between Shifts",
@@ -31,7 +31,7 @@ export default function FrontlineAllyPage() {
         product="ally"
         title="Ten minutes to come down before you go home"
         intro="Recess Frontline Ally is a 10-minute guided reset that staff use between shifts. A quick, anonymous check-in, then a session of guided eye movements, sounds and taps that calms the body. The techniques come from EMDR, a trauma therapy recommended by the World Health Organization. Nobody has to talk about what happened."
-        secondary={{ label: "How it all fits together", href: "/solutions#three-parts" }}
+        secondary={{ label: "How it all fits together", href: "/how-recess-works#three-parts" }}
         microcopy="20 minutes. No pitch. Tell us what your staff deal with, and we'll tell you honestly whether Recess can help."
       />
 
@@ -112,14 +112,18 @@ export default function FrontlineAllyPage() {
       />
 
       <Section title="What changes">
-        <ComparisonRows
-          leftLabel="Without a way to come down"
-          rightLabel="With Frontline Ally"
-          rows={[
-            ["Every hard shift adds to the last one", "Staff come down before the next shift"],
-            ["Still wired on the drive home", "A calmer body before they leave"],
-            ["Short tempers and poor sleep", "One less thing carried home"],
-            ["Strain shows up as sick days", "Strain dealt with at the end of each shift"],
+        <BeforeAfter
+          without={[
+            "Every hard shift adds to the last one",
+            "Still wired on the drive home",
+            "Short tempers and poor sleep",
+            "Strain shows up as sick days",
+          ]}
+          withAlly={[
+            "Staff come down before the next shift",
+            "A calmer body before they leave",
+            "One less thing carried home",
+            "Strain dealt with at the end of each shift",
           ]}
         />
       </Section>

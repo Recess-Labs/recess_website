@@ -14,8 +14,7 @@ const solutions = [
   { label: "Recess Frontline Ally\u2122", href: "/solutions/frontline-ally" },
   { label: "Recess Signal\u2122", href: "/solutions/signal" },
   { label: "divider", href: "" },
-  { label: "How Recess works", href: "/solutions" },
-  { label: "The full system", href: "/solutions/implementation" },
+  { label: "Full system & implementation", href: "/solutions/implementation" },
 ]
 
 const industries = INDUSTRY_NAV
@@ -52,6 +51,7 @@ export function SiteNav() {
         <div className="hidden lg:flex items-center gap-1">
           <DropdownNavItem label="Solutions" items={solutions} active={pathname.startsWith("/solutions")} />
           <DropdownNavItem label="Industries" items={industries} active={pathname.startsWith("/industries")} />
+          <NavItem label="How Recess Works" href="/how-recess-works" active={pathname === "/how-recess-works"} />
           <NavItem label="Our Science" href="/science" active={pathname === "/science"} />
           <NavItem label="About" href="/about" active={pathname === "/about"} />
           <DropdownNavItem label="Resources" items={resources} active={false} />
@@ -76,29 +76,20 @@ export function SiteNav() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border/60 bg-background px-6 py-6 flex flex-col gap-4">
-          <MobileGroup title="Solutions">
-            {solutions.filter(s => s.label !== "divider").map(s => (
-              <Link key={s.href} href={s.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{s.label}</Link>
-            ))}
+        <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-background px-4 py-4 flex flex-col gap-1">
+          <MobileGroup title="Solutions" active={pathname.startsWith("/solutions")}>
+            <MobileItems items={solutions} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <MobileGroup title="Industries">
-            {industries.map(i => (
-              <Link key={i.href} href={i.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{i.label}</Link>
-            ))}
+          <MobileGroup title="Industries" active={pathname.startsWith("/industries")}>
+            <MobileItems items={industries} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <Link href="/science" className="text-sm font-medium text-foreground" onClick={() => setMobileOpen(false)}>Our Science</Link>
-          <Link href="/about" className="text-sm font-medium text-foreground" onClick={() => setMobileOpen(false)}>About</Link>
-          <MobileGroup title="Resources">
-            {resources.filter(r => r.label !== "divider").map(r => (
-              r.external ? (
-                <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{r.label}</a>
-              ) : (
-                <Link key={r.href} href={r.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{r.label}</Link>
-              )
-            ))}
+          <MobileLink href="/how-recess-works" label="How Recess Works" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileLink href="/science" label="Our Science" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileLink href="/about" label="About" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileGroup title="Resources" active={false}>
+            <MobileItems items={resources} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-2 bg-foreground text-background">
+          <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-3 bg-foreground text-background">
             <Link href="/get-started" onClick={() => setMobileOpen(false)}>Talk to our team</Link>
           </Button>
         </div>
@@ -161,15 +152,66 @@ function DropdownNavItem({ label, href, items, active }: { label: string; href?:
   )
 }
 
-function MobileGroup({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false)
+const mobileRowBase =
+  "flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors active:bg-[#ECECFB]"
+
+function MobileLink({ href, label, pathname, onNavigate }: { href: string; label: string; pathname: string; onNavigate: () => void }) {
+  const active = pathname === href
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={`${mobileRowBase} ${active ? "bg-[#F5F5FF] text-foreground" : "text-foreground hover:bg-[#F5F5FF]"}`}
+    >
+      {label}
+    </Link>
+  )
+}
+
+function MobileItems({
+  items,
+  pathname,
+  onNavigate,
+}: {
+  items: { label: string; href: string; external?: boolean }[]
+  pathname: string
+  onNavigate: () => void
+}) {
+  return (
+    <>
+      {items.map((item, i) => {
+        if (item.label === "divider") return <div key={`d-${i}`} role="separator" className="mx-3 my-1 border-t border-border" />
+        const active = pathname === item.href
+        const cls = `block rounded-lg px-3 py-2.5 text-sm transition-colors active:bg-[#ECECFB] ${active ? "bg-[#F5F5FF] text-foreground font-medium" : "text-muted-foreground hover:bg-[#F5F5FF] hover:text-foreground"}`
+        return item.external ? (
+          <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onNavigate}>
+            {item.label}
+          </a>
+        ) : (
+          <Link key={item.href} href={item.href} className={cls} onClick={onNavigate} aria-current={active ? "page" : undefined}>
+            {item.label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
+function MobileGroup({ title, active, children }: { title: string; active: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(active)
   return (
     <div>
-      <button onClick={() => setOpen(!open)} className="flex items-center gap-1 text-sm font-medium text-foreground">
-        {href ? <Link href={href}>{title}</Link> : title}
-        <ChevronDown className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`} />
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className={`${mobileRowBase} text-foreground hover:bg-[#F5F5FF] ${active && !open ? "bg-[#F5F5FF]" : ""}`}
+      >
+        {title}
+        <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="pl-3 mt-2 flex flex-col gap-1">{children}</div>}
+      {open && <div className="ml-3 mb-1 flex flex-col gap-0.5 border-l border-border pl-2">{children}</div>}
     </div>
   )
 }

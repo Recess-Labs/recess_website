@@ -55,7 +55,7 @@ export function IndustryDetail(props: IndustryDetailProps) {
                     <Link href="/get-started">Talk to our team</Link>
                   </Button>
                   <Button asChild variant="outline" className="rounded-full font-serif font-semibold px-7 border-border hover:bg-[#8D7AA0] hover:text-background hover:border-[#8D7AA0] transition-all">
-                    <Link href="/solutions">Explore the Recess System</Link>
+                    <Link href="/how-recess-works">Explore the Recess System</Link>
                   </Button>
                 </div>
               </div>
