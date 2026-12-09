@@ -70,7 +70,7 @@ export function FrontlineAllyBand() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/solutions/ally-app"
+              href="/solutions/frontline-ally"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-background/25 px-6 py-3.5 font-serif text-sm font-semibold transition-colors hover:bg-background/10"
             >
               Explore the app

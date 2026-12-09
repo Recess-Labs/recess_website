@@ -15,7 +15,7 @@ const systems = [
     subtitle: "Trauma-Informed Workforce Standards & Training",
     desc: "Establish shared language, leadership alignment, and structured response pathways, so trauma exposure is addressed consistently across teams, not informally.",
     checks: ["Aligns leadership around trauma exposure", "Reduces reactive management", "Creates consistent response to overload", "Strengthens duty-of-care compliance"],
-    href: "/solutions/workforce-system",
+    href: "/solutions/foundation",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-10 h-10">
         <rect x="8" y="24" width="32" height="16" rx="4" stroke="#29285D" strokeWidth="2" fill="none" />
@@ -31,7 +31,7 @@ const systems = [
     subtitle: "Real-Time Trauma Stabilization for Professionals",
     desc: "Deliver short, neuroscience-informed protocols staff can use during or after difficult moments to regulate nervous system overload and reduce cumulative strain.",
     checks: ["Personalized relief in minutes", "Designed for use during or after shifts", "Reduces trauma disturbance and cumulative strain", "Low lift, no therapy, no downtime required"],
-    href: "/solutions/ally-app",
+    href: "/solutions/frontline-ally",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-10 h-10">
         <circle cx="24" cy="24" r="16" stroke="#29285D" strokeWidth="2" fill="none" />
@@ -46,7 +46,7 @@ const systems = [
     subtitle: "AI-Powered Trauma Load & Turnover Risk Intelligence",
     desc: "Detect emerging strain patterns, forecast turnover vulnerability, and give leaders early visibility into workforce instability, before it shows up in HR data.",
     checks: ["Identify risk trends early", "Forecast turnover vulnerability", "Receive trauma-informed recommendations", "Strengthen workforce stability proactively"],
-    href: "/solutions/dashboard",
+    href: "/solutions/signal",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-10 h-10">
         <rect x="8" y="8" width="32" height="32" rx="6" stroke="#29285D" strokeWidth="2" fill="none" />

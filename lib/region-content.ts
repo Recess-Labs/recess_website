@@ -108,7 +108,7 @@ const layers = (r: RegionId) => {
         uk ? "Consistent response across homes, wards and sites" : "Consistent response across units, schools and shifts",
         uk ? "Evidence for your duty of care" : "Documented support you can point to after an incident",
       ],
-      href: "/solutions/workforce-system",
+      href: "/solutions/foundation",
     },
     {
       title: "Frontline Ally\u2122",
@@ -120,7 +120,7 @@ const layers = (r: RegionId) => {
         "Built for repeated trauma exposure",
         "Private by design. Nothing goes into a personnel file",
       ],
-      href: "/solutions/ally-app",
+      href: "/solutions/frontline-ally",
     },
     {
       title: "Recess Signal\u2122",
@@ -135,7 +135,7 @@ const layers = (r: RegionId) => {
         : uk
           ? ["See strain by team and by site", "Act before the sick note", "Fewer surprises on the rota", "Show inspectors how you support staff"]
           : ["See strain by unit and shift", "Act before the resignation", "Steadier staffing", "Trends leaders can act on this week"],
-      href: "/solutions/dashboard",
+      href: "/solutions/signal",
     },
   ]
 }

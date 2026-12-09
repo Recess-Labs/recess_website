@@ -5,7 +5,13 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 
-export function SharedCTA() {
+export function SharedCTA({
+  title = "If your staff deal with trauma as part of the job, let's talk.",
+  body = "20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether Recess can help.",
+}: {
+  title?: string
+  body?: string
+} = {}) {
   const [hoveredCta, setHoveredCta] = useState(false)
 
   return (
@@ -20,10 +26,10 @@ export function SharedCTA() {
           <span className="text-xs font-sans font-medium text-background/60 tracking-wide">Talk to our team</span>
         </div>
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-background text-balance">
-          {"If your workforce is exposed to trauma as part of the job, Let's Talk."}
+          {title}
         </h2>
-        <p className="mt-5 text-lg text-background/50 leading-relaxed max-w-lg mx-auto">
-          {"20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether Recess can help."}
+        <p className="mt-5 text-lg text-background/70 leading-relaxed max-w-lg mx-auto">
+          {body}
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <div className="relative">
@@ -41,8 +47,8 @@ export function SharedCTA() {
             </Button>
             <div className="absolute inset-0 rounded-full bg-background/20 animate-pulse-ring" />
           </div>
-          <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer" className="text-sm text-background/40 hover:text-background/70 underline underline-offset-4 transition-colors">
-            Or start with the Frontline Emotional Risk Assessment
+          <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer" className="text-sm text-background/70 hover:text-background underline underline-offset-4 transition-colors">
+            Or take the 3-minute team check
           </a>
         </div>
       </div>

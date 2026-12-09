@@ -1,0 +1,151 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { PageWrapper } from "@/components/page-wrapper"
+import { SharedCTA } from "@/components/shared-cta"
+import {
+  ComparisonRows,
+  Faqs,
+  LANGUAGES_LINE,
+  SAFETY_LINE,
+  SETUP_LINE,
+  Section,
+  SolutionHero,
+  Steps,
+  ThreeParts,
+  TrustList,
+} from "@/components/solutions/sections"
+
+export const metadata: Metadata = {
+  title: "Frontline Ally: A 10-Minute Reset Between Shifts",
+  description:
+    "A 10-minute guided reset that helps frontline staff come down after hard shifts, using techniques from EMDR. No talking it through.",
+  alternates: { canonical: "/solutions/frontline-ally" },
+}
+
+export default function FrontlineAllyPage() {
+  return (
+    <PageWrapper>
+      <SolutionHero
+        eyebrow="Recess Frontline Ally"
+        title="Ten minutes to come down before you go home"
+        intro="Recess Frontline Ally is a 10-minute guided reset that staff use between shifts. A quick, anonymous check-in, then a session of guided eye movements, sounds and taps that calms the body. The techniques come from EMDR, a trauma therapy recommended by the World Health Organization. Nobody has to talk about what happened."
+        secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
+        microcopy="20 minutes. No pitch. Tell us what your staff deal with, and we'll tell you honestly whether Recess can help."
+      />
+
+      <Section
+        title="Why staff need it"
+        intro={
+          <>
+            <p>
+              After a hard shift, the body stays on alert. The heart races on the drive home, sleep won&apos;t come, and small
+              things set people off. Staff call it &ldquo;still wired&rdquo;. Do that shift after shift and it builds up into
+              sick days, burnout and resignations.
+            </p>
+            <p>
+              Training helps people understand stress. A counselling phone line helps once someone is ready to call. Neither
+              helps the body come down at 7:30pm after a resident has died. Frontline Ally does.
+            </p>
+          </>
+        }
+      />
+
+      <Section tone="tint" title="How it works">
+        <Steps
+          steps={[
+            {
+              title: "End of shift: check in",
+              body: "Staff answer a few quick questions about how they're doing right now. It takes about 30 seconds and it's anonymous.",
+            },
+            { title: "Get a session that fits", body: "Recess picks a session based on how they feel at that moment." },
+            {
+              title: "Reset in 10 minutes",
+              body: "Guided eye movements, sounds and taps help the body calm down. Use it in the staff room or the car, before the drive home.",
+            },
+            { title: "See it add up", body: "Staff can see how they're recovering over time." },
+          ]}
+        />
+      </Section>
+
+      <Section
+        title="Why eye movements, sounds and taps?"
+        intro={
+          <>
+            <p>
+              They&apos;re a form of bilateral stimulation: something that moves from side to side, like eyes following a dot
+              or sounds moving between the left and right ear. Bilateral stimulation is a core part of EMDR, a trauma therapy
+              recommended by the World Health Organization and the UK&apos;s National Institute for Health and Care
+              Excellence.
+            </p>
+            <p>
+              Recess uses these techniques in short, guided sessions for the strain of everyday frontline work. It isn&apos;t
+              EMDR therapy.{" "}
+              <Link href="/science" className="font-semibold text-foreground underline underline-offset-4">
+                Read the science
+              </Link>
+            </p>
+          </>
+        }
+      />
+
+      <Section tone="tint" title="What changes">
+        <ComparisonRows
+          leftLabel="Without a way to come down"
+          rightLabel="With Frontline Ally"
+          rows={[
+            ["Every hard shift adds to the last one", "Staff come down before the next shift"],
+            ["Still wired on the drive home", "A calmer body before they leave"],
+            ["Short tempers and poor sleep", "One less thing carried home"],
+            ["Strain shows up as sick days", "Strain dealt with at the end of each shift"],
+          ]}
+        />
+      </Section>
+
+      <Section
+        title="Why act now"
+        intro={
+          <p>
+            Every shift without a way to come down adds to the build-up. It&apos;s far easier to help someone after one hard
+            week than after a hard year. Losing one care worker costs a UK provider more than £8,000 (Joseph Rowntree
+            Foundation, 2026), and a bedside nurse costs a US hospital about $60,090 (NSI Nursing Solutions, 2026).
+          </p>
+        }
+      />
+
+      <Section tone="tint" title="Private and safe">
+        <TrustList
+          items={[
+            "Check-ins are anonymous. Managers see overall team trends, never who used it or what anyone shared.",
+            "Nothing is used for performance management.",
+            SAFETY_LINE,
+            LANGUAGES_LINE,
+          ]}
+        />
+      </Section>
+
+      <Section title="Questions people ask">
+        <Faqs
+          faqs={[
+            {
+              q: "Is this EMDR therapy?",
+              a: "No. It uses techniques from EMDR in short, self-guided sessions. It doesn't replace therapy, and it points people to more help when they need it.",
+            },
+            {
+              q: "Do staff have to talk about what happened?",
+              a: "No. The sessions work on the body. Nobody has to explain anything.",
+            },
+            { q: "When do staff use it?", a: "Between shifts, usually at the end of a hard shift before they go home." },
+            { q: "How long does it take to set up?", a: SETUP_LINE },
+          ]}
+        />
+      </Section>
+
+      <ThreeParts />
+
+      <SharedCTA
+        title="Give your staff ten minutes to put it down."
+        body="20 minutes. No pitch. Tell us what your staff deal with, and we'll tell you honestly whether Recess can help."
+      />
+    </PageWrapper>
+  )
+}

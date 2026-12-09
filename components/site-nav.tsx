@@ -10,17 +10,18 @@ import { RegionSelector } from "@/components/regional/region-selector"
 import { INDUSTRY_NAV } from "@/lib/industries"
 
 const solutions = [
-  { label: "Recess Foundation\u2122", href: "/solutions/workforce-system" },
-  { label: "Recess Frontline Ally\u2122", href: "/solutions/ally-app" },
-  { label: "Recess Signal\u2122", href: "/solutions/dashboard" },
+  { label: "Recess Foundation\u2122", href: "/solutions/foundation" },
+  { label: "Recess Frontline Ally\u2122", href: "/solutions/frontline-ally" },
+  { label: "Recess Signal\u2122", href: "/solutions/signal" },
   { label: "divider", href: "" },
-  { label: "Full System & Implementation", href: "/solutions" },
+  { label: "How Recess works", href: "/solutions" },
+  { label: "The full system", href: "/solutions/implementation" },
 ]
 
 const industries = INDUSTRY_NAV
 
 const resources = [
-  { label: "See Your Risk", href: "https://pulse.withrecess.com", external: true },
+  { label: "Take the 3-minute team check", href: "https://pulse.withrecess.com", external: true },
   { label: "Flow With Recess Podcast", href: "/podcast" },
   { label: "Blog", href: "/blog" },
   { label: "White Papers", href: "/white-papers" },

@@ -61,7 +61,7 @@ export function PlanClosing({ plan, finalCta }: { planTitle?: string; plan: Home
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-center text-sm font-medium text-primary-foreground/80 underline underline-offset-4 hover:text-primary-foreground"
           >
-            {"Not ready to talk? Try the free 3-minute team check-in"}
+            {"Not ready to talk? Take the 3-minute team check"}
             <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
           </Link>
         </div>

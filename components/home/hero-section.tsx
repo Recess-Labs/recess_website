@@ -115,8 +115,7 @@ export function HeroSection() {
                 <Button asChild variant="outline" size="lg" className="rounded-full font-serif font-semibold px-5 sm:px-7 h-12 text-sm sm:text-base border-border bg-background text-foreground hover:bg-[#8D7AA0] hover:text-background hover:border-[#8D7AA0] transition-all hover:scale-[1.02]">
                   <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer">
                     <Play className="w-3.5 h-3.5 mr-1.5 shrink-0" fill="currentColor" />
-                    <span className="hidden sm:inline">Take the Frontline Team Emotional Health Index</span>
-                    <span className="sm:hidden">Frontline Emotional Health Index</span>
+                    Take the 3-minute team check
                   </a>
                 </Button>
               </div>

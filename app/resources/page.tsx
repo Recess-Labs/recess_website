@@ -20,7 +20,7 @@ const resources = [
   },
   {
     icon: <BarChart3 className="w-6 h-6" />,
-    title: "Frontline Team Emotional Health Index\u2122",
+    title: "The 3-minute team check",
     desc: "Assess your team's current trauma exposure level and see where hidden risk may be building.",
     href: "https://pulse.withrecess.com",
     label: "See your risk",

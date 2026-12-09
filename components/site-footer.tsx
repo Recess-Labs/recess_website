@@ -7,10 +7,10 @@ import { INDUSTRY_NAV } from "@/lib/industries"
 type FooterLink = { label: string; href: string }
 
 const SOLUTIONS: FooterLink[] = [
-  { label: "Recess Foundation\u2122", href: "/solutions/workforce-system" },
-  { label: "Recess Frontline Ally\u2122", href: "/solutions/ally-app" },
-  { label: "Recess Signal\u2122", href: "/solutions/dashboard" },
-  { label: "Implementation", href: "/solutions/implementation" },
+  { label: "Recess Foundation\u2122", href: "/solutions/foundation" },
+  { label: "Recess Frontline Ally\u2122", href: "/solutions/frontline-ally" },
+  { label: "Recess Signal\u2122", href: "/solutions/signal" },
+  { label: "The full system", href: "/solutions/implementation" },
 ]
 
 const COMPANY: FooterLink[] = [
