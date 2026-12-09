@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
 import { CheckList, Faqs, Reasons, Section, SolutionHero, ThreeParts } from "@/components/solutions/sections"
+import { FoundationPlanVisual } from "@/components/solutions/product"
 
 export const metadata: Metadata = {
   title: "Trauma-Informed Workplace Training for Managers",
@@ -15,6 +16,8 @@ export default function FoundationPage() {
     <PageWrapper>
       <SolutionHero
         eyebrow="Recess Foundation"
+        product="foundation"
+        visual={<FoundationPlanVisual />}
         title="When something terrible happens at work, do your managers know exactly what to do?"
         intro="Recess Foundation trains your leaders and gives them a clear, step-by-step plan for supporting staff after hard incidents. That way every member of staff gets the same support, whoever is on shift. It's the first step with Recess, and it needs no app rollout."
         secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
@@ -42,7 +45,7 @@ export default function FoundationPage() {
               next day. Three weeks later she&apos;s off sick.
             </p>
           </div>
-          <div className="flex flex-col gap-3 rounded-2xl border-2 border-accent bg-[#F0ECF5] p-6">
+          <div className="flex flex-col gap-3 rounded-2xl bg-lilac p-6">
             <h3 className="font-serif text-lg font-bold text-foreground">With Foundation</h3>
             <p className="leading-relaxed text-foreground">
               The manager follows the plan. A check-in that shift, a follow-up two days later, and a clear route to more help
@@ -106,7 +109,7 @@ export default function FoundationPage() {
         />
       </Section>
 
-      <ThreeParts />
+      <ThreeParts current="foundation" />
 
       <SharedCTA
         title="Your staff deserve the same support, whoever is on shift."

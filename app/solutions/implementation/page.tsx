@@ -14,6 +14,7 @@ import {
   Steps,
   TrustList,
 } from "@/components/solutions/sections"
+import { SystemLoopVisual } from "@/components/solutions/product"
 
 export const metadata: Metadata = {
   title: "The Full Recess System: Staff Support From Day One",
@@ -30,6 +31,7 @@ export default function ImplementationPage() {
         title="Notice it, support it, act on it"
         intro="Some organisations start with one part of Recess. Others want the whole thing from day one, usually after a run of serious incidents, before an inspection, or when they're losing too many good people. The full Recess system brings all three parts together, with our team supporting you through rollout."
         microcopy="20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether the full system is right for you."
+        visual={<SystemLoopVisual />}
       />
 
       <Section
@@ -99,15 +101,18 @@ export default function ImplementationPage() {
           steps={[
             {
               title: "Weeks 1 to 2: get leaders ready",
-              body: "Recess Foundation. A training day for leaders and managers, and an agreed plan for what happens after hard incidents.",
+              product: "foundation",
+              body: "A training day for leaders and managers, and an agreed plan for what happens after hard incidents.",
             },
             {
               title: "Weeks 2 to 4: launch to staff",
-              body: "Recess Frontline Ally. We give you everything you need to introduce Recess to staff, including what to say about privacy. Staff start using it between shifts.",
+              product: "ally",
+              body: "We give you everything you need to introduce Recess to staff, including what to say about privacy. Staff start using it between shifts.",
             },
             {
               title: "From week 6: see your first team trends",
-              body: "Recess Signal. Once enough check-ins come in, leaders start seeing team-level results and suggested next steps.",
+              product: "signal",
+              body: "Once enough check-ins come in, leaders start seeing team-level results and suggested next steps.",
             },
             {
               title: "Every quarter: review together",

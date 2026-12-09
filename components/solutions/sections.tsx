@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ArrowRight, Check, ChevronDown, Languages, LifeBuoy, Lock, ShieldCheck } from "lucide-react"
 import { FadeInSection } from "@/components/fade-in-section"
+import { PRODUCTS, ProductBadge, ProductCards, type ProductKey } from "@/components/solutions/product"
 
 export const TEAM_CHECK_URL = "https://pulse.withrecess.com"
 export const TEAM_CHECK_LABEL = "Take the 3-minute team check"
@@ -35,19 +36,29 @@ export function SolutionHero({
   intro,
   secondary = { label: TEAM_CHECK_LABEL, href: TEAM_CHECK_URL, external: true },
   microcopy = CALL_MICROCOPY,
+  product,
+  visual,
 }: {
   eyebrow: string
   title: string
   intro: string
   secondary?: CtaLink
   microcopy?: string
+  product?: ProductKey
+  visual?: React.ReactNode
 }) {
   return (
-    <section className="bg-[#FDF0ED] pb-14 pt-12 lg:pb-24 lg:pt-20">
-      <div className="mx-auto max-w-5xl px-5 sm:px-6">
+    <section className="bg-[#FDF0ED] pb-14 pt-10 lg:pb-24 lg:pt-20">
+      <div
+        className={`mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 ${visual ? "lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14" : ""}`}
+      >
         <FadeInSection>
           <div className="flex max-w-3xl flex-col gap-5">
-            <p className="font-serif text-sm font-semibold text-accent">{eyebrow}</p>
+            {product ? (
+              <ProductBadge product={product} />
+            ) : (
+              <p className="font-serif text-sm font-semibold text-accent">{eyebrow}</p>
+            )}
             <h1 className="text-balance font-serif text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl">
               {title}
             </h1>
@@ -64,6 +75,7 @@ export function SolutionHero({
             <p className="text-sm leading-relaxed text-muted-foreground">{microcopy}</p>
           </div>
         </FadeInSection>
+        {visual ? <FadeInSection>{visual}</FadeInSection> : null}
       </div>
     </section>
   )
@@ -119,23 +131,37 @@ export function ShiftTimeline({ moments }: { moments: { time: string; text: stri
   )
 }
 
-export function Steps({ steps }: { steps: { title: string; body: string }[] }) {
+export function Steps({
+  steps,
+  product,
+}: {
+  steps: { title: string; body: string; product?: ProductKey }[]
+  product?: ProductKey
+}) {
   return (
     <ol className="grid gap-4 md:grid-cols-2">
-      {steps.map((s, i) => (
+      {steps.map((s, i) => {
+        const key = s.product ?? product
+        const tint = key ? PRODUCTS[key].tint : "bg-foreground"
+        const text = key ? "text-foreground" : "text-background"
+        return (
         <li key={s.title} className="flex gap-4 rounded-2xl border border-border/50 bg-background p-6">
           <span
-            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-foreground font-serif text-sm font-bold text-background"
+            className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${tint} font-mono text-sm font-bold ${text}`}
             aria-hidden="true"
           >
-            {i + 1}
+            {String(i + 1).padStart(2, "0")}
           </span>
           <div className="flex flex-col gap-1.5">
             <h3 className="font-serif text-lg font-bold text-foreground">{s.title}</h3>
             <p className="leading-relaxed text-muted-foreground">{s.body}</p>
+            {s.product ? (
+              <p className="pt-1 font-serif text-sm font-semibold text-accent">{PRODUCTS[s.product].name}</p>
+            ) : null}
           </div>
         </li>
-      ))}
+        )
+      })}
     </ol>
   )
 }
@@ -245,23 +271,26 @@ export function Faqs({ faqs }: { faqs: { q: string; a: string }[] }) {
   )
 }
 
-export function ThreeParts() {
+export function ThreeParts({ current }: { current?: ProductKey }) {
   return (
-    <section className="bg-[#F0ECF5] py-12 lg:py-14">
-      <div className="mx-auto flex max-w-5xl flex-col gap-5 px-5 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-10">
-        <div className="flex max-w-2xl flex-col gap-2">
-          <h2 className="font-serif text-2xl font-bold text-foreground">Use one part, or all three.</h2>
-          <p className="text-pretty leading-relaxed text-muted-foreground">
-            Foundation gives managers a clear plan. Frontline Ally gives staff a reset. Signal shows you where to step in.
-          </p>
+    <section className="bg-background py-14 lg:py-20">
+      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-5 sm:px-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="flex max-w-2xl flex-col gap-2">
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground">Use one part, or all three.</h2>
+            <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
+              Foundation gives managers a clear plan. Frontline Ally gives staff a reset. Signal shows you where to step in.
+            </p>
+          </div>
+          <Link
+            href="/solutions/implementation"
+            className="inline-flex shrink-0 items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
+          >
+            See the full system
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
-        <Link
-          href="/solutions#three-parts"
-          className="inline-flex shrink-0 items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
-        >
-          See how the three fit together
-          <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        <ProductCards current={current} />
       </div>
     </section>
   )

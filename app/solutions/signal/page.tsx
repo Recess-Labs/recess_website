@@ -13,6 +13,7 @@ import {
   ThreeParts,
   TrustList,
 } from "@/components/solutions/sections"
+import { ProductShowcase, SignalDashboardVisual } from "@/components/solutions/product"
 
 export const metadata: Metadata = {
   title: "Recess Signal: Early Warning for Staff Burnout",
@@ -26,6 +27,8 @@ export default function SignalPage() {
     <PageWrapper>
       <SolutionHero
         eyebrow="Recess Signal"
+        product="signal"
+        visual={<SignalDashboardVisual />}
         title="Find out a team is struggling before the resignation letter does"
         intro="Recess Signal turns the anonymous check-ins staff do in Recess Frontline Ally into a simple picture of how each team is doing. It shows where strain is rising and suggests what to do next. It only ever shows teams, never individuals."
         secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
@@ -48,6 +51,7 @@ export default function SignalPage() {
         intro={<p>Signal comes with Recess Frontline Ally, because it&apos;s built from the check-ins staff do there.</p>}
       >
         <Steps
+          product="signal"
           steps={[
             {
               title: "Staff check in",
@@ -66,7 +70,20 @@ export default function SignalPage() {
         />
       </Section>
 
+      <ProductShowcase
+        product="signal"
+        title="A weekly picture you can read in a minute"
+        intro="No spreadsheets, no survey reports. Signal shows each team as a simple bar, with what it means and what to do next."
+        visual={<SignalDashboardVisual />}
+        points={[
+          { title: "Team strain at a glance", body: "See which teams are carrying the most this week, and which way it's heading." },
+          { title: "A plain-English next step", body: "Each team at risk comes with a suggested action your managers can take that week." },
+          { title: "Never individuals", body: "Results are combined by team, and small teams are grouped so nobody can be identified." },
+        ]}
+      />
+
       <Section
+        tone="tint"
         title="What it looks like in practice"
         intro={
           <p>
@@ -77,7 +94,7 @@ export default function SignalPage() {
         }
       />
 
-      <Section tone="tint" title="What leaders see">
+      <Section title="What leaders see">
         <CheckList
           items={[
             "Which teams are under the most strain right now",
@@ -137,7 +154,7 @@ export default function SignalPage() {
         />
       </Section>
 
-      <ThreeParts />
+      <ThreeParts current="signal" />
 
       <SharedCTA
         title="Stop finding out from the exit interview."

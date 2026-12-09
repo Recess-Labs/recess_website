@@ -14,6 +14,7 @@ import {
   TrustList,
   WAIT_REASON,
 } from "@/components/solutions/sections"
+import { PRODUCTS, ProductBadge, type ProductKey } from "@/components/solutions/product"
 
 export const metadata: Metadata = {
   title: "How Recess Supports Frontline Staff After Hard Shifts",
@@ -22,8 +23,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/solutions" },
 }
 
-const parts = [
+const parts: { key: ProductKey; name: string; href: string; line: string; who: string; fixes: string; start: string }[] = [
   {
+    key: "foundation",
     name: "Recess Foundation",
     href: "/solutions/foundation",
     line: "Training and a clear plan for managers",
@@ -32,6 +34,7 @@ const parts = [
     start: "First step, no app needed",
   },
   {
+    key: "ally",
     name: "Recess Frontline Ally",
     href: "/solutions/frontline-ally",
     line: "A 10-minute reset for staff between shifts",
@@ -40,6 +43,7 @@ const parts = [
     start: "After Foundation",
   },
   {
+    key: "signal",
     name: "Recess Signal",
     href: "/solutions/signal",
     line: "An early warning for leaders",
@@ -104,12 +108,16 @@ export default function SolutionsPage() {
       <Section id="three-parts" title="Three parts that work together">
         <ul className="grid gap-4 lg:grid-cols-3">
           {parts.map((p) => (
-            <li key={p.name} className="flex flex-col gap-5 rounded-2xl border border-border/60 bg-background p-6">
-              <div className="flex flex-col gap-1.5">
-                <h3 className="font-serif text-xl font-bold text-foreground">{p.name}</h3>
+            <li key={p.name} className="flex flex-col gap-5 overflow-hidden rounded-2xl border border-border/60 bg-background">
+              <div className={`${PRODUCTS[p.key].tint} px-6 py-5`}>
+                <h3>
+                  <ProductBadge product={p.key} />
+                </h3>
+              </div>
+              <div className="flex flex-col gap-1.5 px-6">
                 <p className="leading-relaxed text-foreground">{p.line}</p>
               </div>
-              <dl className="flex flex-col gap-3 border-t border-border/60 pt-4 text-sm">
+              <dl className="mx-6 flex flex-col gap-3 border-t border-border/60 pt-4 text-sm">
                 <div className="flex flex-col gap-0.5">
                   <dt className="font-serif font-semibold text-accent">Who uses it</dt>
                   <dd className="leading-relaxed text-muted-foreground">{p.who}</dd>
@@ -125,7 +133,7 @@ export default function SolutionsPage() {
               </dl>
               <Link
                 href={p.href}
-                className="mt-auto inline-flex items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
+                className="mx-6 mb-6 mt-auto inline-flex items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
               >
                 About {p.name.replace("Recess ", "")}
                 <ArrowRight className="size-4" aria-hidden="true" />

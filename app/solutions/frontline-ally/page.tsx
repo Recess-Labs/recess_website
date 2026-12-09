@@ -14,6 +14,7 @@ import {
   ThreeParts,
   TrustList,
 } from "@/components/solutions/sections"
+import { AllyPhoneVisual, ProductShowcase } from "@/components/solutions/product"
 
 export const metadata: Metadata = {
   title: "Frontline Ally: A 10-Minute Reset Between Shifts",
@@ -27,6 +28,7 @@ export default function FrontlineAllyPage() {
     <PageWrapper>
       <SolutionHero
         eyebrow="Recess Frontline Ally"
+        product="ally"
         title="Ten minutes to come down before you go home"
         intro="Recess Frontline Ally is a 10-minute guided reset that staff use between shifts. A quick, anonymous check-in, then a session of guided eye movements, sounds and taps that calms the body. The techniques come from EMDR, a trauma therapy recommended by the World Health Organization. Nobody has to talk about what happened."
         secondary={{ label: "See how the three parts fit together", href: "/solutions#three-parts" }}
@@ -52,6 +54,7 @@ export default function FrontlineAllyPage() {
 
       <Section tone="tint" title="How it works">
         <Steps
+          product="ally"
           steps={[
             {
               title: "End of shift: check in",
@@ -67,7 +70,20 @@ export default function FrontlineAllyPage() {
         />
       </Section>
 
+      <ProductShowcase
+        product="ally"
+        title="What staff see on their phone"
+        intro="Frontline Ally is designed to be used tired, in a car park, at the end of a long shift. Big buttons, no typing, no talking."
+        visual={<AllyPhoneVisual />}
+        points={[
+          { title: "Tap to check in", body: "A few quick questions about how they feel right now. About 30 seconds, and anonymous." },
+          { title: "Follow the session", body: "Eyes follow a moving dot, headphones play sounds that move side to side, or hands tap left and right." },
+          { title: "Watch recovery build", body: "A simple weekly chart shows staff how they're coming down over time." },
+        ]}
+      />
+
       <Section
+        tone="tint"
         title="Why eye movements, sounds and taps?"
         intro={
           <>
@@ -88,7 +104,7 @@ export default function FrontlineAllyPage() {
         }
       />
 
-      <Section tone="tint" title="What changes">
+      <Section title="What changes">
         <ComparisonRows
           leftLabel="Without a way to come down"
           rightLabel="With Frontline Ally"
@@ -102,6 +118,7 @@ export default function FrontlineAllyPage() {
       </Section>
 
       <Section
+        tone="tint"
         title="Why act now"
         intro={
           <p>
@@ -112,7 +129,7 @@ export default function FrontlineAllyPage() {
         }
       />
 
-      <Section tone="tint" title="Private and safe">
+      <Section title="Private and safe">
         <TrustList
           items={[
             "Check-ins are anonymous. Managers see overall team trends, never who used it or what anyone shared.",
@@ -123,7 +140,7 @@ export default function FrontlineAllyPage() {
         />
       </Section>
 
-      <Section title="Questions people ask">
+      <Section tone="tint" title="Questions people ask">
         <Faqs
           faqs={[
             {
@@ -140,7 +157,7 @@ export default function FrontlineAllyPage() {
         />
       </Section>
 
-      <ThreeParts />
+      <ThreeParts current="ally" />
 
       <SharedCTA
         title="Give your staff ten minutes to put it down."
