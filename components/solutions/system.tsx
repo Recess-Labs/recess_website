@@ -1,6 +1,7 @@
 import Link from "next/link"
 import {
   ArrowRight,
+  BarChart3,
   Check,
   FileBarChart,
   Layers,
@@ -9,6 +10,7 @@ import {
   Sparkles,
   UserRound,
   Users,
+  Waves,
   X,
 } from "lucide-react"
 import { SystemMapIllustration } from "@/components/illustrations"
@@ -23,10 +25,47 @@ export function SystemDiagram() {
           aria-label="Diagram of the Recess System: Recess Foundation, Recess Frontline Ally and Recess Signal, connected as one integrated system."
           className="flex justify-center"
         >
-          <SystemMapIllustration />
+          <div className="hidden w-full justify-center sm:flex">
+            <SystemMapIllustration />
+          </div>
+          <MobileSystemMap />
         </div>
       </div>
     </section>
+  )
+}
+
+const mobileMapNodes = [
+  { name: "Recess Foundation\u2122", tag: "Standards + training", line: "Align leadership around trauma exposure", Icon: Layers },
+  { name: "Recess Frontline Ally\u2122", tag: "Real-time stabilization", line: "Personalized relief in minutes, not sessions", Icon: Waves },
+  { name: "Recess Signal\u2122", tag: "Predict + prevent", line: "AI-powered turnover risk intelligence", Icon: BarChart3 },
+]
+
+function MobileSystemMap() {
+  return (
+    <div aria-hidden="true" className="flex w-full flex-col items-center sm:hidden">
+      <p className="text-xs font-extrabold tracking-[0.3em] text-[#29285D]">THE RECESS SYSTEM</p>
+      <div className="mt-5 flex w-full flex-col items-center">
+        {mobileMapNodes.map(({ name, tag, line, Icon }, i) => (
+          <div key={name} className="flex w-full flex-col items-center">
+            {i > 0 && <span className="h-6 border-l-2 border-dashed border-[#8D7AA0]/50" />}
+            <div className="flex w-full items-center gap-4 overflow-hidden rounded-2xl border border-[#D4CCE0] bg-[#F0ECF5] p-4 shadow-[inset_0_4px_0_0_rgba(141,122,160,0.6)]">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#29285D]/[0.06] text-[#29285D]">
+                <Icon className="size-6" strokeWidth={1.6} />
+              </span>
+              <div className="flex min-w-0 flex-col">
+                <span className="text-base font-extrabold leading-snug text-[#29285D]">{name}</span>
+                <span className="text-sm font-medium text-[#777698]">{tag}</span>
+                <span className="mt-1 text-sm leading-snug text-[#8D7AA0]">{line}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <span className="mt-5 rounded-full bg-[#29285D]/5 px-4 py-2 text-xs font-semibold tracking-wider text-[#29285D]/60">
+        Integrated Emotional Infrastructure
+      </span>
+    </div>
   )
 }
 

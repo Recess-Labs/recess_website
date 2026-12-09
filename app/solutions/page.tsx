@@ -66,13 +66,18 @@ export default function SolutionsPage() {
         tone="tint"
         title="What it looks like in practice"
         intro={
-          <p>
-            A care group with six homes rolls out the full system after a hard winter. Managers in every home are trained on
-            one shared plan. Staff start using Frontline Ally at the end of hard shifts. Six weeks in, Signal shows the night
-            team at one home is carrying far more than the rest, after two deaths and an assault. The manager uses the plan:
-            a team check-in, extra support and a rota change. The group&apos;s operations director can now show the board
-            exactly what&apos;s happening across all six homes, and what&apos;s being done about it.
-          </p>
+          <>
+            <p>
+              A care group with six homes rolls out the full system after a hard winter. Managers in every home are trained
+              on one shared plan. Staff start using Frontline Ally at the end of hard shifts.
+            </p>
+            <p className="mt-4">
+              Six weeks in, Signal shows the night team at one home is carrying far more than the rest, after two deaths and
+              an assault. The manager uses the plan: a team check-in, extra support and a rota change. The group&apos;s
+              operations director can now show the board exactly what&apos;s happening across all six homes, and what&apos;s
+              being done about it.
+            </p>
+          </>
         }
       />
 
