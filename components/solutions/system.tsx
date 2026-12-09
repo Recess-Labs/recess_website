@@ -17,17 +17,14 @@ import { PRODUCTS, PRODUCT_ORDER, type ProductKey } from "@/components/solutions
 export function SystemDiagram() {
   return (
     <section className="bg-[#FDF0ED] pb-14 lg:pb-20">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div
           role="img"
           aria-label="Diagram of the Recess System: Recess Foundation, Recess Frontline Ally and Recess Signal, connected as one integrated system."
-          className="overflow-x-auto rounded-3xl bg-background p-4 shadow-sm ring-1 ring-border/60 sm:p-6"
+          className="flex justify-center"
         >
-          <div className="mx-auto flex min-w-[680px] justify-center">
-            <SystemMapIllustration />
-          </div>
+          <SystemMapIllustration />
         </div>
-        <p className="text-center text-xs text-muted-foreground md:hidden">Swipe to see all three parts</p>
       </div>
     </section>
   )
