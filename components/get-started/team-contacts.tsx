@@ -13,25 +13,20 @@ export function TeamContacts() {
         {people.map((person) => (
           <li
             key={person.name}
-            className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border-2 border-background bg-secondary"
+            className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border-2 border-background bg-secondary"
           >
             {person.image ? (
-              <Image
-                src={person.image || "/placeholder.svg"}
-                alt=""
-                width={44}
-                height={44}
-                className="h-full w-full object-cover"
-              />
+              <Image src={person.image} alt="" width={48} height={48} className="h-full w-full object-cover" />
             ) : (
               <span className="font-serif text-sm font-bold text-foreground">{person.initials}</span>
             )}
           </li>
         ))}
       </ul>
-      <p className="text-sm leading-snug text-foreground">
-        {"You'll speak with "}
-        <span className="font-semibold">Kelz, Lisanne or Mark</span>
+      <p className="text-sm leading-snug text-muted-foreground">
+        {"You'll speak with one of"}
+        <br />
+        <span className="font-semibold text-foreground">Kelz, Lisanne or Mark</span>
       </p>
     </div>
   )

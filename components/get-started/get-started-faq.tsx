@@ -14,7 +14,7 @@ export function GetStartedFaq() {
     <section aria-labelledby="faq-heading" className="border-t border-border/40 bg-background py-16 lg:py-20">
       <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 sm:px-6">
         <h2 id="faq-heading" className="font-serif text-2xl font-bold text-foreground md:text-3xl">
-          Questions
+          Before you book
         </h2>
         <div className="flex flex-col divide-y divide-border/60 border-y border-border/60">
           {faqs.map((faq) => (

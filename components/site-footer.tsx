@@ -90,7 +90,7 @@ export function SiteFooter() {
             </nav>
             <nav aria-label="Industries" className="col-span-2 flex flex-col gap-4 md:col-span-1">
               <ColumnTitle>Industries</ColumnTitle>
-              <ul className="grid grid-cols-1 gap-x-6 gap-y-1.5 min-[360px]:grid-cols-2">
+              <ul className="flex flex-col gap-1.5">
                 {INDUSTRY_NAV.map((item) => (
                   <FooterLinkItem key={item.href} link={item} />
                 ))}
