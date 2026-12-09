@@ -4,6 +4,38 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { RepairEngineDiagram, NervousSystemIllustration } from "@/components/illustrations"
 import { WhitePaperModal } from "@/components/white-paper-modal"
 import { CheckCircle2, AlertTriangle, ShieldAlert } from "lucide-react"
+import { Faqs } from "@/components/solutions/sections"
+import { SharedCTA } from "@/components/shared-cta"
+
+const sources = {
+  who: {
+    label: "World Health Organization, Guidelines for the management of conditions specifically related to stress (2013)",
+    href: "https://www.who.int/publications/i/item/9789241505406",
+  },
+  nice: {
+    label: "National Institute for Health and Care Excellence, NG116: Post-traumatic stress disorder (2018)",
+    href: "https://www.nice.org.uk/guidance/ng116",
+  },
+  emdria: {
+    label: "EMDR International Association, EMDR therapy in treatment guidelines",
+    href: "https://www.emdria.org/about-emdr-therapy/recognized-as-evidence-based-practice/",
+  },
+}
+
+const scienceFaqs = [
+  {
+    q: "Is Recess the same as EMDR?",
+    a: "No. Recess uses techniques from EMDR in short, self-guided sessions. EMDR therapy is a full treatment delivered by a trained therapist.",
+  },
+  {
+    q: "Why does moving your eyes from side to side help?",
+    a: "In EMDR, bilateral stimulation is thought to help the brain process distressing memories so they feel less intense. Researchers are still studying exactly how it works.",
+  },
+  {
+    q: "Is it safe to use without a therapist?",
+    a: "Recess sessions are short, guided and designed for everyday work strain, not for treating trauma disorders. If a session brings something up, it stops and points the person to an emergency helpline and other support.",
+  },
+]
 
 export const metadata: Metadata = {
   title: "Our Science",
@@ -63,6 +95,26 @@ export default function SciencePage() {
         </div>
       </section>
 
+      {/* Plain-English opening */}
+      <section aria-labelledby="still-wired-heading" className="bg-background pt-16 lg:pt-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <FadeInSection>
+            <div className="flex max-w-3xl flex-col gap-4">
+              <h2 id="still-wired-heading" className="font-serif text-2xl md:text-3xl font-bold text-foreground text-balance">
+                {"Why staff still feel \u201cwired\u201d after a hard shift"}
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+                {"After a hard shift, the body\u2019s alarm system, often called \u201cfight or flight\u201d, doesn\u2019t always switch off. Staff call it being \u201cstill wired\u201d. When it happens shift after shift, it builds up into poor sleep, short tempers, sick days and burnout."}
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
+                {"It can happen even when the trauma didn\u2019t happen to you. Seeing or hearing about other people\u2019s trauma again and again is called "}
+                <span className="font-semibold text-foreground">secondary trauma</span>.
+              </p>
+            </div>
+          </FadeInSection>
+        </div>
+      </section>
+
       {/* Section 1: Nervous System */}
       <section className="bg-background py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
@@ -73,7 +125,7 @@ export default function SciencePage() {
                   Trauma Exposure Is Stored in the Nervous System
                 </h2>
                 <p className="text-base text-muted-foreground leading-relaxed mb-6">
-                  Research in secondary trauma and compassion fatigue shows that repeated exposure to distress impacts:
+                  Research on secondary trauma and compassion fatigue (the emotional and physical exhaustion that comes from caring for people in distress over a long time) shows that repeated exposure to distress affects:
                 </p>
                 <ul className="space-y-4">
                   {["Emotional regulation", "Cognitive flexibility", "Stress recovery", "Behavioral response under pressure"].map((item, i) => (
@@ -110,12 +162,47 @@ export default function SciencePage() {
                 Traditional therapy helps reprocess these experiences in clinical settings. Recess adapts core AIP principles into structured, guided protocols designed specifically for:
               </p>
               <div className="grid sm:grid-cols-2 gap-3 mb-8">
-                {["Secondary trauma", "Moral injury", "Compassion fatigue", "Acute overload in professional roles"].map((item, i) => (
-                  <div key={i} className="bg-background rounded-xl p-5 border border-border/40 text-base text-foreground flex items-center gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                    {item}
+                {[
+                  { term: "Secondary trauma", meaning: "Strain from seeing or hearing about other people\u2019s trauma again and again." },
+                  { term: "Moral injury", meaning: "The distress of being part of, or seeing, something that goes against your values, like not being able to give the care you know someone needs." },
+                  { term: "Compassion fatigue", meaning: "Emotional and physical exhaustion from caring for people in distress over a long time." },
+                  { term: "Acute overload", meaning: "The intense strain right after a particularly hard incident or shift." },
+                ].map((item) => (
+                  <div key={item.term} className="bg-background rounded-xl p-5 border border-border/40 flex items-start gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-1" />
+                    <div className="flex flex-col gap-1">
+                      <span className="text-base font-semibold text-foreground">{item.term}</span>
+                      <span className="text-sm text-muted-foreground leading-relaxed">{item.meaning}</span>
+                    </div>
                   </div>
                 ))}
+              </div>
+
+              {/* What is EMDR */}
+              <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-border/40 bg-background p-6 md:p-8">
+                <h3 className="font-serif text-xl font-bold text-foreground">What is EMDR?</h3>
+                <p className="text-base text-muted-foreground leading-relaxed text-pretty">
+                  {"EMDR (Eye Movement Desensitisation and Reprocessing) is a therapy that helps people recover from traumatic experiences. While recalling a distressing memory, the person follows something that moves from side to side: a moving dot, alternating sounds or alternating taps. This is called bilateral stimulation, and it\u2019s thought to help the brain process the memory so it feels less intense."}
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed text-pretty">
+                  {"EMDR is recognised in treatment guidelines from the "}
+                  <a href={sources.who.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
+                    World Health Organization
+                  </a>
+                  {", the UK\u2019s "}
+                  <a href={sources.nice.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
+                    National Institute for Health and Care Excellence
+                  </a>
+                  {" (which advises the NHS), the US Department of Veterans Affairs and Department of Defense, the International Society for Traumatic Stress Studies and the American Psychological Association."}
+                </p>
+              </div>
+
+              {/* How Recess uses it */}
+              <div className="mb-8 flex flex-col gap-3">
+                <h3 className="font-serif text-xl font-bold text-foreground">How Recess uses it</h3>
+                <p className="text-base text-muted-foreground leading-relaxed text-pretty">
+                  {"Recess uses these techniques (guided eye movements, alternating sounds and alternating taps) in short sessions of about 10 minutes that staff use between shifts. Recess uses EMDR techniques, but it isn\u2019t EMDR therapy."}
+                </p>
               </div>
 
               {/* Caution callout for "not therapy" */}
@@ -152,8 +239,8 @@ export default function SciencePage() {
               </p>
               <ul className="space-y-4 mb-8">
                 {[
-                  "Polyvagal theory, how the autonomic nervous system regulates safety and threat",
-                  "Heart Rate Variability (HRV) research, a measurable indicator of stress and recovery",
+                  "Polyvagal theory: a way of describing how the nervous system shifts between feeling safe and feeling under threat. It\u2019s a theory, and researchers still debate it.",
+                  "Heart rate variability (HRV) research: HRV is the small changes in time between heartbeats, which tend to drop when we\u2019re stressed.",
                   "Secondary trauma and occupational stress literature",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-base text-foreground bg-[#F5F5FF] rounded-xl p-5 border border-border/30">
@@ -210,7 +297,7 @@ export default function SciencePage() {
                 "Behavioral pattern recognition",
                 "Biometric-informed personalization",
                 "AI-driven adaptive delivery",
-                "Mental health data set for frontline",
+                "Designed around what frontline work is really like",
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 bg-[#F5F5FF] rounded-xl p-5 border border-border/30 hover:shadow-sm transition-shadow">
                   <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
@@ -232,18 +319,57 @@ export default function SciencePage() {
             </p>
             <WhitePaperModal />
 
-            {/* Disclaimer with caution styling */}
+            {/* What Recess is not */}
             <div className="mt-10 relative overflow-hidden rounded-2xl border border-amber-200/60 bg-amber-50/50 text-left">
-              <div className="flex items-start gap-3 p-5">
-                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <p className="text-sm text-foreground/70 leading-relaxed">
-                  <span className="font-semibold text-foreground">Important Note:</span> Recess is not a substitute for clinical therapy. It is designed to provide structured stabilization support within professional environments.
-                </p>
+              <div className="flex items-start gap-3 p-5 md:p-6">
+                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-1" />
+                <div className="flex flex-col gap-3">
+                  <h3 className="font-serif text-base font-bold text-foreground">What Recess is not</h3>
+                  <ul className="flex flex-col gap-2 text-sm text-foreground/80 leading-relaxed">
+                    {[
+                      "Recess isn\u2019t EMDR therapy, which is delivered by a trained therapist to treat conditions like post-traumatic stress disorder.",
+                      "It doesn\u2019t diagnose or treat any condition, and it doesn\u2019t replace counselling, occupational health or peer support.",
+                      "If a session brings something up, it stops and the person is taken straight to an emergency helpline and other support.",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="mt-2 size-1.5 shrink-0 rounded-full bg-amber-600" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </FadeInSection>
         </div>
       </section>
+
+      {/* FAQs + sources */}
+      <section aria-labelledby="science-faq-heading" className="bg-background py-16 lg:py-20">
+        <div className="mx-auto flex max-w-3xl flex-col gap-8 px-6">
+          <h2 id="science-faq-heading" className="font-serif text-2xl md:text-3xl font-bold text-foreground">
+            Common questions
+          </h2>
+          <Faqs faqs={scienceFaqs} />
+          <div className="flex flex-col gap-3 border-t border-border/60 pt-6">
+            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Sources for this page</h3>
+            <ul className="flex flex-col gap-2 text-sm leading-relaxed">
+              {Object.values(sources).map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 hover:text-accent">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <SharedCTA
+        title="Want to see how it works for your team?"
+        body={"20 minutes. No pitch. We\u2019ll walk you through a session and tell you honestly whether Recess can help."}
+      />
     </PageWrapper>
   )
 }
