@@ -27,6 +27,7 @@
   --muted-foreground: #777698;
   --accent: #8D7AA0;
   --accent-foreground: #FFFFFF;
+  --accent-deep: #6B5784;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border: #E8E0EC;
@@ -69,6 +70,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-deep: var(--accent-deep);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
