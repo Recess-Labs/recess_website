@@ -58,7 +58,7 @@ export function ShiftStory({ story }: { story: StoryBeat[] }) {
                       <p className={`text-base leading-relaxed ${isManager ? "text-primary-foreground/85" : "text-foreground"}`}>{beat.text}</p>
                     </div>
                     {Screen && (
-                      <div className="w-full max-w-xs shrink-0 md:w-64 lg:w-72">
+                      <div className="w-full max-w-xs shrink-0 md:w-60 lg:w-64">
                         <Screen />
                       </div>
                     )}
