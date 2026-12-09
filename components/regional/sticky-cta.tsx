@@ -33,13 +33,13 @@ export function StickyCta({ label = BOOK_LABEL, href = BOOK_HREF }: { label?: st
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 p-3 backdrop-blur transition-transform duration-300 md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border/50 bg-background/95 p-3 backdrop-blur transition-transform duration-300 md:p-4 lg:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
       aria-hidden={!show}
     >
       <Link
         href={href}
         tabIndex={show ? 0 : -1}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground font-serif font-semibold text-primary-foreground"
+        className="mx-auto flex h-12 w-full max-w-md items-center justify-center gap-2 rounded-full bg-foreground font-serif font-semibold text-primary-foreground"
       >
         {label}
         <ArrowRight className="size-4" aria-hidden="true" />
