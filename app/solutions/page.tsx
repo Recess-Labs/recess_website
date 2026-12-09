@@ -32,7 +32,7 @@ export default function SolutionsPage() {
     <PageWrapper>
       <SolutionHero
         eyebrow="THE RECESS SYSTEM™"
-        title="One system for every hard shift"
+        title="One system for frontline teams"
         intro="Recess Foundation, Recess Frontline Ally and Recess Signal are three parts of one system. Staff come down after hard shifts, leaders see which teams are carrying too much, and managers know exactly what to do about it. Our team supports you through rollout."
         secondary={{ label: "Take the team check", href: "https://pulse.withrecess.com", external: true }}
         microcopy="20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether the full system is right for you."
