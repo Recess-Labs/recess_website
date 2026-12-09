@@ -59,7 +59,7 @@ export function PrimaryCtas({ tone = "dark", reverse = false }: { tone?: "dark" 
           : "text-primary-foreground ring-2 ring-inset ring-primary-foreground/40 hover:ring-primary-foreground"
       }`}
     >
-      {reverse ? `Or ${TEAM_CHECK_LABEL.charAt(0).toLowerCase()}${TEAM_CHECK_LABEL.slice(1)}` : TEAM_CHECK_LABEL}
+      <span className="whitespace-nowrap">{TEAM_CHECK_LABEL}</span>
       <ArrowUpRight className="size-4" aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>

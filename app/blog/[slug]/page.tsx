@@ -9,6 +9,7 @@ import { SharedCTA } from "@/components/shared-cta"
 import { BlogCard, formatPostDate } from "@/components/blog/blog-card"
 import { FrontlineAllyBand, InlineCta } from "@/components/blog/article-cta"
 import { CategoryBadge } from "@/components/blog/category-badge"
+import { StickyCta } from "@/components/regional/sticky-cta"
 import { IndustryLinks } from "@/components/blog/industry-links"
 import {
   getAuthor,
@@ -361,6 +362,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       )}
 
       <SharedCTA />
+      {post.data.cta === "champions" ? (
+        <StickyCta label="Become a Champion" href="/champions" />
+      ) : (
+        <StickyCta label="Talk to our team" href="/get-started" />
+      )}
     </PageWrapper>
   )
 }

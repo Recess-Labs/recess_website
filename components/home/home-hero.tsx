@@ -10,7 +10,13 @@ export function HomeHero({ copy }: { copy: HomeCopy }) {
       <WaveLines className="opacity-80" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pb-14 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
         <div className="flex flex-col gap-6 animate-[hero-rise_0.7s_ease-out_both]">
-          <p className="font-serif text-base font-semibold text-accent">Emotional infrastructure for frontline teams</p>
+          <p className="flex items-start gap-2.5 font-serif text-base font-semibold text-foreground sm:items-center">
+            <span className="relative mt-2 flex size-2.5 shrink-0 sm:mt-0" aria-hidden="true">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
+            </span>
+            Emotional infrastructure for frontline teams
+          </p>
           <h1
             id="hero-title"
             className="font-serif text-[clamp(2rem,9.5vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-foreground"

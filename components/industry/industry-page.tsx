@@ -3,7 +3,6 @@ import { ArrowRight, ChevronDown, ShieldCheck, Globe2, Quote } from "lucide-reac
 import { PageWrapper } from "@/components/page-wrapper"
 import { FadeInSection } from "@/components/fade-in-section"
 import { BookCta } from "@/components/regional/book-cta"
-import { StickyCta } from "@/components/regional/sticky-cta"
 import { IndustryHero } from "@/components/industry/industry-hero"
 import { RecessSection } from "@/components/industry/recess-section"
 import { AlternativesSection } from "@/components/industry/alternatives-section"
@@ -209,7 +208,6 @@ export function IndustryPage({ industry, territory = "us" }: { industry: Industr
       <Faqs industry={industry} />
       <Related industry={industry} />
       <Close industry={industry} />
-      <StickyCta />
     </PageWrapper>
   )
 }

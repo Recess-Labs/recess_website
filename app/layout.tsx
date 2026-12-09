@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Rubik, DM_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { IntercomProvider } from "@/components/intercom-provider"
+import { GlobalStickyCta } from "@/components/regional/sticky-cta"
 import "./globals.css"
 
 const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" })
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body className="font-sans antialiased" suppressHydrationWarning>
         <IntercomProvider />
         {children}
+        <GlobalStickyCta />
         <Analytics />
       </body>
     </html>

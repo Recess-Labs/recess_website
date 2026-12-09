@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { PageWrapper } from "@/components/page-wrapper"
-import { StickyCta } from "@/components/regional/sticky-cta"
 import { HomeHero } from "@/components/home/home-hero"
 import { StillWired } from "@/components/home/still-wired"
 import { SoundFamiliar } from "@/components/home/sound-familiar"
@@ -45,7 +44,6 @@ export function RegionalHome({ region }: { region: RegionId }) {
         <FinalCta extra={c.finalExtra} />
         <SourcesList ids={c.sourcesUsed} />
       </div>
-      <StickyCta />
     </PageWrapper>
   )
 }
