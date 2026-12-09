@@ -1,6 +1,6 @@
 ---
 title: "What a trauma-informed workplace means for your staff"
-description: "Trauma-informed practice usually focuses on patients and service users. Here's what the UK government's six principles look like when you apply them to your own staff."
+description: "Trauma-informed practice usually focuses on patients. Here's what the UK government's six principles look like when you apply them to your own staff."
 date: "2026-12-09"
 status: "published"
 tags: ["trauma-informed workplace", "trauma-informed practice six principles", "trauma-informed organisation", "trauma-informed leadership", "OHID trauma-informed practice"]

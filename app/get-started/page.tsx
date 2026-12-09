@@ -8,7 +8,7 @@ import { GetStartedFaq } from "@/components/get-started/get-started-faq"
 import { NotReadyCta } from "@/components/get-started/not-ready-cta"
 
 export const metadata: Metadata = {
-  title: "Talk to our team",
+  title: "Book a Demo: Frontline Staff Wellbeing Platform",
   description:
     "Tell us what's happening with your staff. We'll tell you honestly whether Recess can help. A 20-minute conversation with one of our team.",
   alternates: { canonical: "/get-started" },

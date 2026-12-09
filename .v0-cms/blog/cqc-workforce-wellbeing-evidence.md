@@ -1,6 +1,6 @@
 ---
 title: "CQC and staff wellbeing: what inspectors look for and what counts as evidence"
-description: "Where staff wellbeing sits in CQC's assessment framework, what inspectors look for, and the evidence that actually counts for care homes and home care services."
+description: "Where staff wellbeing sits in CQC's assessment framework, what inspectors look for, and the evidence that counts for care homes and home care."
 date: "2026-12-09"
 status: "published"
 tags: ["CQC workforce wellbeing evidence", "CQC staff wellbeing", "CQC single assessment framework well-led", "CQC safe and effective staffing", "Regulation 18 staffing"]

@@ -395,7 +395,7 @@ const anz: HomeCopy = {
   ...intl,
   metaTitle: "Psychosocial Hazard Support for Frontline Teams | Recess",
   metaDescription:
-    "Recess helps frontline staff come down after hard shifts and helps employers manage psychosocial hazards at work.",
+    "Recess helps aged care, health and emergency staff come down after hard shifts, and helps employers manage psychosocial hazards under WHS regulations.",
   whyNow: [
     intl.whyNow[0],
     {

@@ -1,12 +1,12 @@
 ---
 title: "Secondary trauma vs vicarious trauma vs compassion fatigue vs burnout"
-description: "Four terms that get used interchangeably but aren't the same. Clear definitions, a side-by-side comparison table, and why the difference changes what you do."
+description: "Four terms used interchangeably that aren't the same. Clear definitions, a side-by-side comparison table, and why the difference changes what you do."
 date: "2026-12-09"
 status: "published"
 tags: ["secondary trauma vs vicarious trauma", "compassion fatigue vs burnout", "secondary traumatic stress vs burnout", "vicarious trauma definition", "burnout definition WHO"]
 image: "/images/blog/covers/secondary-trauma-vs-vicarious-trauma-vs-compassion-fatigue-vs-burnout.png"
 imageAlt: "Four frontline workers standing side by side, each with a different symbol of strain above them"
-seoTitle: "Secondary Trauma vs Vicarious Trauma vs Compassion Fatigue vs Burnout | Recess"
+seoTitle: "Secondary vs Vicarious Trauma vs Compassion Fatigue vs Burnout"
 keyword: "secondary trauma vs vicarious trauma"
 category: "secondary-trauma"
 sectors: ["All sectors"]
