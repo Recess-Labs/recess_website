@@ -5,7 +5,7 @@ import { Heart, Pause, Play } from "lucide-react"
 import { WaveLines } from "@/components/home/wave-lines"
 import { HOME_MEDIA } from "@/lib/home-media"
 
-type Scene = { text: string; moment: string; bpm: number; calm?: boolean }
+type Scene = { text: string; moment: string; bpm: number; calm?: boolean; holdMs?: number }
 
 const EMPHASIS = "trauma exposure"
 
@@ -18,9 +18,9 @@ const SCENES: Scene[] = [
   { text: "The industry calls it burnout.", moment: "Not just burnout", bpm: 98 },
   { text: "But it's more. It's the effects of trauma exposure.", moment: "What it really is", bpm: 102 },
   { text: "And the next shift starts on top of it.", moment: "7:00am · Next shift", bpm: 101 },
-  { text: "Recess gives them ten minutes to come down.", moment: "With Recess", bpm: 86, calm: true },
-  { text: "Before the drive home. Before it builds.", moment: "7:12pm · Calmer", bpm: 72, calm: true },
-  { text: "Recess. Support that works between shifts.", moment: "7:14pm · Settled", bpm: 66, calm: true },
+  { text: "Recess gives them ten minutes to come down.", moment: "With Recess", bpm: 86, calm: true, holdMs: 14000 },
+  { text: "Before the drive home. Before it builds.", moment: "7:12pm · Calmer", bpm: 72, calm: true, holdMs: 8000 },
+  { text: "Recess. Support that works between shifts.", moment: "7:14pm · Settled", bpm: 66, calm: true, holdMs: 9000 },
 ]
 const LINE_MS = 4400
 
@@ -56,7 +56,7 @@ function PulseLine({ calm }: { calm: boolean }) {
         viewBox="0 0 2400 100"
         preserveAspectRatio="none"
         className="absolute inset-y-0 left-0 h-full w-[200%] motion-safe:animate-[pulse-scroll_linear_infinite]"
-        style={{ animationDuration: calm ? "9s" : "3.2s" }}
+        style={{ animationDuration: calm ? "16s" : "3.2s" }}
       >
         <path d={path} fill="none" stroke={calm ? "var(--lilac)" : "var(--rose)"} strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         <path d={path} transform="translate(1200 0)" fill="none" stroke={calm ? "var(--lilac)" : "var(--rose)"} strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
@@ -114,9 +114,9 @@ function CaptionReel() {
       setPlaying(false)
       return
     }
-    const id = window.setInterval(() => setLine((l) => (l + 1) % SCENES.length), LINE_MS)
-    return () => window.clearInterval(id)
-  }, [playing])
+    const id = window.setTimeout(() => setLine((l) => (l + 1) % SCENES.length), SCENES[line].holdMs ?? LINE_MS)
+    return () => window.clearTimeout(id)
+  }, [playing, line])
 
   return (
     <div className="relative flex min-h-80 flex-col gap-6 overflow-hidden rounded-3xl bg-foreground p-5 md:min-h-[28rem] md:p-10">

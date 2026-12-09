@@ -13,8 +13,8 @@ export function CheckinScreen() {
   return (
     <PhoneFrame className="mx-auto max-w-[12.5rem]">
       <img
-        src="/images/app/results.jpg"
-        alt="Recess app results: nervous system state Overwhelmed, and a chart showing she is carrying more strain than most people in her field"
+        src="/images/app/overwhelmed.jpg"
+        alt="Recess app check-in result: Overwhelmed, with heart rate 105, HRV 18, breathing rate 22 and high blood pressure"
         width={720}
         height={1280}
         loading="lazy"
