@@ -129,7 +129,7 @@ export function FoundationPlanVisual() {
 export function AllyPhoneVisual() {
   return (
     <VisualFrame tint="bg-mint/50" label="Recess Frontline Ally on a staff member's phone.">
-      <div className="relative mx-auto w-full max-w-xs">
+      <div className="mx-auto flex w-full max-w-xs flex-col items-center gap-4">
         <Image
           src="/images/recess-app-phone.png"
           alt="The Recess Frontline Ally app showing a weekly recovery chart and a button to start today's check-in"
@@ -139,12 +139,17 @@ export function AllyPhoneVisual() {
           sizes="(min-width: 1024px) 320px, 80vw"
           priority
         />
-        <span className="absolute left-0 top-[18%] rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-foreground shadow-md">
-          30-second check-in
-        </span>
-        <span className="absolute bottom-[14%] right-0 rounded-full bg-foreground px-3 py-1.5 text-xs font-semibold text-background shadow-md">
-          10-minute reset
-        </span>
+        <ul className="flex flex-wrap justify-center gap-2">
+          <li className="rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+            30-second check-in
+          </li>
+          <li className="rounded-full bg-foreground px-3 py-1.5 text-xs font-semibold text-background shadow-sm">
+            Adapts to each person
+          </li>
+          <li className="rounded-full bg-background px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+            10-minute reset
+          </li>
+        </ul>
       </div>
     </VisualFrame>
   )

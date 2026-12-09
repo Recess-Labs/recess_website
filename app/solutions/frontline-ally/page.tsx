@@ -60,7 +60,10 @@ export default function FrontlineAllyPage() {
               title: "End of shift: check in",
               body: "Staff answer a few quick questions about how they're doing right now. It takes about 30 seconds and it's anonymous.",
             },
-            { title: "Get a session that fits", body: "Recess picks a session based on how they feel at that moment." },
+            {
+              title: "A session built for them",
+              body: "Recess builds a full session and an ongoing plan around that person. It adapts to their body's signals, like heart rate, and to what they share in each check-in. No two people get the same session, and it changes as they recover.",
+            },
             {
               title: "Reset in 10 minutes",
               body: "Guided eye movements, sounds and taps help the body calm down. Use it in the staff room or the car, before the drive home.",
@@ -77,8 +80,12 @@ export default function FrontlineAllyPage() {
         visual={<AllyPhoneVisual />}
         points={[
           { title: "Tap to check in", body: "A few quick questions about how they feel right now. About 30 seconds, and anonymous." },
+          {
+            title: "Get a session made for them",
+            body: "The session adapts to their body and mind: their body's signals, their check-in answers and how they've responded before.",
+          },
           { title: "Follow the session", body: "Eyes follow a moving dot, headphones play sounds that move side to side, or hands tap left and right." },
-          { title: "Watch recovery build", body: "A simple weekly chart shows staff how they're coming down over time." },
+          { title: "Watch the plan adapt", body: "A simple weekly chart shows how they're recovering, and their plan adjusts as they do." },
         ]}
       />
 
