@@ -1,4 +1,5 @@
 import { Check, Lock, Users } from "lucide-react"
+import { PhoneFrame } from "@/components/home/hero-media"
 
 function Frame({ children, label }: { children: React.ReactNode; label: string }) {
   return (
@@ -10,32 +11,16 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
 
 export function CheckinScreen() {
   return (
-    <Frame label="Recess check-in screen asking how Priya is doing, with Still wired selected">
-      <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>End of shift check-in</span>
-        <span className="flex items-center gap-1">
-          <Lock className="size-3" aria-hidden="true" /> Anonymous
-        </span>
-      </div>
-      <p className="mt-3 font-serif text-lg font-bold text-foreground">How are you doing right now?</p>
-      <div className="mt-4 flex flex-col gap-2" aria-hidden="true">
-        {[
-          ["Settled", "bg-mint", false],
-          ["A bit tense", "bg-sky", false],
-          ["Still wired", "bg-butter", true],
-          ["Heavy", "bg-lilac", false],
-        ].map(([l, tone, on]) => (
-          <span
-            key={l as string}
-            className={`flex items-center gap-3 rounded-2xl px-4 py-3 font-serif text-sm font-medium text-foreground ${on ? "bg-foreground text-primary-foreground" : "bg-secondary"}`}
-          >
-            <span className={`size-3 rounded-full ${tone}`} />
-            {l}
-            {on && <Check className="ml-auto size-4" />}
-          </span>
-        ))}
-      </div>
-    </Frame>
+    <PhoneFrame className="mx-auto max-w-[15rem]">
+      <img
+        src="/images/app/overwhelmed.jpg"
+        alt="Recess app check-in result: Overwhelmed, with heart rate 105, HRV 18, breathing rate 22 and high blood pressure"
+        width={720}
+        height={1280}
+        loading="lazy"
+        className="aspect-[9/13] w-full object-cover object-top"
+      />
+    </PhoneFrame>
   )
 }
 

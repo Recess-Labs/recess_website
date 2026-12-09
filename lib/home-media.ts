@@ -4,9 +4,9 @@
  */
 export const HOME_MEDIA = {
   /** Hero: a short muted loop of the real app (face scan, check-in, reset). */
-  heroVideo: "",
-  heroPoster: "",
-  heroCaption: "The Recess app: check-in, face scan and reset",
+  heroVideo: "/videos/recess-app.mp4",
+  heroPoster: "/images/app/hero-poster.jpg",
+  heroCaption: "The real Recess app: a 30-second check-in reads how someone is doing after a shift.",
 
   /** "Still wired": the 40-second film, played inline with sound controls. */
   stillWiredVideo: "",

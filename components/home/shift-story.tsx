@@ -26,7 +26,7 @@ export function ShiftStory({ story }: { story: StoryBeat[] }) {
             const Screen = beat.screen === "none" ? null : SCREENS[beat.screen]
             const isManager = beat.screen === "signal"
             return (
-              <li key={beat.time} className="relative grid grid-cols-[2.5rem_1fr] gap-3 md:grid-cols-[3rem_1fr] md:gap-6">
+              <li key={beat.time} className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 md:grid-cols-[3rem_minmax(0,1fr)] md:gap-6">
                 <span
                   className={`relative z-10 mt-6 flex size-10 items-center justify-center rounded-full ring-8 ring-background md:size-12 ${
                     isManager ? "bg-foreground" : "bg-accent"
@@ -42,14 +42,16 @@ export function ShiftStory({ story }: { story: StoryBeat[] }) {
                     }`}
                   >
                     <div className="flex flex-1 flex-col gap-3">
-                      <p
-                        className={`self-start rounded-full px-3 py-1 font-serif text-sm font-bold tabular-nums ${
-                          isManager ? "bg-lilac text-foreground" : "bg-background text-accent"
-                        }`}
-                      >
-                        <time>{beat.time}</time>
-                        {isManager && <span className="font-medium"> · What her manager sees</span>}
-                      </p>
+                      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+                        <time
+                          className={`rounded-full px-3 py-1 font-serif text-sm font-bold tabular-nums ${
+                            isManager ? "bg-lilac text-foreground" : "bg-background text-accent"
+                          }`}
+                        >
+                          {beat.time}
+                        </time>
+                        {isManager && <p className="text-sm font-semibold text-lilac">What her manager sees</p>}
+                      </div>
                       <h3 className={`font-serif text-xl font-bold leading-snug text-balance md:text-2xl ${isManager ? "text-primary-foreground" : "text-foreground"}`}>
                         {beat.title}
                       </h3>

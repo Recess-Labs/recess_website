@@ -79,7 +79,7 @@ export function SectorMarquee({ sectors }: { sectors: Sector[] }) {
   )
 
   return (
-    <nav aria-label="Sectors we support" className="relative border-t border-foreground/10">
+    <nav aria-label="Sectors we support" className="relative">
       <div
         ref={trackRef}
         className="overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"

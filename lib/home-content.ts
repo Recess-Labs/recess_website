@@ -127,7 +127,7 @@ const storyBase = (eu = false): StoryBeat[] => [
   {
     time: "7:30pm",
     title: "Shift over. Before she drives home, Priya opens Recess.",
-    text: "A 30-second anonymous check-in asks how she's doing.",
+    text: "A 30-second anonymous check-in shows what her body is still carrying: overwhelmed, heart rate up, breathing fast.",
     screen: "checkin",
   },
   {
