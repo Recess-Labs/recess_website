@@ -303,7 +303,7 @@ export function ThreeParts({ current }: { current?: ProductKey }) {
             </p>
           </div>
           <Link
-            href="/solutions/implementation"
+            href="/solutions"
             className="inline-flex shrink-0 items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
           >
             See the full system

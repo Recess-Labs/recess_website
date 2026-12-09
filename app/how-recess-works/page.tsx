@@ -57,7 +57,7 @@ export default function SolutionsPage() {
   return (
     <PageWrapper>
       <SolutionHero
-        eyebrow="How Recess works"
+        eyebrow="HOW RECESS WORKS"
         title="Your staff carry other people's worst days home. Recess helps them put it down."
         intro="Recess, emotional infrastructure for frontline workers, helps staff come down after hard shifts, and shows leaders which teams are carrying too much, before people go off sick or leave."
         secondary={{ label: "See the three parts", href: "#three-parts" }}
@@ -149,7 +149,7 @@ export default function SolutionsPage() {
         </ul>
         <p className="mt-6">
           <Link
-            href="/solutions/implementation"
+            href="/solutions"
             className="inline-flex items-center gap-1.5 font-serif font-semibold text-foreground underline-offset-4 hover:underline"
           >
             Want all three from day one? See the full Recess system

@@ -10,7 +10,7 @@ const SOLUTIONS: FooterLink[] = [
   { label: "Recess Foundation\u2122", href: "/solutions/foundation" },
   { label: "Recess Frontline Ally\u2122", href: "/solutions/frontline-ally" },
   { label: "Recess Signal\u2122", href: "/solutions/signal" },
-  { label: "Full system & implementation", href: "/solutions/implementation" },
+  { label: "Full system & implementation", href: "/solutions" },
 ]
 
 const COMPANY: FooterLink[] = [
