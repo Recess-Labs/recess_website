@@ -206,7 +206,13 @@
 }
 .sci-bilateral { animation: sci-bilateral 2.4s ease-in-out infinite; }
 
-@media (prefers-reduced-motion: reduce) {
-  .sci-reveal-rect { width: 480px; }
+  @keyframes sci-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+  }
+  .sci-fade-in { animation: sci-fade-in 0.9s ease-out both; }
+
+  @media (prefers-reduced-motion: reduce) {
+.sci-fade-in { animation: none; }
   .sci-bilateral { animation: none; left: calc(50% - 0.75rem); }
 }
