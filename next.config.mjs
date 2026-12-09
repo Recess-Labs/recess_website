@@ -14,6 +14,11 @@ const nextConfig = {
       { source: "/solutions/workforce-system", destination: "/solutions/foundation", permanent: true },
       { source: "/solutions/ally-app", destination: "/solutions/frontline-ally", permanent: true },
       { source: "/solutions/dashboard", destination: "/solutions/signal", permanent: true },
+      {
+        source: "/blog/burnout-vs-compassion-fatigue-vs-secondary-trauma",
+        destination: "/blog/secondary-trauma-vs-vicarious-trauma-vs-compassion-fatigue-vs-burnout",
+        permanent: true,
+      },
     ]
   },
 }

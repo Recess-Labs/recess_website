@@ -2,7 +2,7 @@
 title: "Burnout, compassion fatigue or secondary trauma? How to tell them apart"
 description: "Burnout, compassion fatigue and secondary traumatic stress overlap but aren't the same. What each one is, how they differ, and why it changes the fix."
 date: "2026-10-27"
-status: "published"
+status: "draft"
 tags: ["secondary traumatic stress vs burnout", "vicarious trauma vs compassion fatigue", "burnout definition WHO"]
 image: "/images/blog/covers/burnout-vs-compassion-fatigue-vs-secondary-trauma.png"
 imageAlt: "Cover image for: Burnout, compassion fatigue or secondary trauma? How to tell them apart"
