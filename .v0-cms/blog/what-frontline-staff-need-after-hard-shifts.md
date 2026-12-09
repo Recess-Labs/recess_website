@@ -1,6 +1,6 @@
 ---
 title: "What frontline staff need after the hardest shifts"
-description: "After a violent incident, a death or a brutal shift, frontline staff need fast, low-effort support that reaches them before they go home. Here's what actually helps."
+description: "After a violent incident, a death or a brutal shift, frontline staff need fast, low-effort support before they go home. Here's what actually helps."
 date: "2026-12-08"
 status: "published"
 tags: ["support staff after a hard shift", "frontline staff wellbeing", "after a traumatic incident at work", "staff decompression", "psychological first aid"]

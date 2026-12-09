@@ -6,8 +6,10 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { AlertTriangle } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "About Recess",
-  description: "Our vision, manifesto, and the team building emotional infrastructure for trauma-exposed workforces.",
+  title: { absolute: "About Recess: Emotional Infrastructure for Frontline Workers" },
+  description:
+    "What is Recess? Emotional infrastructure for frontline workers, built by clinicians and technologists to help trauma-exposed teams recover between shifts.",
+  alternates: { canonical: "/about" },
 }
 
 const advisors = [
@@ -91,8 +93,13 @@ export default function AboutPage() {
           <FadeInSection>
             <div className="grid lg:grid-cols-[1fr_400px] gap-12 lg:gap-16 items-start">
               <div>
-                <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-8">About Recess</h2>
+                <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-8">What is Recess?</h2>
                 <div className="space-y-5 text-base lg:text-lg text-muted-foreground leading-relaxed">
+                  <p className="text-foreground">
+                    Recess is emotional infrastructure for frontline workers. It gives nurses, care staff, teachers and first
+                    responders a short, adaptive reset after hard shifts, and gives their leaders anonymous team-level insight
+                    into who is carrying the most strain, before it becomes sick leave or resignations.
+                  </p>
                   <p>
                     Recess is a neuroscience-informed technology company focused on stabilizing trauma-exposed workforces.
                   </p>

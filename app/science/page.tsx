@@ -39,8 +39,10 @@ const scienceFaqs = [
 ]
 
 export const metadata: Metadata = {
-  title: "Our Science",
-  description: "The neuroscience and trauma-processing research behind Recess, built specifically for secondary trauma and repeated exposure.",
+  title: "The Science of Secondary Traumatic Stress Recovery",
+  description:
+    "The neuroscience behind Recess: how bilateral stimulation and EMDR-based techniques help frontline staff recover from secondary trauma and repeated exposure.",
+  alternates: { canonical: "/science" },
 }
 
 export default function SciencePage() {

@@ -82,12 +82,46 @@ export function SourcesList({ ids }: { ids: SourceId[] }) {
 export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Recess",
-    alternateName: "Recess, emotional infrastructure for frontline workers",
-    description: "Recess, emotional infrastructure for frontline workers.",
-    url: "https://withrecess.com",
-    sameAs: ["https://www.linkedin.com/company/withrecess", "https://www.crunchbase.com/organization/recess-labs"],
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.withrecess.com#organization",
+        name: "Recess",
+        legalName: "Recess Labs",
+        alternateName: ["Recess, emotional infrastructure for frontline workers", "Recess Labs", "withrecess"],
+        description:
+          "Recess is emotional infrastructure for frontline workers. It helps nurses, care staff, teachers and first responders recover from trauma exposure after hard shifts, and gives leaders anonymous, team-level early warning before strain becomes sick leave or resignations.",
+        url: "https://www.withrecess.com",
+        logo: "https://www.withrecess.com/favicon.png",
+        founder: [
+          { "@type": "Person", name: "Kelz Bethel", jobTitle: "Cofounder & CEO" },
+          { "@type": "Person", name: "Lisanne Fellinger", jobTitle: "Cofounder & CTO" },
+        ],
+        knowsAbout: [
+          "Secondary traumatic stress",
+          "Vicarious trauma",
+          "Compassion fatigue",
+          "Post-incident support",
+          "Trauma-informed workplace",
+          "Psychosocial risk",
+          "Bilateral stimulation",
+          "Staff wellbeing in care homes",
+        ],
+        sameAs: [
+          "https://www.linkedin.com/company/withrecess",
+          "https://www.crunchbase.com/organization/recess-labs",
+          "https://open.spotify.com/show/2JDOlLsdj2PBoUjACmO7Wc",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.withrecess.com#website",
+        name: "Recess",
+        url: "https://www.withrecess.com",
+        publisher: { "@id": "https://www.withrecess.com#organization" },
+        inLanguage: "en",
+      },
+    ],
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }

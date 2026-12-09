@@ -1,6 +1,6 @@
 ---
 title: "The real cost of nurse turnover"
-description: "Replacing one bedside RN costs about $60,090, and each point of turnover is worth about $295,000 a year to the average hospital. How to run the numbers for yours."
+description: "Replacing one bedside RN costs about $60,090, and each point of turnover is worth about $295,000 a year to the average hospital. Run the numbers for yours."
 date: "2026-10-13"
 status: "published"
 tags: ["nurse turnover rate 2026", "RN turnover cost", "reduce nurse turnover", "nurse retention ROI"]

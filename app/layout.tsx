@@ -11,11 +11,19 @@ const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.withrecess.com"),
   title: {
-    default: "Recess | Emotional Infrastructure for Trauma-Exposed Workforces",
+    default: "Recess: Emotional Infrastructure for Frontline Workers",
     template: "%s | Recess",
   },
   description:
-    "Recess helps healthcare, education, and public safety organizations detect trauma exposure early and stabilize teams before it leads to turnover, extended leave, or operational disruption.",
+    "Recess helps nurses, care staff, teachers and first responders recover from trauma exposure after hard shifts, and gives leaders early, anonymous team insight.",
+  applicationName: "Recess",
+  openGraph: {
+    type: "website",
+    siteName: "Recess",
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",

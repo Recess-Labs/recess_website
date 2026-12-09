@@ -6,8 +6,10 @@ import { SharedCTA } from "@/components/shared-cta"
 import { ArrowRight, BookOpen, Radio, BarChart3, HelpCircle, PenLine } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Resources",
-  description: "Help center, articles, podcast, assessments, and founder insights from Recess.",
+  title: "Resources for Frontline Staff Wellbeing Leaders",
+  description:
+    "Articles, the 3-minute team check, white papers and the Flow With Recess podcast for leaders supporting trauma-exposed frontline teams.",
+  alternates: { canonical: "/resources" },
 }
 
 const resources = [

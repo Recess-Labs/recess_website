@@ -1,6 +1,6 @@
 ---
 title: "Bilateral stimulation, explained without the jargon"
-description: "Bilateral stimulation uses alternating left-right input like eye movements, taps or tones. What it is, what the research does and doesn't show, and how Recess uses it."
+description: "Bilateral stimulation uses alternating left-right input like eye movements, taps or tones. What it is, what the research shows, and how Recess uses it."
 date: "2026-09-15"
 status: "published"
 tags: ["what is bilateral stimulation", "bilateral stimulation for stress", "eye movements and emotional memories", "bilateral stimulation vs EMDR"]

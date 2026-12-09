@@ -6,9 +6,10 @@ import { SharedCTA } from "@/components/shared-cta"
 import { WhitePaperModal } from "@/components/white-paper-modal"
 
 export const metadata: Metadata = {
-  title: "White Papers | Recess Research & Evidence Base",
+  title: "White Papers on Trauma Exposure & Workforce Stability",
   description:
     "Download Recess white papers on workforce stability, trauma exposure science, and brain-based solutions for high-impact professions.",
+  alternates: { canonical: "/white-papers" },
 }
 
 const whitePapers = [

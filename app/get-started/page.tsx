@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Talk to our team",
   description:
     "Tell us what's happening with your staff. We'll tell you honestly whether Recess can help. A 20-minute conversation with one of our team.",
+  alternates: { canonical: "/get-started" },
 }
 
 export default function GetStartedPage() {

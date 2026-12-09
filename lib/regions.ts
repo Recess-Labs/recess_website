@@ -129,8 +129,8 @@ export function hreflangAlternates(region: RegionId) {
     canonical: REGIONS[region].path,
     languages: {
       "en-US": "/",
+      "en-CA": "/",
       "en-GB": "/uk",
-      en: "/eu",
       "en-IE": "/eu",
       "en-AU": "/anz",
       "en-NZ": "/anz",

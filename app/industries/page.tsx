@@ -8,9 +8,9 @@ import { BookCta } from "@/components/regional/book-cta"
 import { INDUSTRIES, SITE_URL } from "@/lib/industries"
 
 export const metadata: Metadata = {
-  title: { absolute: "Mental Health Support for Frontline Workers by Industry | Recess" },
+  title: { absolute: "Mental Health Support for Frontline Workers | Recess" },
   description:
-    "Recess gives trauma-exposed frontline teams a 10-minute way to reset during the shift. See how it works in care, hospitals, schools, emergency services and more.",
+    "Support for trauma-exposed frontline teams: a 10-minute reset after hard shifts. See how it works in care homes, hospitals, schools and emergency services.",
   alternates: { canonical: "/industries" },
 }
 

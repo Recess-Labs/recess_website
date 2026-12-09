@@ -21,9 +21,9 @@ import {
 } from "@/components/solutions/system"
 
 export const metadata: Metadata = {
-  title: "The Recess System: Foundation, Frontline Ally and Signal Together",
+  title: "Frontline Staff Support System: Training, Reset, Insight",
   description:
-    "Training for managers, a 10-minute adaptive reset for staff and early warning for leaders, working as one system. See how the full Recess System works and rolls out.",
+    "Manager training, a 10-minute adaptive reset for staff after trauma exposure, and early warning for leaders, working as one system for frontline teams.",
   alternates: { canonical: "/solutions" },
 }
 

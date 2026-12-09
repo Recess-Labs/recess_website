@@ -6,7 +6,7 @@ status: "published"
 tags: ["post-incident support healthcare workers", "after a violent incident at work", "code gray staff support", "nurse manager workplace violence"]
 image: "/images/blog/covers/support-nurses-after-workplace-violence.png"
 imageAlt: "Cover image for: The first 72 hours after a violent incident on the unit"
-seoTitle: "How to Support Nurses After Workplace Violence: First 72 Hours | Recess"
+seoTitle: "How to Support Nurses After Workplace Violence | Recess"
 keyword: "support for nurses after workplace violence"
 category: "after-an-incident"
 sectors: ["Hospitals and nursing"]

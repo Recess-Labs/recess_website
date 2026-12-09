@@ -170,9 +170,9 @@ const trustBase = (spelling: "us" | "uk") => [
 ]
 
 const us: HomeCopy = {
-  metaTitle: "Support for Frontline Staff After Hard Shifts | Recess",
+  metaTitle: "Recess: Emotional Infrastructure for Frontline Workers",
   metaDescription:
-    "Recess helps nurses, first responders and frontline staff come down after hard shifts, and shows leaders which teams are struggling.",
+    "Support for nurses, first responders and frontline staff after trauma exposure: a 10-minute reset after hard shifts, plus early warning for leaders.",
   heroSubline:
     "Recess helps frontline staff come down after hard shifts, and shows leaders which teams are carrying too much, before people go off sick or leave.",
   sectors: [
@@ -223,9 +223,9 @@ const us: HomeCopy = {
 }
 
 const uk: HomeCopy = {
-  metaTitle: "Staff Wellbeing for Care Homes, NHS & Frontline | Recess",
+  metaTitle: "Post-Incident Support for NHS & Care Staff | Recess",
   metaDescription:
-    "Recess helps care, NHS and frontline staff come down after hard shifts, and shows leaders which teams are struggling before people leave.",
+    "Post-incident support and staff wellbeing for NHS trusts, care homes and blue-light teams: a 10-minute reset after hard shifts, plus early team insight.",
   heroSubline: us.heroSubline,
   sectors: [
     { slug: "residential-social-care", name: "Care homes & children's homes" },

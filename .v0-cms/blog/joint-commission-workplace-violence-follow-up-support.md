@@ -6,7 +6,7 @@ status: "published"
 tags: ["LD.03.01.01 EP 9", "workplace violence prevention program requirements", "post-incident support healthcare workers"]
 image: "/images/blog/covers/joint-commission-workplace-violence-follow-up-support.png"
 imageAlt: "Cover image for: What the Joint Commission expects after workplace violence"
-seoTitle: "Joint Commission Workplace Violence: Follow-Up and Support | Recess"
+seoTitle: "Joint Commission Workplace Violence Follow-Up | Recess"
 keyword: "Joint Commission workplace violence follow up and support"
 category: "after-an-incident"
 sectors: ["Hospitals and nursing"]
