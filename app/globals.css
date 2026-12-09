@@ -199,3 +199,21 @@
 .blog-prose th { text-align: left; font-weight: 600; color: var(--color-foreground); padding: 0.75rem 1rem; min-width: 8rem; }
 .blog-prose td { padding: 0.75rem 1rem; border-top: 1px solid var(--color-border); vertical-align: top; min-width: 8rem; }
 .blog-prose blockquote { padding: 1rem 1.25rem; border-radius: 1rem; background: var(--color-lavender); font-family: var(--font-serif); font-size: 1.125rem; font-weight: 500; color: var(--color-foreground); }
+
+@keyframes sci-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.sci-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sci-draw 1.6s ease-out 0.2s forwards; }
+.sci-draw-delay { animation-duration: 2.4s; animation-delay: 0.9s; }
+
+@keyframes sci-bilateral {
+  0%, 100% { left: 0; }
+  50% { left: calc(100% - 1.5rem); }
+}
+.sci-bilateral { animation: sci-bilateral 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sci-draw { animation: none; stroke-dashoffset: 0; }
+  .sci-bilateral { animation: none; left: calc(50% - 0.75rem); }
+}

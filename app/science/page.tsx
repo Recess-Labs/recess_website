@@ -6,6 +6,7 @@ import { WhitePaperModal } from "@/components/white-paper-modal"
 import { CheckCircle2, AlertTriangle, ShieldAlert } from "lucide-react"
 import { Faqs } from "@/components/solutions/sections"
 import { SharedCTA } from "@/components/shared-cta"
+import { ActivationChart, BilateralStimulation, HrvTraces } from "@/components/science/visuals"
 
 const sources = {
   who: {
@@ -49,6 +50,7 @@ export default function SciencePage() {
       <section className="py-20 lg:py-28" style={{ backgroundColor: "#FDF0ED" }}>
         <div className="mx-auto max-w-7xl px-6">
           <FadeInSection>
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="max-w-2xl">
               <p className="text-accent font-serif font-semibold text-sm uppercase tracking-widest mb-4">Our Science</p>
               <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground tracking-tight text-balance">
@@ -90,6 +92,8 @@ export default function SciencePage() {
                 </div>
                 <div className="h-1 bg-gradient-to-r from-[#8D7AA0]/40 via-[#29285D]/20 to-[#8D7AA0]/40" />
               </div>
+            </div>
+            <ActivationChart />
             </div>
           </FadeInSection>
         </div>
@@ -184,6 +188,7 @@ export default function SciencePage() {
                 <p className="text-base text-muted-foreground leading-relaxed text-pretty">
                   {"EMDR (Eye Movement Desensitisation and Reprocessing) is a therapy that helps people recover from traumatic experiences. While recalling a distressing memory, the person follows something that moves from side to side: a moving dot, alternating sounds or alternating taps. This is called bilateral stimulation, and it\u2019s thought to help the brain process the memory so it feels less intense."}
                 </p>
+                <BilateralStimulation />
                 <p className="text-base text-muted-foreground leading-relaxed text-pretty">
                   {"EMDR is recognised in treatment guidelines from the "}
                   <a href={sources.who.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4 hover:text-accent">
@@ -230,6 +235,7 @@ export default function SciencePage() {
       <section className="bg-background py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <FadeInSection>
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
             <div className="max-w-3xl">
               <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-6">
                 Nervous System Regulation, Not Just Resilience
@@ -254,6 +260,8 @@ export default function SciencePage() {
                   The goal is simple: Reduce nervous system activation. Support recovery. Prevent cumulative overload.
                 </p>
               </div>
+            </div>
+            <HrvTraces />
             </div>
           </FadeInSection>
         </div>
