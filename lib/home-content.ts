@@ -192,7 +192,7 @@ const us: HomeCopy = {
     { value: "22.5%", text: "of behavioral health nurses leave each year, the highest of any specialty.", source: "nsi" },
     { value: "20–30%", text: "of EMTs and paramedics leave their jobs every year.", source: "aaa" },
   ],
-  eapHeader: "Your EAP (employee assistance program)",
+  eapHeader: "Your EAP",
   eapNote: { text: "Only about 4% of US employees use their EAP each year.", source: "mha" },
   storyName: "Priya",
   story: storyBase(),
@@ -252,7 +252,7 @@ const uk: HomeCopy = {
       source: "nhsConfed",
     },
   ],
-  eapHeader: "Your employee assistance phone line",
+  eapHeader: "Your helpline",
   storyName: "Priya",
   story: storyBase(),
   whyNow: [
@@ -315,7 +315,7 @@ const eu: HomeCopy = {
     },
     { value: "20", text: "EU countries report shortages of doctors, and 15 report shortages of nurses.", source: "europarl" },
   ],
-  eapHeader: "Your staff counselling line",
+  eapHeader: "Counselling line",
   storyName: "Priya",
   story: storyBase(true),
   whyNow: [
@@ -371,7 +371,7 @@ const intl: HomeCopy = {
     },
     { value: "$60,090", text: "to replace one nurse in a US hospital, a useful benchmark for health systems anywhere.", source: "nsi" },
   ],
-  eapHeader: "Your staff counselling line",
+  eapHeader: "Counselling line",
   storyName: "Priya",
   story: storyBase(),
   whyNow: [
