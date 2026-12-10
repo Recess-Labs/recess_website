@@ -35,7 +35,7 @@ export function ScienceBasis() {
             Recess turns established trauma science into infrastructure that works across a whole workforce.
           </p>
           <p className="text-lg leading-relaxed text-foreground/80">
-            Our Chief Psychology Officer, Matthew Swartz, and clinical advisor Dr. Ayelet Hirshfeld oversee the clinical side.
+            Our Clinical Advisor Dr. Ayelet Hirshfeld oversee the clinical side.
           </p>
           <div className="flex items-start gap-4 rounded-2xl bg-background p-5">
             <ShieldCheck className="mt-0.5 size-6 shrink-0 text-accent-deep" aria-hidden="true" />
