@@ -51,7 +51,7 @@ export function ChangeSteps() {
         <FadeInSection className="flex max-w-3xl flex-col gap-5">
           <p className="font-serif text-sm font-semibold uppercase tracking-widest text-accent-deep">Our theory of change</p>
           <h2 id="change-title" className="font-serif text-[clamp(1.75rem,5vw,3rem)] font-bold leading-[1.1] tracking-[-0.02em] text-foreground text-balance">
-            214 million people hold up public services. We measure what it costs them.
+            214 million people hold up frontline services. We measure what it costs them.
           </h2>
           <p className="text-lg leading-relaxed text-foreground/80 text-pretty">
             {"Frontline strain isn't burnout. It's trauma, and no one measures it until the person is gone. Recess tracks it at every step, from first check-in to fewer sick days."}
