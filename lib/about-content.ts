@@ -33,21 +33,21 @@ export const LEADERSHIP: Person[] = [
 export const ADVISORS: Person[] = [
   {
     name: "Dr. Ayelet Hirshfeld, PhD",
-    role: "Clinical advisor",
+    role: "Clinical Advisor",
     image: "/images/team/ayelet-hirshfeld.webp",
     bio: "Clinical psychologist working on AI in trauma and high-risk workforces. Stanford postdoctoral fellow.",
   },
   {
     name: "Dr. Kwame Johnson, MD",
-    role: "Clinical AI advisor",
+    role: "Product Advisor",
     image: "/images/team/kwame-johnson.jpg",
     bio: "Duke-trained physician working on clinical AI. Formerly Google and Microsoft.",
   },
   {
     name: "Michael Lawrence",
-    role: "Commercialisation advisor",
+    role: "Commercial Advisor",
     image: "/images/team/michael-lawrence.jpg",
-    bio: "Three healthcare exits. Formerly Google.",
+    bio: "Three tech exits. Formerly Google.",
   },
 ]
 
