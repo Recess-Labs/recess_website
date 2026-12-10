@@ -1,7 +1,7 @@
 "use client"
 
 import { Fragment, useEffect, useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, Heart, Pause, Play } from "lucide-react"
+import { Heart, Pause, Play } from "lucide-react"
 import { WaveLines } from "@/components/home/wave-lines"
 import { HOME_MEDIA } from "@/lib/home-media"
 
@@ -110,11 +110,6 @@ function CaptionReel() {
   const scene = SCENES[line]
   const calm = Boolean(scene.calm)
 
-  const goTo = (i: number) => {
-    setLine(Math.max(0, Math.min(SCENES.length - 1, i)))
-    setPlaying(false)
-  }
-
   useEffect(() => {
     const el = reelRef.current
     if (!el) return
@@ -182,41 +177,11 @@ function CaptionReel() {
           </span>
         </div>
         <PulseLine calm={calm} />
-      </div>
-
-      <div className="relative flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => goTo(line - 1)}
-          disabled={line === 0}
-          aria-label="Previous scene"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-colors hover:bg-primary-foreground/20 disabled:opacity-30"
-        >
-          <ChevronLeft className="size-5" aria-hidden="true" />
-        </button>
-        <div className="flex flex-1 gap-1">
-          {SCENES.map((s, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Scene ${i + 1} of ${SCENES.length}: ${s.text}`}
-              aria-current={i === line ? "step" : undefined}
-              className="group flex h-11 flex-1 items-center"
-            >
-              <span className={`h-1 w-full rounded-full transition-colors duration-500 group-hover:bg-lilac/70 ${i <= line ? "bg-lilac" : "bg-primary-foreground/15"}`} />
-            </button>
+        <div className="flex gap-1.5">
+          {SCENES.map((_, i) => (
+            <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= line ? "bg-lilac" : "bg-primary-foreground/15"}`} />
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => goTo(line + 1)}
-          disabled={line === SCENES.length - 1}
-          aria-label="Next scene"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-foreground text-foreground transition-colors hover:bg-primary-foreground/85 disabled:opacity-30"
-        >
-          <ChevronRight className="size-5" aria-hidden="true" />
-        </button>
       </div>
     </div>
   )
