@@ -15,9 +15,18 @@ export function BackedBy() {
           </h2>
         </FadeInSection>
         {BACKERS.length > 0 ? (
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+          <ul className="flex flex-wrap items-center justify-center gap-x-14 gap-y-10">
             {BACKERS.map((b) => {
-              const logo = <Image src={b.logo} alt={b.name} width={160} height={48} className="h-10 w-auto object-contain opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0" />
+              const logo = (
+                <Image
+                  src={b.logo}
+                  alt={b.name}
+                  width={b.width}
+                  height={b.height}
+                  sizes="200px"
+                  className={`${b.stacked ? "h-14 lg:h-16" : "h-6 lg:h-7"} w-auto object-contain opacity-70 mix-blend-multiply grayscale transition-opacity hover:opacity-100`}
+                />
+              )
               return (
                 <li key={b.name}>
                   {b.href ? (

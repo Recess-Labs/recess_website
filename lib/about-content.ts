@@ -51,7 +51,19 @@ export const ADVISORS: Person[] = [
   },
 ]
 
-export type Backer = { name: string; logo: string; href?: string }
+export type Backer = {
+  name: string
+  logo: string
+  width: number
+  height: number
+  stacked?: boolean
+  href?: string
+}
 
-// Add each backer's logo to /public/images/backers and list it here. The section stays hidden in production until this has entries.
-export const BACKERS: Backer[] = []
+// Logos live in /public/images/backers, trimmed to their edges. Stacked (square-ish) logos render taller so they read at the same visual weight as wide wordmarks.
+export const BACKERS: Backer[] = [
+  { name: "Bethnal Green Ventures", logo: "/images/backers/bgv.png", width: 1347, height: 879, stacked: true, href: "https://bethnalgreenventures.com" },
+  { name: "gener8tor", logo: "/images/backers/gener8tor.png", width: 600, height: 119, href: "https://www.gener8tor.com" },
+  { name: "Village Capital", logo: "/images/backers/village-capital.png", width: 1344, height: 185, href: "https://vilcap.com" },
+  { name: "eLab by Columbia University", logo: "/images/backers/elab.png", width: 701, height: 730, stacked: true },
+]
