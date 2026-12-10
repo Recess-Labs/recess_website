@@ -105,21 +105,38 @@ function FilmPlayer() {
 function CaptionReel() {
   const [line, setLine] = useState(0)
   const [playing, setPlaying] = useState(true)
+  const [inView, setInView] = useState(false)
+  const reelRef = useRef<HTMLDivElement>(null)
   const scene = SCENES[line]
   const calm = Boolean(scene.calm)
 
   useEffect(() => {
-    if (!playing) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setPlaying(false)
-      return
-    }
+    const el = reelRef.current
+    if (!el) return
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reducedMotion) setPlaying(false)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setLine(0)
+          if (!reducedMotion) setPlaying(true)
+        }
+        setInView(entry.isIntersecting)
+      },
+      { threshold: 0.6 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!playing || !inView) return
     const id = window.setTimeout(() => setLine((l) => (l + 1) % SCENES.length), SCENES[line].holdMs ?? LINE_MS)
     return () => window.clearTimeout(id)
-  }, [playing, line])
+  }, [playing, inView, line])
 
   return (
-    <div className="relative flex min-h-80 flex-col gap-6 overflow-hidden rounded-3xl bg-foreground p-5 md:min-h-[28rem] md:p-10">
+    <div ref={reelRef} className="relative flex min-h-80 flex-col gap-6 overflow-hidden rounded-3xl bg-foreground p-5 md:min-h-[28rem] md:p-10">
       <div className={`transition-opacity duration-1000 ${calm ? "opacity-100" : "opacity-0"}`}>
         <WaveLines color="var(--lilac)" />
       </div>
