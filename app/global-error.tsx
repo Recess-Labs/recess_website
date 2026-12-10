@@ -1,35 +1,80 @@
 "use client"
 
-import { Rubik, DM_Sans } from "next/font/google"
-import { HomeButton, StatusPage } from "@/components/status-page"
-import "./globals.css"
+import type { CSSProperties } from "react"
 
-const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" })
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" })
+// Inline styles on purpose: this page replaces the root layout, and importing
+// globals.css here as well creates a second stylesheet graph that breaks
+// Turbopack CSS hot reload ("No link element found for chunk").
+const colors = {
+  navy: "#29285D",
+  lavender: "#EEE8F6",
+  white: "#FFFFFF",
+  muted: "#777698",
+  border: "#E8E0EC",
+}
+
+const fontStack =
+  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+
+const buttonBase: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: 9999,
+  padding: "12px 24px",
+  fontSize: 14,
+  fontWeight: 600,
+  fontFamily: fontStack,
+  textDecoration: "none",
+  cursor: "pointer",
+}
 
 export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <html lang="en" className={`${rubik.variable} ${dmSans.variable} bg-background`}>
-      <body className="font-sans antialiased">
-        <main className="flex min-h-screen flex-col justify-center bg-lavender">
-          <StatusPage
-            eyebrow="Something went wrong"
-            title="We hit a bump on our side."
-            body="The site couldn't load properly. Try again, or head back to the homepage."
-            showLinks={false}
-            actions={
-              <>
-                <HomeButton />
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="inline-flex items-center rounded-full border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Try again
-                </button>
-              </>
-            }
-          />
+    <html lang="en" style={{ background: colors.white }}>
+      <body style={{ margin: 0, fontFamily: fontStack, color: colors.navy, WebkitFontSmoothing: "antialiased" }}>
+        <main
+          style={{
+            display: "flex",
+            minHeight: "100vh",
+            flexDirection: "column",
+            justifyContent: "center",
+            background: colors.lavender,
+            padding: "48px 24px",
+            boxSizing: "border-box",
+          }}
+        >
+          <div style={{ maxWidth: 640, margin: "0 auto", width: "100%", display: "flex", flexDirection: "column", gap: 20 }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: 13,
+                fontWeight: 600,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                color: colors.muted,
+              }}
+            >
+              Something went wrong
+            </p>
+            <h1 style={{ margin: 0, fontSize: "clamp(2rem, 5vw, 3rem)", lineHeight: 1.1, fontWeight: 700 }}>
+              We hit a bump on our side.
+            </h1>
+            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: colors.muted }}>
+              {"The site couldn't load properly. Try again, or head back to the homepage."}
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8 }}>
+              <a href="/" style={{ ...buttonBase, background: colors.navy, color: colors.white, border: `1px solid ${colors.navy}` }}>
+                Back to homepage
+              </a>
+              <button
+                type="button"
+                onClick={reset}
+                style={{ ...buttonBase, background: colors.white, color: colors.navy, border: `1px solid ${colors.border}` }}
+              >
+                Try again
+              </button>
+            </div>
+          </div>
         </main>
       </body>
     </html>
