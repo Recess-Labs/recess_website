@@ -14,13 +14,13 @@ type Step = {
 const STEPS: Step[] = [
   {
     name: "The problem",
-    text: "32% of the UK workforce keeps the country running and carries its heaviest mental health load. NHS staff take nearly 3x the national sick rate.",
+    text: "32% of the global workforce keeps public services running and carries the heaviest mental health load. In the UK, NHS staff take nearly 3x the national sick rate.",
     measure: "Almost half of frontline workers screen positive for secondary traumatic stress.",
     tone: "bg-rose",
   },
   {
     name: "Who we reach",
-    text: "214M frontline workers worldwide, 11.1M in the UK. We start with the UK's 25 largest care home groups.",
+    text: "214M frontline workers worldwide, across healthcare, education and public safety organisations.",
     measure: "Organisations signed and staff actively using Recess.",
     tone: "bg-lilac",
   },
@@ -38,8 +38,8 @@ const STEPS: Step[] = [
   },
   {
     name: "Long term",
-    text: "Absence closer to the national average, lower turnover, fewer stress-related tribunal claims, and better care.",
-    measure: "Sick days, voluntary turnover, tribunal claims, quality of care.",
+    text: "Long-term absence, attrition and turnover for frontline workforces closer to the national average. Better quality of care for all.",
+    measure: "Long-term absence, attrition, voluntary turnover, quality of care.",
     tone: "bg-mint",
   },
 ]

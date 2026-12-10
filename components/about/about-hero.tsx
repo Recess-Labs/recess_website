@@ -19,8 +19,8 @@ export function AboutHero() {
             <div className="flex max-w-xl flex-col gap-3 border-l-2 border-lilac pl-5">
               <p className="font-serif text-sm font-semibold uppercase tracking-widest text-lilac">Our mission</p>
               <p className="text-lg leading-relaxed text-primary-foreground/85 md:text-xl text-pretty">
-                To support <strong className="font-semibold text-primary-foreground">1 million frontline workers by 2030</strong>, by reducing the toll
-                trauma exposure takes on the job.
+                To support <strong className="font-semibold text-primary-foreground">1 million frontline workers by 2030</strong> with the power to sustain
+                their impact, by reducing the toll trauma exposure takes on the job.
               </p>
             </div>
           </FadeInSection>
