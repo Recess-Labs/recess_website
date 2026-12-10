@@ -57,6 +57,7 @@ export function TeamSection() {
                   <Image src={p.image} alt={p.name} fill sizes="64px" className="object-cover" />
                 </div>
                 <div className="flex flex-col gap-1">
+                  <p className="font-serif text-xs font-semibold uppercase tracking-widest text-accent-deep">{p.role}</p>
                   <p className="font-serif text-base font-bold text-foreground">{p.name}</p>
                   <p className="text-sm leading-relaxed text-foreground/80">{p.bio}</p>
                 </div>
