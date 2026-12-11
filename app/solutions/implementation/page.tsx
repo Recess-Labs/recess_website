@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation"
+import { permanentRedirect } from "next/navigation"
 
-export default function ImplementationPage() {
-  redirect("/solutions")
+export default function ImplementationRedirect() {
+  permanentRedirect("/solutions")
 }

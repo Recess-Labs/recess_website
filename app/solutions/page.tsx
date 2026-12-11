@@ -1,201 +1,174 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { PageWrapper } from "@/components/page-wrapper"
 import { SharedCTA } from "@/components/shared-cta"
-import { SystemMapIllustration } from "@/components/illustrations"
-import { FadeInSection } from "@/components/fade-in-section"
-import { Shield, Smartphone, BarChart3, ArrowRight, CheckCircle2 } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import {
+  COST_REASON,
+  Faqs,
+  LANGUAGES_LINE,
+  Reasons,
+  SAFETY_LINE,
+  Section,
+  SolutionHero,
+  Steps,
+  TrustList,
+} from "@/components/solutions/sections"
+import {
+  FullLoopTimeline,
+  SystemDiagram,
+  SystemPillars,
+  TogetherVisual,
+  WhatYouGet,
+} from "@/components/solutions/system"
 
 export const metadata: Metadata = {
-  title: "Solutions | Recess",
-  description: "Explore the Recess System: workforce standards, frontline stabilization, and leadership intelligence.",
+  title: "Frontline Staff Support System: Training, Reset, Insight",
+  description:
+    "Manager training, a 10-minute adaptive reset for staff after trauma exposure, and early warning for leaders, working as one system for frontline teams.",
+  alternates: { canonical: "/solutions" },
 }
-
-const phases = [
-  {
-    phase: "Phase 1",
-    icon: Shield,
-    title: "Educate & Align Leadership",
-    product: "Recess Foundation\u2122",
-    color: "#F0ECF5",
-    tagline: "Start here, no commitment required",
-    description: "We begin by sharing neuroscience-informed knowledge about trauma exposure with your leadership team. No contracts. No platform rollout. Just clarity about what repeated exposure does to the nervous system and how it shows up in your workforce. If it resonates, we work together to build operational standards around it. Foundation can be deployed as a standalone layer, many organizations start and stay here.",
-    items: [
-      "Trauma exposure education for leadership",
-      "Workforce-wide awareness workshops",
-      "Practical post-incident response pathways",
-      "Integration into existing policies and workflows",
-    ],
-    href: "/solutions/workforce-system",
-  },
-  {
-    phase: "Phase 2",
-    icon: Smartphone,
-    title: "Stabilize the Frontline",
-    product: "Recess Frontline Ally\u2122",
-    color: "#F0ECF5",
-    tagline: "Repair the nervous system between shifts",
-    description: "Once your leadership understands the biological impact of repeated exposure, we deploy individual stabilization tools to your staff. This is where science becomes daily practice. Staff complete a brief check-in, the system detects strain patterns, and personalized stabilization protocols are delivered in ~10 minutes, designed specifically for secondary trauma, moral injury, and compassion fatigue.",
-    items: [
-      "Brief emotional check-in for staff",
-      "AI-driven strain pattern detection",
-      "Personalized stabilization protocols (~10 min)",
-      "Fits into real shifts and real workflows",
-    ],
-    href: "/solutions/ally-app",
-  },
-  {
-    phase: "Phase 3",
-    icon: BarChart3,
-    title: "Predict & Prevent Instability",
-    product: "Recess Signal\u2122",
-    color: "#F0ECF5",
-    tagline: "Move from reactive to proactive",
-    description: "With standards in place and individuals stabilized, the final layer gives your leadership eyes on the system as a whole. AI-powered analytics detect emerging trauma load patterns and forecast workforce instability before it shows up in HR metrics. Leaders move from reactive crisis management to proactive stabilization.",
-    items: [
-      "Emotional strain & overload indicators",
-      "Turnover vulnerability signals",
-      "Team-level stability metrics",
-      "Targeted intervention recommendations",
-    ],
-    href: "/solutions/dashboard",
-  },
-]
 
 export default function SolutionsPage() {
   return (
     <PageWrapper>
-      {/* Hero */}
-      <section className="py-20 lg:py-28" style={{ backgroundColor: "#FDF0ED" }}>
-        <div className="mx-auto max-w-7xl px-6">
-          <FadeInSection>
-            <div className="text-center max-w-3xl mx-auto">
-              <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground tracking-tight text-balance">
-                {"The Recess System\u2122"}
-              </h1>
-              <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
-                Three layers of emotional infrastructure for trauma-exposed workforces. Deploy one layer to strengthen a specific gap, or integrate all three to stabilize your workforce at scale.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Button asChild className="rounded-full font-serif font-semibold px-7 h-12 bg-foreground text-background hover:bg-foreground/90">
-                  <Link href="/get-started">Schedule Free Strategy Call</Link>
-                </Button>
-                <Button asChild variant="outline" className="rounded-full font-serif font-semibold px-7 h-12 border-border hover:bg-[#8D7AA0] hover:text-background hover:border-[#8D7AA0] transition-all">
-                  <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer">
-                    Take the Frontline Emotional Health Index
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </FadeInSection>
-          <FadeInSection delay={200} className="mt-14 flex justify-center">
-            <SystemMapIllustration />
-          </FadeInSection>
-        </div>
-      </section>
+      <SolutionHero
+        eyebrow="THE RECESS SYSTEM™"
+        title="One system for frontline teams"
+        intro="Recess Foundation, Recess Frontline Ally and Recess Signal are three parts of one system. Staff come down after hard shifts, leaders see which teams are carrying too much, and managers know exactly what to do about it. Our team supports you through rollout."
+        secondary={{ label: "Take the team check", href: "https://pulse.withrecess.com", external: true }}
+        microcopy="20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether the full system is right for you."
+      />
 
-      {/* How We Come In section */}
-      <section className="bg-background py-16 lg:py-20">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <FadeInSection>
-            <p className="font-serif text-xs font-bold text-accent uppercase tracking-widest mb-4">How We Work With Organizations</p>
-            <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground tracking-tight text-balance">
-              Deploy in phases. Start with zero commitment. Scale when ready.
-            </h2>
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              {"We don't ask for commitment upfront. We begin with education, sharing what the science says about trauma exposure and how it shows up in your workforce. If it resonates, we build from there. Each phase can stand on its own or integrate into a full system. You choose the pace."}
+      <SystemDiagram />
+
+      <Section
+        title="Three parts, one system"
+        intro={<p>Each part does one job well. Together they cover every person, from the staff member to the board.</p>}
+      >
+        <SystemPillars />
+      </Section>
+
+      <Section
+        tone="tint"
+        title="The full loop"
+        intro={<p>This is what happens after every hard shift once all three parts are in place.</p>}
+      >
+        <FullLoopTimeline />
+      </Section>
+
+      <Section
+        title="Why all three work better together"
+        intro={<p>Each part closes one gap. On its own, it leaves another one open.</p>}
+      >
+        <TogetherVisual />
+      </Section>
+
+      <Section
+        tone="tint"
+        title="What it looks like in practice"
+        intro={
+          <>
+            <p>
+              A care group with six homes rolls out the full system after a hard winter. Managers in every home are trained
+              on one shared plan. Staff start using Frontline Ally at the end of hard shifts.
             </p>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* Phase cards */}
-      {phases.map((p, i) => (
-        <section key={i} className={`${i % 2 === 0 ? "bg-[#F5F5FF]" : "bg-background"} py-16 lg:py-20`}>
-          <div className="mx-auto max-w-7xl px-6">
-            <FadeInSection>
-              <div className="grid lg:grid-cols-2 gap-12 items-start">
-                {/* Left: content */}
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-14 h-14 rounded-xl flex items-center justify-center" style={{ backgroundColor: p.color }}>
-                      <p.icon className="w-7 h-7 text-foreground" />
-                    </div>
-                    <div>
-                      <span className="font-serif text-xs font-bold text-accent uppercase tracking-widest">{p.phase}</span>
-                    </div>
-                  </div>
-                  <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground tracking-tight">{p.title}</h2>
-                  <p className="mt-1.5 text-sm text-accent font-serif font-semibold">Powered by {p.product}</p>
-                  <p className="mt-2 text-base text-muted-foreground font-medium font-serif italic">{p.tagline}</p>
-                  <p className="mt-4 text-base text-muted-foreground leading-relaxed">{p.description}</p>
-                  <div className="mt-6">
-                    <Link href={p.href} className="inline-flex items-center gap-1.5 text-sm font-serif font-semibold text-foreground hover:text-accent hover:gap-2.5 transition-all">
-                      Learn more about {p.product} <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right: what's included */}
-                <div>
-                  <p className="text-xs font-serif font-bold text-muted-foreground uppercase tracking-widest mb-4">{"What's Included"}</p>
-                  <ul className="flex flex-col gap-3">
-                    {p.items.map((item, j) => (
-                      <li key={j} className="flex items-start gap-3 bg-background rounded-xl p-5 border border-border/30 shadow-sm hover:shadow-md transition-shadow">
-                        <CheckCircle2 className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                        <span className="text-base text-foreground">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </FadeInSection>
-          </div>
-        </section>
-      ))}
-
-      {/* Expected outcomes */}
-      <section className="py-16 lg:py-20 bg-background">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <FadeInSection>
-            <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-8">Expected Outcomes</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-              {[
-                { metric: "Up to 30%", label: "Reduction in turnover" },
-                { metric: "Fewer", label: "Crisis-driven leaves" },
-                { metric: "Stronger", label: "Decision quality under pressure" },
-                { metric: "Better", label: "Service & care outcomes" },
-              ].map((item, i) => (
-                <div key={i} className="bg-background rounded-xl p-6 border border-border/50 shadow-sm hover:shadow-md transition-shadow">
-                  <p className="font-serif text-2xl font-bold text-accent">{item.metric}</p>
-                  <p className="text-sm text-muted-foreground mt-1.5">{item.label}</p>
-                </div>
-              ))}
-            </div>
-          </FadeInSection>
-        </div>
-      </section>
-
-      {/* Not sure where to start CTA */}
-      <section className="bg-foreground py-14 lg:py-16">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <FadeInSection>
-            <p className="font-serif text-xl font-semibold text-background">Not Sure Where to Start?</p>
-            <p className="mt-3 text-background/50 leading-relaxed">
-              Recess can be implemented in phases, or deployed as a fully integrated system.<br />
-              Foundation sets the standards. Frontline Ally stabilizes individuals. Signal protects the system.
+            <p className="mt-4">
+              Six weeks in, Signal shows the night team at one home is carrying far more than the rest, after two deaths and
+              an assault. The manager uses the plan: a team check-in, extra support and a rota change. The group&apos;s
+              operations director can now show the board exactly what&apos;s happening across all six homes, and what&apos;s
+              being done about it.
             </p>
-            <div className="mt-6">
-              <Button asChild className="rounded-full font-serif font-semibold px-7 bg-background text-foreground hover:bg-background/90 hover:scale-[1.02] transition-all">
-                <Link href="/get-started">Schedule Free Strategy Call</Link>
-              </Button>
-            </div>
-          </FadeInSection>
-        </div>
-      </section>
+          </>
+        }
+      />
 
-      <SharedCTA />
+      <Section title="How rollout works">
+        <Steps
+          steps={[
+            {
+              title: "Weeks 1 to 2: get leaders ready",
+              product: "foundation",
+              body: "A training day for leaders and managers, and an agreed plan for what happens after hard incidents.",
+            },
+            {
+              title: "Weeks 2 to 4: launch to staff",
+              product: "ally",
+              body: "We give you everything you need to introduce Recess to staff, including what to say about privacy. Staff start using it between shifts.",
+            },
+            {
+              title: "From week 6: see your first team trends",
+              product: "signal",
+              body: "Once enough check-ins come in, leaders start seeing team-level results and suggested next steps.",
+            },
+            {
+              title: "Every quarter: review together",
+              body: "We look at your trends with you and agree what to adjust.",
+            },
+          ]}
+        />
+      </Section>
+
+      <Section tone="tint" title="What you get">
+        <WhatYouGet />
+      </Section>
+
+      <Section title="Why act now">
+        <Reasons
+          reasons={[
+            COST_REASON,
+            {
+              title: "The rules expect a plan, not just a policy.",
+              body: "UK employers must assess the risk of stress at work and act on it (Health and Safety Executive). In July 2026, NHS Employers published a framework on supporting staff after violence and abuse. US hospitals must follow up and support staff after workplace violence (the Joint Commission).",
+            },
+            {
+              title: "Everything you need to show inspectors.",
+              body: "A plan, staff support and trends that prove it's working, all in one place.",
+            },
+          ]}
+        />
+      </Section>
+
+      <Section tone="tint" title="Built for trust">
+        <TrustList
+          items={[
+            "Check-ins are anonymous. Leaders see combined team results, never individuals.",
+            "Nothing in Recess is used for performance management.",
+            SAFETY_LINE,
+            LANGUAGES_LINE,
+          ]}
+        />
+      </Section>
+
+      <Section title="Questions people ask">
+        <Faqs
+          faqs={[
+            {
+              q: "Should we start with the full system or one part?",
+              a: "If you're facing serious incidents, high turnover or an inspection, the full system gets everything in place at once. If you'd rather start small, begin with Recess Foundation and add the rest later.",
+            },
+            {
+              q: "How long does rollout take?",
+              a: "Most organisations have all three parts running within six to eight weeks.",
+            },
+            {
+              q: "How is it priced?",
+              a: "Per member of staff, per year. We'll give you a clear figure on the call.",
+            },
+            {
+              q: "Can we roll out to one site first?",
+              a: "Yes. Many organisations start with one site or service, then expand.",
+            },
+            {
+              q: "What do staff need to do?",
+              a: "Use Frontline Ally between shifts when they need it, and answer a 30-second anonymous check-in. That's it.",
+            },
+          ]}
+        />
+      </Section>
+
+      <SharedCTA
+        title="Get everything in place before the next hard winter."
+        body="20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether the full system is right for you."
+      />
     </PageWrapper>
   )
 }

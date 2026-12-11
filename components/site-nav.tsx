@@ -6,23 +6,21 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Menu, X, ChevronDown } from "lucide-react"
+import { RegionSelector } from "@/components/regional/region-selector"
+import { INDUSTRY_NAV } from "@/lib/industries"
 
 const solutions = [
-  { label: "Recess Foundation\u2122", href: "/solutions/workforce-system" },
-  { label: "Recess Frontline Ally\u2122", href: "/solutions/ally-app" },
-  { label: "Recess Signal\u2122", href: "/solutions/dashboard" },
+  { label: "Recess Foundation\u2122", href: "/solutions/foundation" },
+  { label: "Recess Frontline Ally\u2122", href: "/solutions/frontline-ally" },
+  { label: "Recess Signal\u2122", href: "/solutions/signal" },
   { label: "divider", href: "" },
-  { label: "Full System & Implementation", href: "/solutions" },
+  { label: "Full system & implementation", href: "/solutions" },
 ]
 
-const industries = [
-  { label: "Healthcare & Behavioral Health", href: "/industries/healthcare" },
-  { label: "Education", href: "/industries/education" },
-  { label: "Public Safety", href: "/industries/public-safety" },
-]
+const industries = INDUSTRY_NAV
 
 const resources = [
-  { label: "See Your Risk", href: "https://pulse.withrecess.com", external: true },
+  { label: "Take the 3-minute team check", href: "https://pulse.withrecess.com", external: true },
   { label: "Flow With Recess Podcast", href: "/podcast" },
   { label: "Blog", href: "/blog" },
   { label: "White Papers", href: "/white-papers" },
@@ -53,50 +51,47 @@ export function SiteNav() {
         <div className="hidden lg:flex items-center gap-1">
           <DropdownNavItem label="Solutions" items={solutions} active={pathname.startsWith("/solutions")} />
           <DropdownNavItem label="Industries" items={industries} active={pathname.startsWith("/industries")} />
+          <NavItem label="How Recess Works" href="/how-recess-works" active={pathname === "/how-recess-works"} />
           <NavItem label="Our Science" href="/science" active={pathname === "/science"} />
           <NavItem label="About" href="/about" active={pathname === "/about"} />
           <DropdownNavItem label="Resources" items={resources} active={false} />
         </div>
 
         {/* CTA */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex items-center gap-2">
+          <RegionSelector />
           <Button asChild size="sm" className="rounded-full font-serif font-semibold px-5 bg-foreground text-background hover:bg-foreground/90">
-            <Link href="/get-started">Schedule Free Strategy Call</Link>
+            <Link href="/get-started">Talk to our team</Link>
           </Button>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="lg:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+        <div className="flex items-center gap-1 lg:hidden">
+        <RegionSelector />
+        <button className="p-2" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
           {mobileOpen ? <X className="w-5 h-5 text-foreground" /> : <Menu className="w-5 h-5 text-foreground" />}
         </button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-border/60 bg-background px-6 py-6 flex flex-col gap-4">
-          <MobileGroup title="Solutions">
-            {solutions.filter(s => s.label !== "divider").map(s => (
-              <Link key={s.href} href={s.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{s.label}</Link>
-            ))}
+        <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border/60 bg-background px-4 py-4 flex flex-col gap-1">
+          <MobileGroup title="Solutions" active={pathname.startsWith("/solutions")}>
+            <MobileItems items={solutions} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <MobileGroup title="Industries">
-            {industries.map(i => (
-              <Link key={i.href} href={i.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{i.label}</Link>
-            ))}
+          <MobileGroup title="Industries" active={pathname.startsWith("/industries")}>
+            <MobileItems items={industries} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <Link href="/science" className="text-sm font-medium text-foreground" onClick={() => setMobileOpen(false)}>Our Science</Link>
-          <Link href="/about" className="text-sm font-medium text-foreground" onClick={() => setMobileOpen(false)}>About</Link>
-          <MobileGroup title="Resources">
-            {resources.filter(r => r.label !== "divider").map(r => (
-              r.external ? (
-                <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{r.label}</a>
-              ) : (
-                <Link key={r.href} href={r.href} className="block text-sm text-muted-foreground py-1 hover:text-foreground" onClick={() => setMobileOpen(false)}>{r.label}</Link>
-              )
-            ))}
+          <MobileLink href="/how-recess-works" label="How Recess Works" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileLink href="/science" label="Our Science" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileLink href="/about" label="About" pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+          <MobileGroup title="Resources" active={false}>
+            <MobileItems items={resources} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
+            <InGoodCompanyCard onNavigate={() => setMobileOpen(false)} />
           </MobileGroup>
-          <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-2 bg-foreground text-background">
-            <Link href="/get-started" onClick={() => setMobileOpen(false)}>Schedule Free Strategy Call</Link>
+          <Button asChild size="sm" className="rounded-full font-serif font-semibold mt-3 bg-foreground text-background">
+            <Link href="/get-started" onClick={() => setMobileOpen(false)}>Talk to our team</Link>
           </Button>
         </div>
       )}
@@ -145,12 +140,7 @@ function DropdownNavItem({ label, href, items, active }: { label: string; href?:
                 </div>
               )
             )}
-            {label === "Resources" && (
-              <div className="mt-1 mx-2 p-3 bg-[#F5F5FF] rounded-lg border border-border/40">
-                <p className="text-xs font-serif font-semibold text-foreground">In Good Company</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Writing by our founder</p>
-              </div>
-            )}
+            {label === "Resources" && <InGoodCompanyCard onNavigate={() => setOpen(false)} />}
           </div>
         </div>
       )}
@@ -158,15 +148,86 @@ function DropdownNavItem({ label, href, items, active }: { label: string; href?:
   )
 }
 
-function MobileGroup({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false)
+// Set this to the In Good Company series URL to make the card clickable.
+const IN_GOOD_COMPANY_URL = ""
+
+function InGoodCompanyCard({ onNavigate }: { onNavigate: () => void }) {
+  const content = (
+    <>
+      <p className="text-sm font-serif font-semibold text-foreground">In Good Company</p>
+      <p className="text-xs text-muted-foreground mt-0.5">From our CEO</p>
+    </>
+  )
+  const cls = "mt-1 mx-2 block rounded-lg border border-border/40 bg-[#F5F5FF] p-3"
+  return IN_GOOD_COMPANY_URL ? (
+    <a href={IN_GOOD_COMPANY_URL} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={`${cls} transition-colors hover:bg-[#ECECFB]`}>
+      {content}
+    </a>
+  ) : (
+    <div className={cls}>{content}</div>
+  )
+}
+
+const mobileRowBase =
+  "flex w-full items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors active:bg-[#ECECFB]"
+
+function MobileLink({ href, label, pathname, onNavigate }: { href: string; label: string; pathname: string; onNavigate: () => void }) {
+  const active = pathname === href
+  return (
+    <Link
+      href={href}
+      onClick={onNavigate}
+      aria-current={active ? "page" : undefined}
+      className={`${mobileRowBase} ${active ? "bg-[#F5F5FF] text-foreground" : "text-foreground hover:bg-[#F5F5FF]"}`}
+    >
+      {label}
+    </Link>
+  )
+}
+
+function MobileItems({
+  items,
+  pathname,
+  onNavigate,
+}: {
+  items: { label: string; href: string; external?: boolean }[]
+  pathname: string
+  onNavigate: () => void
+}) {
+  return (
+    <>
+      {items.map((item, i) => {
+        if (item.label === "divider") return <div key={`d-${i}`} role="separator" className="mx-3 my-1 border-t border-border" />
+        const active = pathname === item.href
+        const cls = `block rounded-lg px-3 py-2.5 text-sm transition-colors active:bg-[#ECECFB] ${active ? "bg-[#F5F5FF] text-foreground font-medium" : "text-muted-foreground hover:bg-[#F5F5FF] hover:text-foreground"}`
+        return item.external ? (
+          <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={onNavigate}>
+            {item.label}
+          </a>
+        ) : (
+          <Link key={item.href} href={item.href} className={cls} onClick={onNavigate} aria-current={active ? "page" : undefined}>
+            {item.label}
+          </Link>
+        )
+      })}
+    </>
+  )
+}
+
+function MobileGroup({ title, active, children }: { title: string; active: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(active)
   return (
     <div>
-      <button onClick={() => setOpen(!open)} className="flex items-center gap-1 text-sm font-medium text-foreground">
-        {href ? <Link href={href}>{title}</Link> : title}
-        <ChevronDown className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`} />
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className={`${mobileRowBase} text-foreground hover:bg-[#F5F5FF] ${active && !open ? "bg-[#F5F5FF]" : ""}`}
+      >
+        {title}
+        <ChevronDown className={`w-4 h-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="pl-3 mt-2 flex flex-col gap-1">{children}</div>}
+      {open && <div className="ml-3 mb-1 flex flex-col gap-0.5 pl-2">{children}</div>}
     </div>
   )
 }

@@ -11,6 +11,7 @@ import { ChampionAppliedBanner } from "@/components/champions/champion-applied-b
 export const metadata: Metadata = {
   title: "Become a Recess Champion",
   description: "Join the founding group of frontline professionals. Get early access to Recess, locked pricing, and a direct voice in what we build.",
+  alternates: { canonical: "/champions" },
 }
 
 type ChampionsPageProps = {

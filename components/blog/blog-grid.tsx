@@ -1,113 +1,66 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { blogPosts, BLOG_CATEGORIES } from "@/lib/blog-data"
+import { BLOG_CATEGORIES } from "@/lib/blog-categories"
+import { BlogCard, type BlogCardData } from "@/components/blog/blog-card"
+import { getCategoryStyle } from "@/components/blog/category-style"
 
-export function BlogGrid() {
-  const [activeCategory, setActiveCategory] = useState<string>("All")
+export function BlogGrid({ posts }: { posts: BlogCardData[] }) {
+  const [active, setActive] = useState<string>("all")
+  const categories = BLOG_CATEGORIES.filter((category) => posts.some((post) => post.categorySlug === category.slug))
+  const filtered = active === "all" ? posts : posts.filter((post) => post.categorySlug === active)
 
-  const filtered =
-    activeCategory === "All"
-      ? blogPosts
-      : blogPosts.filter((p) => p.category === activeCategory)
+  const tile = (value: string, label: string, count: number) => {
+    const { icon: Icon, tone } = getCategoryStyle(value)
+    const selected = active === value
+    return (
+      <button
+        key={value}
+        type="button"
+        onClick={() => setActive(value)}
+        aria-pressed={selected}
+        className={`flex w-36 shrink-0 flex-col items-start gap-4 rounded-2xl border-2 p-3.5 text-left transition-all md:w-auto ${tone} ${
+          selected ? "border-foreground shadow-md" : "border-transparent hover:border-foreground/25"
+        }`}
+      >
+        <span
+          className={`flex size-9 items-center justify-center rounded-full ${
+            selected ? "bg-foreground text-background" : "bg-background/80 text-foreground"
+          }`}
+        >
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
+        <span className="flex flex-col gap-0.5">
+          <span className="font-serif text-sm font-semibold leading-snug text-foreground">{label}</span>
+          <span className="text-xs text-foreground/65">
+            {count} {count === 1 ? "post" : "posts"}
+          </span>
+        </span>
+      </button>
+    )
+  }
 
   return (
-    <>
-      {/* Category Filters */}
-      <div className="mb-12">
-        <p className="text-sm font-medium text-foreground mb-4">
-          Explore by Topics:
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <button
-            onClick={() => setActiveCategory("All")}
-            className={`px-4 py-2 text-sm rounded-full border transition-colors ${
-              activeCategory === "All"
-                ? "bg-foreground text-background border-foreground"
-                : "bg-background text-muted-foreground border-border hover:border-foreground hover:text-foreground"
-            }`}
-          >
-            All
-          </button>
-          {BLOG_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 text-sm rounded-full border transition-colors ${
-                activeCategory === cat
-                  ? "bg-foreground text-background border-foreground"
-                  : "bg-background text-muted-foreground border-border hover:border-foreground hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+    <div className="flex flex-col gap-10">
+      <div className="-mx-5 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0">
+        <div
+          className="flex w-max gap-3 md:grid md:w-auto md:grid-cols-4 lg:grid-cols-7"
+          role="group"
+          aria-label="Filter posts by topic"
+        >
+          {tile("all", "All posts", posts.length)}
+          {categories.map((category) =>
+            tile(category.slug, category.label, posts.filter((post) => post.categorySlug === category.slug).length),
+          )}
         </div>
       </div>
-
-      {/* Blog Cards */}
-      {filtered.length === 0 ? (
-        <div className="text-center py-20">
-          <p className="text-muted-foreground">
-            No posts in this category yet. Check back soon.
-          </p>
-        </div>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group flex flex-col rounded-xl border border-border overflow-hidden bg-background hover:shadow-lg transition-shadow"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={post.coverImage}
-                  alt={post.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-3 left-3">
-                  <span className="px-3 py-1 text-xs font-medium bg-background/90 backdrop-blur-sm rounded-full text-foreground border border-border/40">
-                    {post.category}
-                  </span>
-                </div>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-serif text-lg font-semibold text-foreground leading-snug group-hover:text-accent transition-colors text-balance">
-                  {post.title}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-3">
-                  {post.excerpt}
-                </p>
-                <div className="mt-auto pt-5 flex items-center gap-3">
-                  <Image
-                    src={post.author.image}
-                    alt={post.author.name}
-                    width={32}
-                    height={32}
-                    className="rounded-full"
-                  />
-                  <div>
-                    <p className="text-sm font-medium text-foreground">
-                      {post.author.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-    </>
+      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {filtered.map((post) => (
+          <li key={post.slug}>
+            <BlogCard post={post} />
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
