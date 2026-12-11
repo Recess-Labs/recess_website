@@ -277,7 +277,7 @@ const uk: HomeCopy = {
     },
   ],
   trust: trustBase("uk"),
-  dataLine: "Built to meet UK data protection law. Your data is stored in the UK.",
+  dataLine: "Built to meet UK data protection law.",
   trustExtras: ["Recess is part of Bethnal Green Ventures' Tech for Good programme."],
   sourcesUsed: ["jrf", "cqc2526", "cqc2425", "nhsConfed", "nhsProviders", "hmuk", "hse", "nhsEmployers", "who", "emdria"],
   spelling: "uk",

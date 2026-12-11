@@ -83,7 +83,7 @@ const pillarDetail: Record<ProductKey, { who: string; does: string; points: stri
   signal: {
     who: "For leaders",
     does: "Early warning on which teams are carrying too much, with a suggested next step.",
-    points: ["Team results, never individuals", "Spot strain before resignations"],
+    points: ["Team results, never individuals", "See rising strain early, while there's still time to act"],
   },
 }
 

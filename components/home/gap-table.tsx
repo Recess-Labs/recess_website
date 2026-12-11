@@ -11,7 +11,7 @@ const ROWS: { label: string; values: [Cell, Cell, Cell]; recess: string }[] = [
   {
     label: "When it helps",
     values: ["When someone decides to call", "When a trained colleague is free", "Once or twice a year"],
-    recess: "Right after the hard moment, every shift",
+    recess: "Right after the hard moments, when they happen",
   },
   {
     label: "What it does",
@@ -22,7 +22,7 @@ const ROWS: { label: string; values: [Cell, Cell, Cell]; recess: string }[] = [
   {
     label: "What leaders see",
     values: ["A usage count, months later", "Little, it's informal", "Who attended"],
-    recess: "Which teams are struggling, early enough to act",
+    recess: "Which teams are struggling, early enough to act, and whether staff are recovering after hard incidents",
   },
 ]
 
