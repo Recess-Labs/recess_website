@@ -138,7 +138,7 @@ const storyBase = (eu = false): StoryBeat[] => [
   },
   {
     time: "7:42pm",
-    title: "She drives home calmer.",
+    title: "She drives home regulated.",
     text: "With something left for her family.",
     screen: "drive",
   },

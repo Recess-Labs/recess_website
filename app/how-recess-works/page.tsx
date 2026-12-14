@@ -96,7 +96,7 @@ export default function SolutionsPage() {
               product: "ally",
               text: "Recess builds a 10-minute session around her, using her body's signals and her check-in answers, and adds it to her personal recovery plan. Guided eye movements, sounds and taps calm her body. The techniques come from EMDR, a trauma therapy recommended by the World Health Organization. She doesn't have to talk about what happened.",
             },
-            { time: "7:42pm", text: "She drives home calmer, with something left for her family." },
+            { time: "7:42pm", text: "She drives home regulated, with something left for her family." },
             {
               time: "Monday",
               product: "signal",
