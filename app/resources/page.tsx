@@ -6,8 +6,10 @@ import { SharedCTA } from "@/components/shared-cta"
 import { ArrowRight, BookOpen, Radio, BarChart3, HelpCircle, PenLine } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Resources",
-  description: "Help center, articles, podcast, assessments, and founder insights from Recess.",
+  title: "Resources for Frontline Staff Wellbeing Leaders",
+  description:
+    "Articles, the trauma exposure cost estimate, white papers and the Flow With Recess podcast for leaders supporting trauma-exposed frontline teams.",
+  alternates: { canonical: "/resources" },
 }
 
 const resources = [
@@ -20,10 +22,10 @@ const resources = [
   },
   {
     icon: <BarChart3 className="w-6 h-6" />,
-    title: "Frontline Team Emotional Health Index\u2122",
-    desc: "Assess your team's current trauma exposure level and see where hidden risk may be building.",
+    title: "Estimate your trauma exposure cost",
+    desc: "See what trauma exposure is likely costing your organisation, and where hidden risk may be building.",
     href: "https://pulse.withrecess.com",
-    label: "See your risk",
+    label: "Estimate your cost",
     highlight: true,
   },
   {

@@ -5,9 +5,10 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { SharedCTA } from "@/components/shared-cta"
 
 export const metadata: Metadata = {
-  title: "Flow With Recess Podcast | Leading When Crisis Is Part of the Job",
+  title: "Flow With Recess: A Podcast for Frontline Leaders",
   description:
     "A leadership podcast exploring what it takes to build stable teams in environments where crisis is part of the job.",
+  alternates: { canonical: "/podcast" },
 }
 
 const SPOTIFY_SHOW_ID = "2JDOlLsdj2PBoUjACmO7Wc"

@@ -13,7 +13,7 @@ const industries = [
       "Increased error risk under emotional fatigue",
       "Compassion fatigue and detachment",
     ],
-    href: "/industries/healthcare",
+    href: "/industries/hospitals-acute-care",
     color: "#FFCCE5",
     icon: (
       <svg viewBox="0 0 72 72" fill="none" className="w-16 h-16">
@@ -52,7 +52,7 @@ const industries = [
       "Escalation risk under nervous system overload",
       "Retention pressure in high-stress roles",
     ],
-    href: "/industries/public-safety",
+    href: "/industries/emergency-services",
     color: "#D4EDF9",
     icon: (
       <svg viewBox="0 0 72 72" fill="none" className="w-16 h-16">
