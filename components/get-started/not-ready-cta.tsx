@@ -11,7 +11,7 @@ export function NotReadyCta() {
             Not ready to talk yet?
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            Take our 3-minute team check and see where strain may be building in your team.
+            See what trauma exposure could be costing your organisation in absence and turnover.
           </p>
         </div>
         <Button
@@ -21,7 +21,7 @@ export function NotReadyCta() {
           className="h-12 w-full shrink-0 rounded-full border-foreground font-serif font-semibold md:w-auto"
         >
           <Link href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer">
-            Check your team
+            Estimate your trauma exposure cost
             <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
           </Link>
         </Button>

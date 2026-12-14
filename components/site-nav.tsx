@@ -20,7 +20,7 @@ const solutions = [
 const industries = INDUSTRY_NAV
 
 const resources = [
-  { label: "Take the 3-minute team check", href: "https://pulse.withrecess.com", external: true },
+  { label: "Estimate your trauma exposure cost", href: "https://pulse.withrecess.com", external: true },
   { label: "Flow With Recess Podcast", href: "/podcast" },
   { label: "Blog", href: "/blog" },
   { label: "White Papers", href: "/white-papers" },

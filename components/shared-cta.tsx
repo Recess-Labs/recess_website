@@ -48,7 +48,7 @@ export function SharedCTA({
             <div className="absolute inset-0 rounded-full bg-background/20 animate-pulse-ring" />
           </div>
           <a href="https://pulse.withrecess.com" target="_blank" rel="noopener noreferrer" className="text-sm text-background/70 hover:text-background underline underline-offset-4 transition-colors">
-            Or take the 3-minute team check
+            Or estimate your trauma exposure cost
           </a>
         </div>
       </div>

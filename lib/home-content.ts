@@ -1,7 +1,7 @@
 import type { RegionId } from "@/lib/regions"
 
 export const TEAM_CHECK_URL = "https://pulse.withrecess.com"
-export const TEAM_CHECK_LABEL = "Check your team's strain"
+export const TEAM_CHECK_LABEL = "Estimate your trauma exposure cost"
 export const BOOK_URL = "/get-started"
 export const BOOK_LABEL = "Talk to our team"
 export const BUSINESS_CASE_URL = "/white-papers"

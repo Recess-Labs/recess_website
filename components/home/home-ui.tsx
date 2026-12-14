@@ -53,14 +53,14 @@ export function PrimaryCtas({ tone = "dark", reverse = false }: { tone?: "dark" 
       href={TEAM_CHECK_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex h-13 w-full items-center justify-center gap-2 rounded-full px-7 font-serif text-base font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
+      className={`inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full px-5 py-2 text-center font-serif sm:px-7 text-base font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
         tone === "dark"
           ? "bg-background text-foreground ring-2 ring-inset ring-foreground/15 hover:ring-foreground/40"
           : "text-primary-foreground ring-2 ring-inset ring-primary-foreground/40 hover:ring-primary-foreground"
       }`}
     >
-      <span className="whitespace-nowrap">{TEAM_CHECK_LABEL}</span>
-      <ArrowUpRight className="size-4" aria-hidden="true" />
+      <span className="text-balance sm:whitespace-nowrap">{TEAM_CHECK_LABEL}</span>
+      <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   )

@@ -4,7 +4,7 @@ import { FadeInSection } from "@/components/fade-in-section"
 import { PRODUCTS, ProductBadge, ProductCards, type ProductKey } from "@/components/solutions/product"
 
 export const TEAM_CHECK_URL = "https://pulse.withrecess.com"
-export const TEAM_CHECK_LABEL = "Take the 3-minute team check"
+export const TEAM_CHECK_LABEL = "Estimate your trauma exposure cost"
 export const CALL_MICROCOPY =
   "20 minutes. No pitch. Tell us what's happening with your staff, and we'll tell you honestly whether Recess can help."
 
